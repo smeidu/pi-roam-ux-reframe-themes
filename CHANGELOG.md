@@ -1,3 +1,7 @@
+## [0.1.9]
+
+- **smeidu’s choice** keeps the flat Ember-red chat window and adds a light paper grain. No gradient and no pixel art.
+
 ## [0.1.8]
 
 - **smeidu’s choice** returns the chat window to a flat Ember red. The gradient, paper texture and pixel fragments are gone.

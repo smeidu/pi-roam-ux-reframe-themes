@@ -291,8 +291,16 @@ for (const theme of ["pineapple", "smeidu"]) {
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
-				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(240, 221, 206)");
-				assert.equal(await style("[data-transcript]", "backgroundImage"), "none");
+				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgba(0, 0, 0, 0)");
+				const paper = await browser.evaluate(`(async () => {
+					const pane = document.querySelector("[data-transcript]").parentElement;
+					const paint = getComputedStyle(pane);
+					const grain = new Image();
+					grain.src = paint.backgroundImage.split('"')[1];
+					await grain.decode();
+					return [paint.backgroundColor, /^url\\("[^"]*ember-grain[^"]*"\\)$/.test(paint.backgroundImage), grain.naturalWidth];
+				})()`);
+				assert.deepEqual(paper, ["rgb(240, 221, 206)", true, 180]);
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
 				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");

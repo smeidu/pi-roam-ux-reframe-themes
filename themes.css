@@ -313,8 +313,18 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 		--semantic-color-background-fill-ghost-neutral-active: var(--ember-selected);
 		background-color: var(--ember-rail);
 	}
-	& :is([data-coding-start], [data-transcript-session], [data-transcript]) {
+	/* Paint the pane once so the grain continues behind the composer. */
+	& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
 		background-color: var(--rf-paper);
+		@media (forced-colors: none) {
+			background-image: url("./images/ember-grain.webp");
+			background-repeat: repeat;
+			background-size: 180px;
+			background-blend-mode: multiply;
+		}
+	}
+	& [data-transcript] {
+		background-color: transparent;
 	}
 	& [data-transcript-user] > :first-child {
 		border-radius: var(--semantic-dimension-radius-large);
