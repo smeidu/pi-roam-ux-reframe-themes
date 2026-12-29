@@ -98,7 +98,7 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		await browser.wait(`${skin} === "smeidu"`);
 		await browser.reload();
 		await browser.wait(`${skin} === "smeidu" && ${selected} === "smeidu"`);
-		assert.equal(await browser.evaluate(canvas), "#f5ebe2");
+		assert.equal(await browser.evaluate(canvas), "#f0ddce");
 		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(188, 69, 28)");
 		await browser.settled(".rf-themes");
 		assert.equal(
@@ -255,9 +255,9 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.wait('document.querySelector("[data-rf-more=answer]")');
 			assert.equal(
 				await browser.evaluate(
-					`getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("${tropical ? "coast" : "ember-apricot"}")`,
+					'getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("coast")',
 				),
-				true,
+				tropical,
 			);
 			assert.equal(
 				await browser.evaluate(
@@ -291,13 +291,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
-				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgba(0, 0, 0, 0)");
-				const paper = await browser.evaluate(`(() => {
-					const pane = document.querySelector("[data-transcript]").parentElement;
-					const paint = getComputedStyle(pane);
-					return [paint.backgroundColor, paint.backgroundImage.includes("ember-apricot"), paint.backgroundImage.includes("ember-bits"), paint.backgroundImage.includes("linear-gradient")];
-				})()`);
-				assert.deepEqual(paper, ["rgb(255, 252, 245)", true, true, true]);
+				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(240, 221, 206)");
+				assert.equal(await style("[data-transcript]", "backgroundImage"), "none");
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
 				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");
