@@ -316,6 +316,41 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	& :is([data-coding-start], [data-transcript-session], [data-transcript]) {
 		background-color: var(--rf-paper);
 	}
+	/* Honey linen, as chosen in the paper study: warmth from the top at 39%,
+	   texture at 16%. Fragments stay in the pane while the transcript scrolls. */
+	@media (forced-colors: none) {
+		& :is([data-coding-session], [data-transcript-session], [data-coding-start]) {
+			--semantic-color-background-canvas: #fffcf5;
+		}
+		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
+			background-color: #fffcf5;
+			background-image:
+				url("./images/ember-bits-left.webp"), url("./images/ember-bits-right.webp"),
+				radial-gradient(ellipse 85% 85% at 50% 0%, #efb8602c, transparent 82%),
+				linear-gradient(to top, transparent 0%, transparent 17%, #ffdc874e 100%), url("./images/ember-linen.webp");
+			background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+			background-position:
+				left 0.6rem top 0.35rem,
+				right 0.6rem top 0.35rem,
+				center,
+				center,
+				center;
+			background-size:
+				7.5rem auto,
+				7.5rem auto,
+				auto,
+				auto,
+				192px;
+			background-blend-mode: normal, normal, normal, normal, multiply;
+		}
+		& [data-transcript] {
+			background-color: transparent;
+		}
+		/* Pi's lower fade paints a flat veil. Leave the linen continuous. */
+		& [data-transcript-scroller] + [aria-hidden="true"] {
+			background-color: transparent;
+		}
+	}
 	& [data-transcript-user] > :first-child {
 		border-radius: var(--semantic-dimension-radius-large);
 		background-color: var(--ember-surface);

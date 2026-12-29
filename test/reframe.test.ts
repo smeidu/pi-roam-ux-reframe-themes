@@ -255,9 +255,9 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.wait('document.querySelector("[data-rf-more=answer]")');
 			assert.equal(
 				await browser.evaluate(
-					'getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("url(")',
+					`getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("${tropical ? "coast" : "ember-linen"}")`,
 				),
-				tropical,
+				true,
 			);
 			assert.equal(
 				await browser.evaluate(
@@ -277,7 +277,13 @@ for (const theme of ["pineapple", "smeidu"]) {
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
-				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(245, 235, 226)");
+				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgba(0, 0, 0, 0)");
+				const paper = await browser.evaluate(`(() => {
+					const pane = document.querySelector("[data-transcript]").parentElement;
+					const paint = getComputedStyle(pane);
+					return [paint.backgroundColor, paint.backgroundImage.includes("ember-linen"), paint.backgroundImage.includes("ember-bits"), paint.backgroundImage.includes("linear-gradient")];
+				})()`);
+				assert.deepEqual(paper, ["rgb(255, 252, 245)", true, true, true]);
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
 				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");

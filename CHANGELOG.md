@@ -1,3 +1,7 @@
+## [0.1.5]
+
+- **smeidu’s choice** uses the approved Honey linen chat background: warmth from the top, light paper texture, and small Pi-coloured pixel fragments in the upper corners. The sidebar is unchanged.
+
 ## [0.1.4]
 
 - **smeidu’s choice** uses a warmer sidebar and a brighter, softer chat background. The original tan still highlights the selected session. Update IA + Sidebar Usability to 0.1.2 or later if installed.
