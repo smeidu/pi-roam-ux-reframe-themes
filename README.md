@@ -58,3 +58,7 @@ Roboto and Roboto Mono are bundled as local subsets; see [font provenance](fonts
 Open `art/pineapple.html` locally to preview the working mark. To rebuild the sprite, save the 2× strip and run `cwebp -lossless -m 6 pineapple-strip.png -o images/pineapple-strip.webp`.
 
 Independent community plugin by [smeidu](https://github.com/smeidu).
+
+## License
+
+Code and artwork: [MIT](LICENSE). Roboto and Roboto Mono stay under the SIL Open Font License 1.1; see [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt).
