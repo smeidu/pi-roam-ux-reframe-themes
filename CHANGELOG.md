@@ -1,3 +1,7 @@
+## [0.1.10]
+
+- **smeidu’s choice** uses the bundled Roboto Mono for the name in the desktop title bar.
+
 ## [0.1.9]
 
 - **smeidu’s choice** keeps the flat Ember-red chat window and adds a light paper grain. No gradient and no pixel art.

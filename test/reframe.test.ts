@@ -101,6 +101,14 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		assert.equal(await browser.evaluate(canvas), "#f0ddce");
 		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(188, 69, 28)");
 		await browser.settled(".rf-themes");
+		const accountFont = 'getComputedStyle(document.querySelector("[data-title-bar] [data-account] span")).fontFamily';
+		assert.match(await browser.evaluate<string>(accountFont), /UX-reframe Roboto Mono/);
+		assert.equal(
+			await browser.evaluate(
+				`document.fonts.load('16px "UX-reframe Roboto Mono"').then(faces => faces.some(face => face.status === "loaded"))`,
+			),
+			true,
+		);
 		assert.equal(
 			await browser.evaluate(
 				`getComputedStyle(document.querySelector('[data-rf-option="elanor"] .rf-sample')).colorScheme`,
@@ -120,6 +128,8 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		await browser.wait(`!${skin} && ${scheme} === "dark"`);
 		assert.equal(await browser.evaluate(canvas), nativeCanvas);
 		await browser.size(DESKTOP);
+		await browser.wait('document.querySelector("[data-title-bar]:not([data-top-bar=phone]) [data-account] span")');
+		assert.doesNotMatch(await browser.evaluate<string>(accountFont), /UX-reframe Roboto Mono/);
 		await browser.click('[data-rf-option="smeidu"]');
 		await browser.wait(`${skin} === "smeidu"`);
 		const other = await person(server, { name: "Other" }, context);

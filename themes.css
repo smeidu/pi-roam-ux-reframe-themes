@@ -313,6 +313,9 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 		--semantic-color-background-fill-ghost-neutral-active: var(--ember-selected);
 		background-color: var(--ember-rail);
 	}
+	& [data-title-bar]:not([data-top-bar="phone"]) [data-title-bar-slot="end"] [data-account] {
+		font-family: var(--semantic-font-family-code);
+	}
 	/* Paint the pane once so the grain continues behind the composer. */
 	& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
 		background-color: var(--rf-paper);
