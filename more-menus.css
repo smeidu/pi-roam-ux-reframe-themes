@@ -63,8 +63,42 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-menu] {
 	--rf-menu-radius: var(--semantic-dimension-radius-large);
 }
 @media (max-width: 48rem) {
-	html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more] {
+	html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more="answer"] {
 		min-inline-size: 2.5rem;
 		min-block-size: 2.25rem;
 	}
+}
+
+/* Match the native compact picker’s padding, without drawing a chip. */
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more="session"] {
+	position: relative;
+	align-self: center;
+	flex: none;
+	box-sizing: border-box;
+	min-width: 0;
+	min-height: 0;
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: #000;
+	font: var(--semantic-typography-ui-secondary);
+	padding-block: 0;
+	padding-inline: calc(
+		var(--semantic-dimension-space-control-padding-inline-small) -
+		var(--semantic-dimension-border-width-default)
+	);
+}
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more="session"] svg {
+	width: 1em;
+	height: 1lh;
+}
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more="session"]::after {
+	content: "";
+	position: absolute;
+	inset-block: calc(-1 * var(--semantic-dimension-space-control-padding-block-small));
+	inset-inline: 0;
+}
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more="session"]:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
 }

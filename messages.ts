@@ -6,9 +6,9 @@ export const messages = reframePlugin.messages({
 		description: "Use your chosen theme across devices on this Pi.",
 		uiTheme: "Choose a theme",
 		themeNote:
-			"The default follows Pi’s light or dark setting. E-ink pairs a dark sidebar with light paper. smeidu’s choice is light. Pineapple is dark.",
+			"The default follows Pi’s light or dark setting. E-ink style pairs a dark sidebar with light paper. smeidu’s choice is light. Pineapple is dark.",
 		elanor: "opinionated Elanor (default)",
-		eink: "E-ink",
+		eink: "E-ink style",
 		smeidu: "smeidu’s choice",
 		pineapple: "Pineapple",
 		moreDetails: "More · Location and session details",
@@ -22,9 +22,9 @@ export const messages = reframePlugin.messages({
 		description: "Dein Design auf allen Geräten an diesem Pi verwenden.",
 		uiTheme: "Design auswählen",
 		themeNote:
-			"Das Standarddesign folgt dem Hell- oder Dunkelmodus von Pi. E-ink kombiniert eine dunkle Seitenleiste mit hellem Papier. smeidu’s choice ist hell, Pineapple ist dunkel.",
+			"Das Standarddesign folgt dem Hell- oder Dunkelmodus von Pi. E-ink style kombiniert eine dunkle Seitenleiste mit hellem Papier. smeidu’s choice ist hell, Pineapple ist dunkel.",
 		elanor: "opinionated Elanor (Standard)",
-		eink: "E-ink",
+		eink: "E-ink style",
 		smeidu: "smeidu’s choice",
 		pineapple: "Pineapple",
 		moreDetails: "Mehr · Ort und Sitzungsdetails",

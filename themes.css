@@ -62,7 +62,7 @@ html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	}
 }
 
-/* E-ink: keep critical negative states distinct. */
+/* E-ink style: keep critical negative states distinct. */
 html:root[data-smeidu-reframe][data-rf-theme="eink"] {
 	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
 	--rf-paper: #f5f5f3;

@@ -88,6 +88,7 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		);
 		await browser.wait(`${scheme} === "dark"`);
 		const nativeCanvas = await browser.evaluate(canvas);
+		assert.equal(await browser.text('[data-rf-option="eink"] > span:last-child'), "E-ink style");
 		await browser.click('[data-rf-option="eink"]');
 		await browser.wait(`${skin} === "eink"`);
 		assert.equal(await browser.evaluate(canvas), "#f5f5f3");
@@ -370,6 +371,22 @@ for (const theme of ["pineapple", "smeidu"]) {
 					await browser.screenshot(join(process.env.THEME_SHOTS, `${id}.png`));
 				}
 			}
+			const inlineMore = async () => {
+				const control = await browser.evaluate(`(() => {
+					const footer = document.querySelector("[data-composer-footer]");
+					const model = footer.querySelector("[data-providers-model-trigger]");
+					const thinking = footer.querySelector("[data-providers-thinking]");
+					const more = footer.querySelector('[data-rf-more="session"]');
+					const m = model.getBoundingClientRect();
+					const t = thinking.getBoundingClientRect();
+					const b = more.getBoundingClientRect();
+					const style = getComputedStyle(more);
+					return [Math.abs(t.left - m.right - (b.left - t.right)) < 1, Math.abs(b.top - t.top) < 1,
+						style.backgroundColor, style.color, style.paddingInline === getComputedStyle(thinking).paddingInline];
+				})()`);
+				assert.deepEqual(control, [true, true, "rgba(0, 0, 0, 0)", "rgb(0, 0, 0)", true]);
+			};
+			if (!tropical) await inlineMore();
 			await browser.click("[data-rf-more=session]");
 			await browser.wait('document.querySelector("[data-rf-menu=session] [data-sessions-location]")');
 			await browser.settled("[data-rf-menu=session]");
@@ -392,6 +409,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 			if (!tropical) {
 				await checkEmber();
 				await expectShort("Astra");
+				await inlineMore();
 			} else await checkCoast(216, 380);
 			if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, `${theme}-phone.png`));
 			await browser.click("[data-rf-more=answer]");
@@ -430,7 +448,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 		}
 	});
 }
-it("E-ink uses a charcoal rail and monochrome marks without darkening the conversation", async (t) => {
+it("E-ink style uses a charcoal rail and monochrome marks without darkening the conversation", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { server, browser } = page;
@@ -493,7 +511,7 @@ it("E-ink uses a charcoal rail and monochrome marks without darkening the conver
 	}
 });
 
-it("Pineapple and E-ink request a light machine name without changing Pi's preference", async (t) => {
+it("Pineapple and E-ink style request a light machine name without changing Pi's preference", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { browser, server } = page;

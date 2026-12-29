@@ -1,3 +1,8 @@
+## [0.1.11]
+
+- The theme is now called **E-ink style**. Existing selections are unchanged.
+- In **smeidu’s choice**, the composer’s More menu now sits next to the model and thinking controls as three black dots without a filled background.
+
 ## [0.1.10]
 
 - **smeidu’s choice** uses the bundled Roboto Mono for the name in the desktop title bar.
@@ -42,4 +47,4 @@
 
 ## [0.1.0]
 
-First public release of UX-reframe · UI Themes. Includes opinionated Elanor, E-ink, smeidu’s choice and Pineapple, with per-person preferences and English and German controls. Existing local theme preferences carry over.
+First public release of UX-reframe · UI Themes. Includes opinionated Elanor, E-ink style, smeidu’s choice and Pineapple, with per-person preferences and English and German controls. Existing local theme preferences carry over.
