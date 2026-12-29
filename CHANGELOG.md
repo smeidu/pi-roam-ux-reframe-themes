@@ -1,3 +1,7 @@
+## [0.1.4]
+
+- **smeidu’s choice** uses a warmer sidebar and a brighter, softer chat background. The original tan still highlights the selected session. Update IA + Sidebar Usability to 0.1.2 or later if installed.
+
 ## [0.1.3]
 
 - **Pineapple** replaces the rainforest illustration with Sunset Save Point, an original pixel-art Hawaiian beach. Four compositions keep the cove and pineapples in view across wide screens, narrow panes and phones.

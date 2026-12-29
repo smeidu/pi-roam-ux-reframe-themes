@@ -16,7 +16,9 @@
    Share the swatch with the picker even when another theme is active. */
 html[data-smeidu-reframe][data-rf-theme="smeidu"],
 [data-rf-option="smeidu"] {
-	--ember-tint: #f0ddce;
+	--ember-canvas: #f5ebe2;
+	--ember-rail: #fbf3e9;
+	--ember-selected: #f0ddce;
 	--ember-surface: #fffaf6;
 	--ember-accent: #bc451c;
 	--ember-ink: #21232a;
@@ -24,7 +26,7 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"],
 }
 html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	--semantic-font-family-ui: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
-	--rf-paper: var(--ember-tint);
+	--rf-paper: var(--ember-canvas);
 	--rf-ink: var(--ember-ink);
 	--rf-muted: #53525b;
 	--rf-rule: #d7beaa;
@@ -308,8 +310,8 @@ html[data-smeidu-reframe][data-rf-theme="eink"] [data-composer-field]:focus-with
 html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	& :is([data-coding-sidebar], [data-coding-drawer-kept]) {
 		--semantic-color-background-fill-ghost-neutral-hover: var(--rf-control);
-		--semantic-color-background-fill-ghost-neutral-active: var(--ember-tint);
-		background-color: var(--ember-surface);
+		--semantic-color-background-fill-ghost-neutral-active: var(--ember-selected);
+		background-color: var(--ember-rail);
 	}
 	& :is([data-coding-start], [data-transcript-session], [data-transcript]) {
 		background-color: var(--rf-paper);

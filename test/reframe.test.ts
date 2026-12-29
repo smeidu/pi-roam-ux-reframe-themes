@@ -98,7 +98,7 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		await browser.wait(`${skin} === "smeidu"`);
 		await browser.reload();
 		await browser.wait(`${skin} === "smeidu" && ${selected} === "smeidu"`);
-		assert.equal(await browser.evaluate(canvas), "#f0ddce");
+		assert.equal(await browser.evaluate(canvas), "#f5ebe2");
 		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(188, 69, 28)");
 		await browser.settled(".rf-themes");
 		assert.equal(
@@ -277,7 +277,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
-				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(240, 221, 206)");
+				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(245, 235, 226)");
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
 				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");
@@ -305,7 +305,15 @@ for (const theme of ["pineapple", "smeidu"]) {
 					if (process.env.THEME_SHOTS && width !== DESKTOP.width)
 						await browser.screenshot(join(process.env.THEME_SHOTS, `pineapple-${width}.png`));
 				}
-			} else await checkEmber();
+			} else {
+				await checkEmber();
+				assert.equal(
+					await browser.evaluate(
+						'getComputedStyle(document.querySelector("[data-coding-sidebar]")).backgroundColor',
+					),
+					"rgb(251, 243, 233)",
+				);
+			}
 			if (process.env.THEME_SHOTS) {
 				for (const id of tropical ? ["elanor", "eink", "pineapple"] : ["smeidu"]) {
 					await server.host.root(
