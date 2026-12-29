@@ -1,0 +1,511 @@
+import assert from "node:assert/strict";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { it, type TestContext } from "node:test";
+import { fileURLToPath } from "node:url";
+import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
+import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import {
+	DESKTOP,
+	ids,
+	openPage,
+	owner,
+	PHONE,
+	person,
+	TEST_MODEL_PROVIDER,
+	testModelProvider,
+	thingsStore,
+} from "@earendil-works/pi-roam/v1/testing";
+import { ReframeEnabled, ReframeTheme } from "../contract.ts";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const toggle = "[data-reframe-switch]";
+const active = 'document.documentElement.hasAttribute("data-smeidu-reframe")';
+
+async function copyFixture(t: TestContext) {
+	// Load the plugin separately from the host's node_modules, as in a real installation.
+	const fixture = await mkdtemp(join(tmpdir(), "reframe-test-"));
+	t.after(() => rm(fixture, { recursive: true, force: true }));
+	const source = join(fixture, "reframe");
+	await cp(root, source, {
+		recursive: true,
+		filter: (path) => !["node_modules", ".git"].includes(basename(path)),
+	});
+	return source;
+}
+it("opts in, persists across reload, isolates people and responds to a second sign-in", async (t) => {
+	const source = await copyFixture(t);
+	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner }, context);
+	const { browser, server } = page;
+	const key = ReframeEnabled.name;
+	try {
+		await page.open("/?modal=pi.chrome.me/preferences");
+		await browser.settled(toggle);
+		assert.equal(await browser.evaluate(active), false);
+		assert.equal(
+			await browser.evaluate(
+				`document.querySelector("${toggle}").closest("[data-preference-group]").dataset.preferenceGroup`,
+			),
+			"Appearance",
+		);
+		// Probe the CSS with an enabled and a disabled Send control without sending a message.
+		const colors = `(() => {
+			const send = document.createElement("button");
+			send.setAttribute("data-composer-send", "");
+			document.body.append(send);
+			const enabled = getComputedStyle(send).backgroundColor;
+			send.disabled = true;
+			const disabled = getComputedStyle(send).backgroundColor;
+			send.remove();
+			return [enabled, disabled];
+		})()`;
+		const selected = 'document.querySelector(".rf-options input:checked")?.value';
+		const skin = "document.documentElement.dataset.rfTheme";
+		const scheme = "getComputedStyle(document.documentElement).colorScheme";
+		const canvas =
+			'getComputedStyle(document.documentElement).getPropertyValue("--semantic-color-background-canvas").trim()';
+		const baseline = await browser.evaluate<string[]>(colors);
+		assert.equal(await browser.evaluate(`!${selected}`), true);
+		await browser.click(toggle);
+		await browser.wait(active);
+		assert.deepEqual(await browser.evaluate(colors), ["rgb(0, 108, 100)", baseline[1]]);
+		await browser.click(toggle);
+		await browser.wait(`!${active}`);
+		assert.deepEqual(await browser.evaluate(colors), baseline);
+		await browser.click(toggle);
+		await browser.wait(active);
+		await browser.wait(`${selected} === "elanor"`);
+		assert.equal(await browser.evaluate(`!${skin}`), true);
+		// Native dark must survive switching to either light palette.
+		await server.host.root(
+			async (ctx) => {
+				const native = await ctx.get(MyPreferences, { key: "pi.chrome.theme" });
+				await native.set({ version: 1, value: "dark" }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await browser.wait(`${scheme} === "dark"`);
+		const nativeCanvas = await browser.evaluate(canvas);
+		await browser.click('[data-rf-option="eink"]');
+		await browser.wait(`${skin} === "eink"`);
+		assert.equal(await browser.evaluate(canvas), "#f5f5f3");
+		assert.equal(await browser.evaluate(scheme), "light");
+		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(17, 17, 17)");
+		await browser.wait("document.fonts.check('16px \"UX-reframe Roboto\"')");
+		await browser.click('[data-rf-option="smeidu"]');
+		await browser.wait(`${skin} === "smeidu"`);
+		await browser.reload();
+		await browser.wait(`${skin} === "smeidu" && ${selected} === "smeidu"`);
+		assert.equal(await browser.evaluate(canvas), "#f7f5f2");
+		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(0, 97, 254)");
+		await browser.settled(".rf-themes");
+		assert.equal(
+			await browser.evaluate(
+				`getComputedStyle(document.querySelector('[data-rf-option="elanor"] .rf-sample')).colorScheme`,
+			),
+			"dark",
+		);
+		await browser.size(PHONE);
+		await browser.settled(".rf-themes");
+		await browser.evaluate('document.querySelector(".rf-themes").scrollIntoView({block:"center"})');
+		assert.equal(
+			await browser.evaluate(
+				'Array.from(document.querySelectorAll(".rf-options label")).every(el=>el.scrollWidth <= el.clientWidth)',
+			),
+			true,
+		);
+		await browser.click('[data-rf-option="elanor"]');
+		await browser.wait(`!${skin} && ${scheme} === "dark"`);
+		assert.equal(await browser.evaluate(canvas), nativeCanvas);
+		await browser.size(DESKTOP);
+		await browser.click('[data-rf-option="smeidu"]');
+		await browser.wait(`${skin} === "smeidu"`);
+		const other = await person(server, { name: "Other" }, context);
+		await server.host.root(
+			async (ctx) => {
+				const theirs = await ctx.get(MyPreferences, { key });
+				assert.deepEqual(theirs.current.value, { version: 1, value: false });
+				const theme = await ctx.get(MyPreferences, { key: ReframeTheme.name });
+				assert.deepEqual(theme.current.value, { version: 1, value: "elanor" });
+			},
+			context,
+			{ principal: other },
+		);
+		await server.host.root(
+			async (ctx) => {
+				const mine = await ctx.get(MyPreferences, { key });
+				assert.deepEqual(mine.current.value, { version: 1, value: true });
+				await mine.set({ version: 1, value: false }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await browser.wait(`!${active}`);
+		await browser.wait(`!${skin} && !${selected} && ${scheme} === "dark"`);
+		assert.equal(await browser.evaluate(canvas), nativeCanvas);
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});
+
+for (const theme of ["pineapple", "smeidu"]) {
+	it(`${theme} keeps chat actions usable behind More and restores native controls`, async (t) => {
+		const source = await copyFixture(t);
+		const page = await openPage(
+			{ plugins: [source, TEST_MODEL_PROVIDER], viewport: DESKTOP, as: owner, colorScheme: "light" },
+			context,
+		);
+		const { server, browser } = page;
+		try {
+			const store = await thingsStore(server.host, context);
+			const provider = await testModelProvider(
+				server,
+				{
+					workspace: store.pi,
+					by: page.as,
+					script: [
+						"For a quiet morning on **Kauaʻi**, follow the river past the tree ferns. After the rain, look for waterfalls along the ridge.\n\nPack a light rain jacket, good shoes and a picnic for the beach.",
+					],
+				},
+				context,
+			);
+			const session = await store.makeWorkspace(
+				{
+					workspace: store.pi,
+					kind: SessionWorkspace.name,
+					name: "A morning on Kauaʻi",
+					input: { model: { provider, model: ids.model("faux-1"), thinking: "off" } },
+					by: { kind: "plugin", plugin: ids.plugin("test.maker") },
+				},
+				context,
+			);
+			await page.open("/?modal=pi.chrome.me/preferences");
+			await browser.settled(toggle);
+			await browser.click(toggle);
+			await browser.wait(active);
+			const tropical = theme === "pineapple";
+			await browser.click(`[data-rf-option="${theme}"]`);
+			await browser.wait(`document.documentElement.dataset.rfTheme==="${theme}"`);
+			assert.equal(
+				await browser.evaluate("getComputedStyle(document.documentElement).colorScheme"),
+				tropical ? "dark" : "light",
+			);
+			assert.equal(
+				await browser.text('[data-rf-option="elanor"] > span:last-child'),
+				"opinionated Elanor (default)",
+			);
+			await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
+			await browser.wait('document.querySelector("[data-rf-more=session]")');
+			await browser.type("[data-message]", "I have a few hours to explore the island. Where should I go?");
+			await browser.click("[data-composer-send]");
+			await browser.wait('document.querySelector("[data-rf-more=answer]")');
+			assert.equal(
+				await browser.evaluate(
+					'getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("url(")',
+				),
+				tropical,
+			);
+			assert.equal(
+				await browser.evaluate(
+					'getComputedStyle(document.querySelector("[data-transcript-answer]")).backdropFilter.includes("blur(")',
+				),
+				tropical,
+			);
+			assert.equal(
+				await browser.evaluate('!!document.querySelector("[data-composer-footer] [data-composer-figures]")'),
+				false,
+			);
+			await browser.type("[data-message]", "What about lunch?");
+			assert.equal(
+				await browser.evaluate('getComputedStyle(document.querySelector("[data-composer-send]")).backgroundColor'),
+				tropical ? "rgb(255, 218, 116)" : "rgb(0, 97, 254)",
+			);
+			if (process.env.THEME_SHOTS) {
+				for (const id of tropical ? ["elanor", "eink", "pineapple"] : ["smeidu"]) {
+					await server.host.root(
+						async (ctx) => {
+							const pref = await ctx.get(MyPreferences, { key: ReframeTheme.name });
+							await pref.set({ version: 1, value: id }, ctx);
+						},
+						context,
+						{ principal: page.as },
+					);
+					await browser.wait(
+						id === "elanor"
+							? "!document.documentElement.dataset.rfTheme"
+							: `document.documentElement.dataset.rfTheme==="${id}"`,
+					);
+					await browser.evaluate("document.fonts.ready.then(()=>true)");
+					await browser.settled("[data-transcript-answer]");
+					await browser.evaluate(
+						`Promise.allSettled(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)).then(()=>true)`,
+					);
+					await browser.screenshot(join(process.env.THEME_SHOTS, `${id}.png`));
+				}
+			}
+			await browser.click("[data-rf-more=session]");
+			await browser.wait('document.querySelector("[data-rf-menu=session] [data-sessions-location]")');
+			await browser.settled("[data-rf-menu=session]");
+			await browser.click("[data-rf-menu=session] [data-figure=context]");
+			await browser.wait('document.querySelector("[data-figure-detail=context]")');
+			await browser.escape();
+			await browser.wait('!document.querySelector("[data-figure-detail=context]")');
+			await browser.escape();
+			const answerFont = 'getComputedStyle(document.querySelector("[data-transcript-answer] p"))';
+			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "16px");
+			await browser.size(PHONE);
+			await browser.wait('!document.querySelector("[data-rf-menu=session]")');
+			await browser.settled("[data-transcript-answer]");
+			assert.equal(
+				await browser.evaluate('document.querySelector("[data-transcript-scroller]").scrollWidth <= innerWidth'),
+				true,
+			);
+			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), tropical ? "16px" : "18px");
+			assert.equal(await browser.evaluate(`${answerFont}.fontFamily.includes("ALLO")`), !tropical);
+			await browser.click("[data-rf-more=answer]");
+			await browser.wait('document.querySelector("[data-rf-menu=answer] time")');
+			if (!tropical) {
+				await browser.settled("[data-rf-menu=answer]");
+				assert.equal(
+					await browser.evaluate(
+						'getComputedStyle(document.querySelector("[data-rf-menu=answer]")).backgroundColor',
+					),
+					"rgb(255, 255, 255)",
+				);
+				assert.equal(
+					await browser.evaluate('getComputedStyle(document.querySelector("[data-message]")).fontSize'),
+					"18px",
+				);
+			}
+			await browser.click("[data-rf-menu=answer] [data-transcript-quote]");
+			await browser.wait('document.querySelector("[data-message]")?.textContent.includes("> For a quiet morning")');
+			await server.host.root(
+				async (ctx) => {
+					const pref = await ctx.get(MyPreferences, { key: ReframeEnabled.name });
+					await pref.set({ version: 1, value: false }, ctx);
+				},
+				context,
+				{ principal: page.as },
+			);
+			await browser.wait(
+				'!document.querySelector("[data-rf-more]") && document.querySelector("[data-composer-footer] [data-composer-figures]")',
+			);
+			assert.deepEqual(browser.errors, []);
+		} finally {
+			await page.close(context);
+		}
+	});
+}
+it("E-ink uses a charcoal rail and monochrome marks without darkening the conversation", async (t) => {
+	const source = await copyFixture(t);
+	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
+	const { server, browser } = page;
+	try {
+		const store = await thingsStore(server.host, context);
+		const session = await store.makeWorkspace(
+			{
+				workspace: store.pi,
+				kind: SessionWorkspace.name,
+				name: "Contrast test",
+				input: {},
+				by: { kind: "plugin", plugin: ids.plugin("test.maker") },
+			},
+			context,
+		);
+		await page.open("/?modal=pi.chrome.me/preferences");
+		await browser.settled(toggle);
+		await browser.click(toggle);
+		await browser.wait(active);
+		await browser.settled(".rf-themes");
+		await browser.click('[data-rf-option="eink"]');
+		await browser.wait('document.documentElement.dataset.rfTheme==="eink"');
+		const style = (selector: string, property: string) =>
+			browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
+		assert.equal(await style("[data-rf-option=eink] .rf-sample-rail", "backgroundColor"), "rgb(34, 34, 34)");
+		assert.equal(await style("[data-title-bar-home] rect", "fill"), "rgb(17, 17, 17)");
+		await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
+		await browser.wait(
+			'document.querySelector("[data-coding-pi-mark] rect") && document.documentElement.dataset.rfTheme==="eink" && document.querySelector("[data-composer-field]")',
+		);
+		const checkRail = async (selector: string) => {
+			assert.equal(await style(selector, "backgroundColor"), "rgb(34, 34, 34)");
+			assert.equal(await style(selector, "colorScheme"), "dark");
+			assert.equal(await style(`${selector} [data-coding-pi-mark] rect`, "fill"), "rgb(245, 245, 243)");
+		};
+		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(204, 204, 204)");
+		await checkRail("[data-coding-sidebar]");
+		assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 255, 255)");
+		await browser.click("[data-coding-rail-collapse]");
+		await browser.wait('document.querySelector("[data-coding-sidebar][data-collapsed]")');
+		await checkRail("[data-coding-sidebar]");
+		await browser.size(PHONE);
+		await browser.click("[data-coding-rail-open]");
+		await browser.settled("[data-coding-drawer] [data-coding-pi-mark]");
+		await checkRail("[data-coding-drawer]");
+		await server.host.root(
+			async (ctx) => {
+				const pref = await ctx.get(MyPreferences, { key: ReframeTheme.name });
+				await pref.set({ version: 1, value: "elanor" }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await browser.wait("!document.documentElement.dataset.rfTheme");
+		assert.equal(await style("[data-coding-drawer-kept]", "colorScheme"), await style("html", "colorScheme"));
+		assert.equal(await style("[data-coding-pi-mark] rect", "fill"), "rgb(228, 138, 122)");
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});
+
+it("Pineapple and E-ink request a light machine name without changing Pi's preference", async (t) => {
+	const source = await copyFixture(t);
+	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
+	const { browser, server } = page;
+	try {
+		// The native controls live above the web view: simulate the app's
+		// side of Pi's v1 handshake and record the appearance it receives.
+		await browser.call("Page.addScriptToEvaluateOnNewDocument", {
+			source: `(()=>{
+			window.__appearance=[];
+			const values={
+				insets:{top:52,right:0,bottom:0,left:0},
+				titlebarArea:{x:240,y:0,width:innerWidth-240,height:52},
+				regions:[{id:"pi-switcher",x:100,y:8,width:132,height:36}]
+			};
+			window.webkit={messageHandlers:{piHost:{postMessage(message){
+				if(message.kind==="hello"){
+					window.__appearance.push(message.appearance);
+					setTimeout(()=>window.dispatchEvent(new CustomEvent("pi-host",{detail:{
+						kind:"hello", version:1, sequence:1, values, capabilities:[]
+					}})),0);
+				}
+				if(message.kind==="appearance") window.__appearance.push(message.preference);
+			}}}};
+		})()`,
+		});
+		await page.open("/?modal=pi.chrome.me/preferences");
+		await browser.settled(toggle);
+		await browser.click(toggle);
+		await browser.wait(active);
+		await browser.click('[data-rf-option="pineapple"]');
+		await browser.wait('window.__appearance.at(-1)==="dark"');
+		const bar = 'getComputedStyle(document.querySelector("[data-title-bar]"))';
+		assert.equal(await browser.evaluate(`${bar}.color`), "rgb(245, 251, 248)");
+		await browser.click('[data-rf-option="elanor"]');
+		await browser.wait('window.__appearance.at(-1)==="system"');
+		await browser.click('[data-rf-option="eink"]');
+		await browser.wait('window.__appearance.at(-1)==="dark"');
+		assert.equal(await browser.evaluate(`${bar}.backgroundColor`), "rgb(34, 34, 34)");
+		assert.equal(await browser.evaluate(`${bar}.color`), "rgb(245, 245, 243)");
+		assert.equal(await browser.evaluate("getComputedStyle(document.documentElement).colorScheme"), "light");
+		await server.host.root(
+			async (ctx) => {
+				const pref = await ctx.get(MyPreferences, { key: "pi.chrome.theme" });
+				assert.equal(pref.current.value.value, "system");
+				await pref.set({ version: 1, value: "light" }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await browser.wait('window.__appearance.includes("light") && window.__appearance.at(-1)==="dark"');
+		await browser.click('[data-rf-option="pineapple"]');
+		await browser.wait('document.documentElement.dataset.rfTheme==="pineapple"');
+		assert.equal(await browser.evaluate("window.__appearance.at(-1)"), "dark");
+		await browser.click(toggle);
+		await browser.wait(
+			'window.__appearance.at(-1)==="light" && !document.documentElement.hasAttribute("data-rf-dark-host")',
+		);
+		assert.notEqual(await browser.evaluate(`${bar}.backgroundColor`), "rgb(34, 34, 34)");
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});
+
+it("Pineapple animates the native working cell in place and respects reduced motion", async (t) => {
+	const source = await copyFixture(t);
+	// Hold a real Pi mark in each state; don't race the short-lived progress
+	// message of a faux session or rely on how fast a machine renders a reply.
+	const probe = join(source, "..", "mark-probe");
+	await mkdir(probe);
+	await writeFile(
+		join(probe, "plugin.json"),
+		JSON.stringify({
+			name: "reframe.mark-probe",
+			version: "0.1.0",
+			title: "Mark probe",
+			description: "Keeps the working mark visible for a test.",
+			requires: ["pi.transcript"],
+		}),
+	);
+	await writeFile(
+		join(probe, "web.tsx"),
+		`
+		import {defineFacet} from "@earendil-works/pi-roam/v1";
+		import {pageHold,createPortal} from "@earendil-works/pi-roam/v1/web";
+		import {WorkingMark} from "@earendil-works/pi-roam/v1/web/transcript";
+		export default defineFacet((_host,self)=>pageHold(self,()=>createPortal(
+			<span id="rf-test-working" data-transcript-working="">
+				<WorkingMark working/><WorkingMark working={false}/>
+			</span>, document.body)));
+	`,
+	);
+	const page = await openPage({ plugins: [source, probe], viewport: DESKTOP, as: owner }, context);
+	const { browser } = page;
+	try {
+		await browser.call("Emulation.setEmulatedMedia", {
+			features: [{ name: "prefers-reduced-motion", value: "no-preference" }],
+		});
+		await page.open("/?modal=pi.chrome.me/preferences");
+		const mark = 'document.querySelector("#rf-test-working [data-working]")';
+		await browser.wait(mark);
+		const paint = `getComputedStyle(${mark}).backgroundImage`;
+		const native = await browser.evaluate(paint);
+		const size = `[${mark}.offsetWidth,${mark}.offsetHeight]`;
+		assert.deepEqual(await browser.evaluate(size), [16, 16]);
+		await browser.settled(toggle);
+		await browser.click(toggle);
+		await browser.wait(active);
+		await browser.click('[data-rf-option="pineapple"]');
+		await browser.wait('document.documentElement.dataset.rfTheme==="pineapple"');
+		assert.notEqual(await browser.evaluate(paint), native);
+		assert.equal(await browser.evaluate(`${mark}.nextElementSibling.getAnimations().length`), 0);
+		const animation = await browser.evaluate(`(async () => {
+			const el=${mark};
+			const css = getComputedStyle(el);
+			const image=new Image();
+			image.src=css.backgroundImage.split('"')[1];
+			await image.decode();
+			const loop = el.getAnimations()[0];
+			loop.pause();
+			loop.currentTime=1250;
+			const whole=css.backgroundPositionX;
+			loop.currentTime=3750;
+			return [el.offsetWidth,el.offsetHeight,image.naturalWidth/image.naturalHeight,whole,css.backgroundPositionX];
+		})()`);
+		assert.deepEqual(animation, [16, 16, 121, "25%", "75%"]);
+		await browser.call("Emulation.setEmulatedMedia", {
+			features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+		});
+		await browser.wait(`getComputedStyle(${mark}).animationName==="none"`);
+		assert.equal(await browser.evaluate(`getComputedStyle(${mark}).backgroundPositionX`), "25%");
+
+		await browser.click('[data-rf-option="elanor"]');
+		await browser.wait("!document.documentElement.dataset.rfTheme");
+		assert.equal(await browser.evaluate(paint), native);
+		await browser.click('[data-rf-option="pineapple"]');
+		await browser.wait('document.documentElement.dataset.rfTheme==="pineapple"');
+		await browser.click(toggle);
+		await browser.wait(`!${active}`);
+		assert.equal(await browser.evaluate(paint), native);
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});

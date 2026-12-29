@@ -1,0 +1,293 @@
+/* Latin / Latin Extended variable subsets. Licences and hashes in fonts/. */
+@font-face {
+	font-family: "UX-reframe Roboto";
+	src: url("./fonts/Roboto-VF.woff2") format("woff2");
+	font-weight: 100 900;
+	font-display: swap;
+}
+@font-face {
+	font-family: "UX-reframe Roboto Mono";
+	src: url("./fonts/RobotoMono-VF.woff2") format("woff2");
+	font-weight: 100 700;
+	font-display: swap;
+}
+
+/* smeidu’s choice */
+html[data-smeidu-reframe][data-rf-theme="smeidu"] {
+	--semantic-font-family-ui: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
+	--rf-paper: #f7f5f2;
+	--rf-ink: #1e1919;
+	--rf-muted: #5b5650;
+	--rf-rule: #d3cec9;
+	--rf-strong-rule: #978f86;
+	--rf-control: #ebe9e6;
+	--rf-control-hover: #dfdcd8;
+	--rf-accent: #0061fe;
+	--rf-hover: #004cc7;
+	--rf-soft: #e8f0ff;
+	--rf-ok: #0f503c;
+	--rf-warn: #9b6400;
+	--rf-heading-weight: 650;
+	--semantic-dimension-radius-large: 12px;
+	--semantic-shadow-popup: 0 12px 36px -12px #1e19192b;
+	--semantic-shadow-sticky: 0 1px 0 #d3cec9;
+}
+
+/* Enlarge phone text, not the root rem: Pi also uses rem for its
+   controls, spacing, and progress mark. Keep code monospaced. */
+@media (max-width: 48rem) {
+	html[data-smeidu-reframe][data-rf-theme="smeidu"] {
+		--semantic-typography-prose-primary-font-size: 1.125rem;
+		--semantic-typography-prose-secondary-font-size: 1rem;
+		--semantic-typography-ui-primary-font-size: 1.125rem;
+		--semantic-typography-ui-label-font-size: 1.125rem;
+		--semantic-typography-ui-secondary-font-size: 1rem;
+		--semantic-typography-ui-tertiary-font-size: 0.875rem;
+		--semantic-typography-code-secondary-font-size: 0.9375rem;
+	}
+}
+
+/* E-ink: keep critical negative states distinct. */
+html:root[data-smeidu-reframe][data-rf-theme="eink"] {
+	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
+	--rf-paper: #f5f5f3;
+	--rf-ink: #111;
+	--rf-muted: #444;
+	--rf-rule: #d6d6d6;
+	--rf-strong-rule: #777;
+	--rf-control: #ececec;
+	--rf-control-hover: #ddd;
+	--rf-accent: #111;
+	--rf-hover: #333;
+	--rf-soft: #ececec;
+	--rf-ok: #111;
+	--rf-warn: #444;
+	--rf-heading-weight: 750;
+	--semantic-dimension-radius-large: 10px;
+	--semantic-shadow-popup: 0 0 0 1px #111;
+	--semantic-shadow-sticky: none;
+	--semantic-color-text-code-keyword: #111;
+	--semantic-color-text-code-type: #111;
+	--semantic-color-text-code-string: #444;
+	--semantic-color-text-code-variable: #444;
+	--semantic-color-text-message-sender-2: #444;
+	--semantic-color-text-message-sender-4: #111;
+	--semantic-color-text-message-sender-5: #444;
+	--semantic-transition-fade-duration: 0ms;
+	--semantic-transition-fade-content-duration: 0ms;
+	--semantic-transition-feedback-duration: 0ms;
+}
+
+/* Override both system-dark and explicit-dark tokens without writing Pi's
+   data-color-scheme. No theme attribute at all for the Elanor baseline. */
+html[data-smeidu-reframe]:is([data-rf-theme="smeidu"], [data-rf-theme="eink"]) {
+	color-scheme: light;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "UX-reframe Roboto Mono", monospace;
+	--semantic-dimension-radius-small: 5px;
+	--semantic-dimension-radius-medium: 10px;
+	--semantic-color-background-canvas: var(--rf-paper);
+	--semantic-color-background-surface: #fff;
+	--semantic-color-background-activity: #1111;
+	--semantic-color-background-skeleton: var(--rf-control-hover);
+	--semantic-color-background-switch: var(--rf-muted);
+	--semantic-color-background-switch-knob: #fff;
+	--semantic-color-icon-on-selected-fill: #fff;
+	--semantic-color-background-fill-inverse: var(--rf-ink);
+	--semantic-color-background-fill-inverse-hover: #333;
+	--semantic-color-background-fill-inverse-active: #444;
+	--semantic-color-background-fill-primary: var(--rf-accent);
+	--semantic-color-background-fill-primary-hover: var(--rf-hover);
+	--semantic-color-background-fill-primary-active: var(--rf-hover);
+	--semantic-color-background-fill-primary-information: var(--rf-accent);
+	--semantic-color-background-fill-primary-information-hover: var(--rf-hover);
+	--semantic-color-background-fill-primary-information-active: var(--rf-hover);
+	--semantic-color-background-fill-selected: var(--rf-accent);
+	--semantic-color-background-fill-selected-hover: var(--rf-hover);
+	--semantic-color-background-fill-selected-active: var(--rf-hover);
+	--semantic-color-background-fill-secondary: var(--rf-control);
+	--semantic-color-background-fill-secondary-hover: var(--rf-control-hover);
+	--semantic-color-background-fill-secondary-active: var(--rf-rule);
+	--semantic-color-background-fill-secondary-information: var(--rf-soft);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in srgb,
+		var(--rf-soft),
+		var(--rf-accent) 6%
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in srgb,
+		var(--rf-soft),
+		var(--rf-accent) 12%
+	);
+	--semantic-color-background-fill-ghost-hover: var(--rf-soft);
+	--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-secondary-information-active);
+	--semantic-color-background-fill-ghost-information-hover: var(--rf-soft);
+	--semantic-color-background-fill-ghost-information-active: var(--semantic-color-background-fill-ghost-active);
+	--semantic-color-background-fill-ghost-neutral-hover: #1e191912;
+	--semantic-color-background-fill-ghost-neutral-active: #1e191921;
+	--semantic-color-border-edge: var(--rf-rule);
+	--semantic-color-border-primary: var(--rf-strong-rule);
+	--semantic-color-border-secondary: var(--rf-rule);
+	--semantic-color-border-information: var(--rf-accent);
+	--semantic-color-focus-ring: var(--rf-accent);
+	--semantic-color-focus-halo: color-mix(in srgb, var(--rf-accent) 25%, transparent);
+	--semantic-color-text-primary: var(--rf-ink);
+	--semantic-color-text-secondary: var(--rf-muted);
+	--semantic-color-text-information: var(--rf-hover);
+	--semantic-color-text-link: var(--rf-hover);
+	--semantic-color-text-on-inverse-fill: #fff;
+	--semantic-color-text-on-secondary-fill: var(--rf-muted);
+	--semantic-color-text-on-secondary-fill-information: var(--rf-hover);
+	--semantic-color-logo-monochrome: var(--rf-ink);
+	--semantic-color-logo-wordmark: var(--rf-muted);
+	--semantic-color-logo-earendil: var(--rf-muted);
+
+	--semantic-color-text-code: var(--rf-ink);
+	--semantic-color-text-code-comment: var(--rf-muted);
+	--semantic-color-text-code-punctuation: var(--rf-muted);
+	--semantic-color-text-code-function: var(--rf-warn);
+	--semantic-color-text-code-number: var(--rf-ok);
+	--semantic-color-text-code-keyword: var(--rf-hover);
+	--semantic-color-text-code-variable: var(--rf-hover);
+	--semantic-color-text-code-type: var(--primitive-color-amethyst-violet-600);
+	--semantic-color-text-code-string: var(--primitive-color-coral-red-600);
+	--semantic-color-text-message-sender-1: var(--rf-hover);
+	--semantic-color-text-message-sender-2: var(--primitive-color-coral-red-600);
+	--semantic-color-text-message-sender-3: var(--rf-ok);
+	--semantic-color-text-message-sender-4: var(--primitive-color-amethyst-violet-600);
+	--semantic-color-text-message-sender-5: var(--primitive-color-calamine-blue-600);
+	--semantic-color-text-message-sender-6: var(--rf-warn);
+
+	--semantic-color-text-positive: var(--rf-ok);
+	--semantic-color-text-on-secondary-fill-positive: var(--rf-ok);
+	--semantic-color-border-positive: var(--rf-ok);
+	--semantic-color-focus-ring-positive: var(--rf-ok);
+	--semantic-color-background-fill-primary-positive: var(--rf-ok);
+	--semantic-color-background-fill-secondary-positive: color-mix(in srgb, var(--rf-ok) 8%, white);
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(in srgb, var(--rf-ok) 12%, white);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(in srgb, var(--rf-ok) 16%, white);
+
+	--semantic-color-text-warning: var(--rf-warn);
+	--semantic-color-text-on-secondary-fill-warning: var(--rf-warn);
+	--semantic-color-border-warning: var(--rf-warn);
+	--semantic-color-focus-ring-warning: var(--rf-warn);
+	--semantic-color-background-fill-primary-warning: var(--rf-warn);
+	--semantic-color-background-fill-secondary-warning: color-mix(in srgb, var(--rf-warn) 8%, white);
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(in srgb, var(--rf-warn) 12%, white);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(in srgb, var(--rf-warn) 16%, white);
+
+	--semantic-color-text-negative: var(--primitive-color-coral-red-600);
+	--semantic-color-text-on-secondary-fill-negative: var(--primitive-color-coral-red-600);
+	--semantic-color-border-negative: var(--primitive-color-coral-red-600);
+	--semantic-color-focus-ring-negative: var(--primitive-color-coral-red-600);
+	--semantic-color-background-fill-primary-negative: var(--primitive-color-coral-red-600);
+	--semantic-color-background-fill-secondary-negative: color-mix(
+		in srgb,
+		var(--primitive-color-coral-red-600) 8%,
+		white
+	);
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in srgb,
+		var(--primitive-color-coral-red-600) 12%,
+		white
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in srgb,
+		var(--primitive-color-coral-red-600) 16%,
+		white
+	);
+}
+
+html[data-smeidu-reframe][data-rf-theme] :is(h1, h2) {
+	font-weight: var(--rf-heading-weight);
+	letter-spacing: -0.035em;
+}
+html[data-smeidu-reframe][data-rf-theme] [data-coding-sidebar] {
+	background-color: var(--rf-paper);
+}
+html[data-smeidu-reframe][data-rf-theme] [data-pane-tab][data-active] {
+	background-color: var(--semantic-color-background-surface);
+	box-shadow: inset 0 -3px var(--rf-accent);
+	color: var(--rf-hover);
+}
+/* The rail is its own dark surface, not an inversion of the document:
+   native scrollbars, controls and status dots need local contrast too. */
+html[data-smeidu-reframe][data-rf-theme="eink"] :is([data-coding-sidebar], [data-coding-drawer-kept]),
+html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-title-bar]:not([data-top-bar="row"]) {
+	color-scheme: dark;
+	--semantic-color-background-canvas: #222;
+	--semantic-color-background-surface: #222;
+	--semantic-color-background-fill-ghost-neutral-hover: #333;
+	--semantic-color-background-fill-ghost-neutral-active: #444;
+	--semantic-color-background-fill-secondary: #333;
+	--semantic-color-background-fill-secondary-hover: #444;
+	--semantic-color-background-fill-secondary-active: #555;
+	--semantic-color-background-fill-primary-information: #f5f5f3;
+	--semantic-color-text-on-primary-fill: #222;
+	--semantic-color-border-edge: #555;
+	--semantic-color-border-secondary: #555;
+	--semantic-color-border-primary: #999;
+	--semantic-color-text-primary: #f5f5f3;
+	--semantic-color-text-secondary: #ccc;
+	--semantic-color-text-information: #eee;
+	--semantic-color-text-link: #eee;
+	--semantic-color-text-negative: #ffb4ad;
+	/* Token aliases resolve where declared; rebind the icon aliases here. */
+	--semantic-color-icon-primary: var(--semantic-color-text-primary);
+	--semantic-color-icon-secondary: var(--semantic-color-text-secondary);
+	--semantic-color-icon-information: var(--semantic-color-text-information);
+	--semantic-color-icon-negative: var(--semantic-color-text-negative);
+	--semantic-color-focus-ring: #fff;
+	--semantic-color-focus-halo: #ffffffa6;
+	background: var(--semantic-color-background-canvas);
+	color: var(--semantic-color-text-primary);
+}
+
+/* A desktop shell overlays the machine switcher on the shared row.
+   Keep the reserved strip dark even with the rail collapsed or resized.
+   Don't cover the tabs and account controls inside the usable span. */
+html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][data-bar="row"]::before {
+	content: "";
+	position: fixed;
+	z-index: 1;
+	top: var(--titlebar-area-y);
+	left: 0;
+	width: var(--titlebar-area-x);
+	height: var(--titlebar-area-height);
+	pointer-events: none;
+	background: #222;
+}
+
+/* Pi's pixel marks use hard-coded fills. Follow the local foreground:
+   ink on paper in the title bar, paper on charcoal in the rail. */
+html[data-smeidu-reframe][data-rf-theme="eink"] :is(
+		[data-title-bar-home],
+		[data-coding-pi-mark],
+		[data-coding-start-composer],
+		[data-coding-start-denied]
+	)
+	svg[viewBox="0 0 4 4"]
+	rect {
+	fill: var(--semantic-color-icon-primary);
+}
+html[data-smeidu-reframe][data-rf-theme="eink"]
+	:is([data-coding-rail-actions], [data-coding-rail-foot], [data-coding-opens-in])
+	:is(svg, img, canvas) {
+	filter: grayscale(1);
+}
+html[data-smeidu-reframe][data-rf-theme="eink"] [data-transcript-sender] {
+	font: 500 11px / 1.5 var(--semantic-font-family-code);
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: #444;
+}
+html[data-smeidu-reframe][data-rf-theme="eink"] [data-composer-field] {
+	background-color: #fff;
+	border: 2px solid #111;
+	border-radius: 10px;
+	box-shadow: none;
+}
+html[data-smeidu-reframe][data-rf-theme="eink"] [data-composer-field]:focus-within {
+	outline: 1px solid #111;
+	outline-offset: 3px;
+}

@@ -1,0 +1,17 @@
+{
+	"date": "2026-09-05",
+	"source": "https://github.com/google/fonts/tree/main/ofl",
+	"processing": "Roboto width fixed at 100; both subset Latin/Latin Extended/punctuation; WOFF2; weight axis retained",
+	"fonts": [
+		{
+			"file": "Roboto-VF.woff2",
+			"sha256": "21725ed9136617a3185e20e784428020d06199e67435b31fb1a4fabd10b9bfc1",
+			"axes": [["wght", 100.0, 900.0]]
+		},
+		{
+			"file": "RobotoMono-VF.woff2",
+			"sha256": "3a31a7cc457249efe99f7b21d0ee96c19edf43c39c6bee7a18fb324b6a3299b2",
+			"axes": [["wght", 100.0, 700.0]]
+		}
+	]
+}

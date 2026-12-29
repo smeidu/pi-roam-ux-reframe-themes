@@ -1,0 +1,154 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>UX-reframe · Pineapple working mark</title>
+<style>
+  body { background:#11252a; color:white; font:16px system-ui; margin:4rem; }
+  canvas { vertical-align:middle; }
+  a { color:#ffda74; }
+</style>
+<p><canvas id="tiny" width="32" height="32" style="width:16px;height:16px"></canvas> Working…</p>
+<canvas id="large" width="192" height="192" style="width:96px;height:96px"></canvas>
+<p><a download="pineapple-strip.png">Save 2× sprite strip</a></p>
+<script>
+// Offline artwork source, not loaded by the plugin. Draw in the mark's 16-unit square.
+// 5 seconds at 24 fps. Last cell duplicates the first for CSS steps(120).
+const strip = document.createElement("canvas");
+strip.width = 121 * 32;
+strip.height = 32;
+const sprite = strip.getContext("2d");
+sprite.imageSmoothingQuality = "high";
+const tiny = document.querySelector("#tiny").getContext("2d");
+const c = document.querySelector("#large").getContext("2d");
+c.scale(12, 12);
+const {sin, PI, min, max} = Math;
+const mix = (a,b,t) => a+(b-a)*t;
+const ramp = (f,a,b) => min(1,max(0,(f-a)/(b-a)));
+function ease(f,a,b) {
+  const t = ramp(f,a,b);
+  return t*t*(3-2*t);
+}
+function shape(color,d) {
+  c.fillStyle=color;
+  c.fill(new Path2D(d));
+}
+function oval(color,x,y,rx,ry) {
+  c.fillStyle=color;
+  c.beginPath();
+  c.ellipse(x,y,rx,ry,0,0,2*PI);
+  c.fill();
+}
+function star(x,y,r) {
+  if (r<=0) return;
+  c.save();
+  c.translate(x,y);
+  c.scale(r,r);
+  shape("#fffad4","M0 -1.25 Q.15 -.2 1 0 Q.15 .2 0 1.25 Q-.15 .2 -1 0 Q-.15 -.2 0 -1.25");
+  c.restore();
+}
+function crown() {
+  shape("#23bd93","M-1 0 Q-4 -1 -5 -4.7 Q-1 -4.4 0 -1 Q1 -4.4 5 -4.7 Q4 -1 1 0Z");
+  shape("#9df797","M0 0 Q-2.8 -2 0 -6.0 Q2.8 -2 0 0");
+  shape("#59e987","M0 0 Q-3.5 .4 -5.8 -2.4 Q-2.4 -3.1 0 -.8 Q2.4 -3.1 5.8 -2.4 Q3.5 .4 0 0");
+}
+// Coordinates relative to the crown's base. Two dark seeds double as eyes.
+function whole(f,scale,tilt,hop) {
+  c.save();
+  c.translate(8,15.4-hop-5*scale);
+  c.rotate(tilt);
+  c.scale(scale,scale);
+  c.translate(0,-4);
+  crown();
+  const gold=c.createLinearGradient(-3,-.4,3,8.4);
+  gold.addColorStop(0,"#fff399");
+  gold.addColorStop(.4,"#ffdc50");
+  gold.addColorStop(1,"#ff9b24");
+  shape(gold,"M0 -1 C4.3 -1 5.1 1.3 5.1 4.7 Q5.1 9 0 9 Q-5.1 9 -5.1 4.7 C-5.1 1.3 -4.3 -1 0 -1");
+  for (const x of [-2,1.3]) {
+    c.save();
+    c.translate(x,.05);
+    shape("#e78b19","M-1 0 L0 .65 L1 0 L0 1.6Z");
+    c.restore();
+  }
+  const blink = 1-.89*sin(PI*ramp(f,35,40));
+  oval("#382714",-2.15,3.8,.85,1.13);
+  oval("#382714",2.15,3.8,.85,1.13*blink);
+  shape("#633008","M-1.6 5.25 Q0 6.05 1.6 5.25 Q0 8.8 -1.6 5.25");
+  oval("#ff8432",-3.63,5.27,.83,.5);
+  oval("#ff8432",3.63,5.27,.83,.5);
+  c.restore();
+}
+function ring(y,tilt,scale,squash) {
+  c.save();
+  c.translate(8,y);
+  c.rotate(tilt);
+  c.scale(scale*(1+.1*squash),scale*.76*(1-.28*squash));
+  shape("#fa961b","M-5.7 -.35 H5.7 V.8 C5.7 2.8 -5.7 2.8 -5.7 .8Z");
+  oval("#ffdb48",0,-.4,5.7,1.58);
+  oval("#fff49d",0,-.65,5,1.12);
+  oval("#9b4e17",0,-.46,2.1,.74);
+  c.restore();
+}
+function paint(f) {
+  c.clearRect(0,0,16,16);
+  if (f<52) {
+    const grow = ease(f,3,31);
+    const sway = sin(PI*2*f/30);
+    whole(f,.63+.37*grow, .20*sway*(1-ease(f,30,46)), .85*sin(PI*ramp(f,5,25)));
+    star(14,4,1.53*sin(PI*ramp(f,24,38)));
+    // Two quick glints through the skin, then the three cuts spring apart.
+    for(const [y,start] of [[8.6,42],[11.9,45]]) {
+      const t=ease(f,start,start+6);
+      c.fillStyle="#95511a";
+      c.fillRect(2.95,y,10.1*t,.86);
+      star(2+12*t,y,1.6*sin(PI*t));
+    }
+    return;
+  }
+  const burst=ease(f,52,64);
+  const close=ease(f,104,117);
+  c.save();
+  c.globalAlpha=1-ease(f,110,114);
+  for (let i=0;i<3;i++) {
+    // Lift together; fall in order, with a little squash on each landing.
+    const impact=74+9*i;
+    const fall=ramp(f,impact-11,impact)**2;
+    const bounce=sin(PI*ramp(f,impact,impact+7));
+    const lifted=mix(13.65-i*3.4,9.55-i*3.55,burst);
+    const landed=13.65-i*3.62;
+    const y=mix(lifted,landed,fall)-.86*bounce;
+    const tilt=(i===1?-.11:.09)*sin(PI*ramp(f,52,impact));
+    ring(mix(y,14.2-i*1.93,close),tilt,mix(.9+.1*burst,.56,close),sin(PI*ramp(f,impact-2,impact+2)));
+  }
+  c.restore();
+  // The leaves pop off, then come back as the little pineapple's hat.
+  if (f<61 || f>=96) {
+    c.save();
+    const down=ramp(f,96,109)**2;
+    c.translate(8,f<61?6.4-8*ease(f,52,61):mix(-1,9.75,down));
+    c.rotate(f<61?-.26*burst:.28*(1-down));
+    const size=f<61?1:.63;
+    c.scale(size,size);
+    crown();
+    c.restore();
+  }
+  if(f>109) {
+    c.save();
+    c.globalAlpha=ease(f,109,113);
+    whole(f,.63,0,.54*sin(PI*ramp(f,111,120)));
+    c.restore();
+  }
+}
+for(let f=0;f<=120;f++){
+  paint(f%120);
+  sprite.drawImage(c.canvas,f*32,0,32,32);
+}
+document.querySelector("a").href=strip.toDataURL();
+function preview(time) {
+  const f=Math.floor(time*.024)%120;
+  paint(f);
+  tiny.clearRect(0,0,32,32);
+  tiny.drawImage(strip,f*32,0,32,32,0,0,32,32);
+  requestAnimationFrame(preview);
+}
+requestAnimationFrame(preview);
+</script>

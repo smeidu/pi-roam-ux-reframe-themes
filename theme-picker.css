@@ -1,0 +1,202 @@
+.rf-themes {
+	padding: 0.75rem var(--semantic-dimension-space-padding-small);
+	min-inline-size: 0;
+	container-type: inline-size;
+}
+.rf-themes fieldset {
+	min-inline-size: 0;
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+.rf-themes legend {
+	padding: 0;
+	font: 500 1rem / 1.4 var(--semantic-font-family-ui);
+}
+.rf-themes p {
+	margin: 0.5rem 0 0;
+	font: 400 0.875rem / 1.45 var(--semantic-font-family-ui);
+	color: var(--semantic-color-text-secondary);
+}
+.rf-options {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.625rem;
+	padding-block: 0.65rem 0.25rem;
+}
+.rf-options label {
+	display: grid;
+	align-content: start;
+	grid-template-columns: 1rem 1fr;
+	gap: 0.5rem 0.375rem;
+	font: 500 0.875rem / 1.25 var(--semantic-font-family-ui);
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+.rf-options input {
+	appearance: auto;
+	inline-size: 0.95rem;
+	block-size: 0.95rem;
+	margin: 0.05rem 0 0;
+	cursor: inherit;
+	accent-color: var(--rf-accent, #006c64);
+}
+.rf-sample {
+	position: relative;
+	overflow: hidden;
+	background: var(--sample-page, #fff);
+	color: var(--sample-ink);
+	grid-column: 1 / -1;
+	grid-row: 1;
+	border: 1px solid var(--sample-line);
+	block-size: 4.25rem;
+	border-radius: 0.55rem;
+}
+.rf-options input:checked + .rf-sample {
+	outline: 2px solid var(--rf-accent, var(--semantic-color-text-primary));
+	outline-offset: 2px;
+}
+.rf-options input:focus-visible + .rf-sample {
+	outline: 3px double var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+.rf-options label:hover .rf-sample {
+	border-color: var(--sample-ink);
+}
+.rf-sample-rail {
+	position: absolute;
+	inset: 0 75% 0 0;
+	background: var(--sample-paper);
+	border-right: 1px solid var(--sample-line);
+}
+.rf-sample-rail::before,
+.rf-sample-text::after {
+	content: "";
+	position: absolute;
+	top: 0.62rem;
+	left: 16%;
+	inline-size: 68%;
+	block-size: 0.23rem;
+	background: var(--sample-accent);
+	border-radius: 0.12rem;
+	box-shadow:
+		0 0.55rem var(--sample-line),
+		0 1.1rem var(--sample-line);
+}
+.rf-sample-text {
+	position: absolute;
+	inset: 0.35rem 0 0 33%;
+	font:
+		620 1.3rem / 1.2 "UX-reframe Roboto",
+		sans-serif;
+	letter-spacing: -0.035em;
+}
+.rf-sample-text::after {
+	top: 1.95rem;
+	left: 0;
+	width: 45%;
+	height: 0.18rem;
+	background: var(--sample-line);
+	box-shadow: 0 0.47rem var(--sample-line);
+}
+.rf-sample-send {
+	position: absolute;
+	bottom: 0.4rem;
+	right: 0.4rem;
+	display: grid;
+	place-items: center;
+	background: var(--sample-accent);
+	color: white;
+	width: 1.1rem;
+	height: 1.1rem;
+	border-radius: 50%;
+	font: bold 0.85rem / 1 system-ui;
+}
+[data-rf-option="elanor"] {
+	--sample-accent: #006c64;
+}
+/* Preview the native setting even when a different theme is selected. */
+[data-rf-option="elanor"] .rf-sample {
+	color-scheme: light;
+	--sample-page: light-dark(#fcfcfc, #1b1b1b);
+	--sample-paper: light-dark(#efefef, #292929);
+	--sample-line: light-dark(#cacaca, #676767);
+	--sample-ink: light-dark(#171717, #f5f5f5);
+}
+:root[data-color-scheme="dark"] [data-rf-option="elanor"] .rf-sample {
+	color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) [data-rf-option="elanor"] .rf-sample {
+		color-scheme: dark;
+	}
+}
+[data-rf-option="elanor"] .rf-sample-text {
+	font-family: var(--primitive-font-family-serif);
+	font-weight: 500;
+}
+[data-rf-option="eink"] {
+	--sample-paper: #222;
+	--sample-line: #777;
+	--sample-ink: #111;
+	--sample-accent: #111;
+}
+[data-rf-option="eink"] .rf-sample-rail {
+	--sample-accent: #f5f5f3;
+	--sample-line: #aaa;
+	border-right: none;
+}
+[data-rf-option="eink"] .rf-sample {
+	border: 2px solid #111;
+}
+[data-rf-option="smeidu"] .rf-sample-text {
+	font-family: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
+}
+[data-rf-option="smeidu"] {
+	--sample-paper: #f7f5f2;
+	--sample-line: #d3cec9;
+	--sample-ink: #1e1919;
+	--sample-accent: #0061fe;
+}
+[data-rf-option="pineapple"] {
+	--sample-paper: #102525d9;
+	--sample-line: #bde8ddab;
+	--sample-ink: #fff;
+	--sample-accent: #ffd467;
+}
+[data-rf-option="pineapple"] .rf-sample {
+	background:
+		linear-gradient(90deg, #041916bf, #0419164d),
+		url("./images/kauai.webp") center 48% / cover;
+	text-shadow: 0 1px 5px #000;
+}
+[data-rf-option="pineapple"] .rf-sample-send {
+	color: #132821;
+	text-shadow: none;
+}
+@container (max-width: 39rem) {
+	.rf-options {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@container (max-width: 22rem) {
+	.rf-options {
+		grid-template-columns: 1fr;
+	}
+	.rf-options label {
+		grid-template-columns: 5.5rem 1rem 1fr;
+		gap: 0.65rem;
+		align-items: center;
+	}
+	.rf-sample {
+		grid-column: 1;
+		height: 3.25rem;
+	}
+	.rf-sample-text {
+		font-size: 1rem;
+	}
+	.rf-sample-text::after {
+		top: 1.4rem;
+		width: 36%;
+	}
+}

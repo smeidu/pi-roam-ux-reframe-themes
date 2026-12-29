@@ -1,0 +1,13 @@
+/* UX-006: highlight only the available Send action, never Stop, disabled controls or menus. */
+@media (forced-colors: none) {
+	html[data-smeidu-reframe] button[data-composer-send]:enabled:not([aria-disabled="true"]) {
+		background-color: var(--rf-accent, #006c64);
+		color: var(--rf-on-accent, #fff);
+	}
+
+	@media (hover: hover) {
+		html[data-smeidu-reframe] button[data-composer-send]:enabled:not([aria-disabled="true"]):hover {
+			background-color: var(--rf-hover, #00564f);
+		}
+	}
+}

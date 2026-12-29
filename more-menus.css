@@ -1,0 +1,70 @@
+[data-rf-more] {
+	display: inline-grid;
+	place-items: center;
+	border: none;
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	border-radius: 999px;
+	cursor: pointer;
+	padding: 0.1rem 0.38rem;
+}
+[data-rf-more="session"] {
+	background: var(--rf-control, #ffffff15);
+	min-width: 2.4rem;
+	min-height: 1.7rem;
+}
+[data-rf-more] svg {
+	width: 1.1rem;
+	height: 1.1rem;
+}
+[data-rf-more]:is(:hover, :focus-visible, [aria-expanded="true"]),
+[data-rf-menu] button:is(:hover, :focus-visible) {
+	background: var(--rf-soft, #ffffff24);
+	color: var(--rf-accent);
+}
+[data-rf-menu] {
+	background: var(--rf-glass, var(--semantic-color-background-surface));
+	box-shadow: var(--rf-rim, var(--semantic-shadow-popup));
+	backdrop-filter: var(--rf-blur, none);
+	-webkit-backdrop-filter: var(--rf-blur, none);
+	display: grid;
+	gap: 0.4rem;
+	padding: 0.9rem;
+	max-inline-size: min(24rem, 90vw);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+	border-radius: var(--rf-menu-radius, 1.1rem);
+}
+[data-rf-menu] .rf-location {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+[data-rf-menu] [data-composer-figures] {
+	flex-wrap: wrap;
+}
+[data-rf-menu] time {
+	color: var(--semantic-color-text-secondary);
+}
+[data-rf-menu="answer"] button {
+	font: inherit;
+	color: var(--semantic-color-text-link);
+	background: var(--rf-control, #ffffff10);
+	border: none;
+	border-radius: 0.6rem;
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+}
+
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-menu] {
+	border: 1px solid var(--rf-rule);
+	--rf-menu-radius: var(--semantic-dimension-radius-large);
+}
+@media (max-width: 48rem) {
+	html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-rf-more] {
+		min-inline-size: 2.5rem;
+		min-block-size: 2.25rem;
+	}
+}

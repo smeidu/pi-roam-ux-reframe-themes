@@ -1,0 +1,223 @@
+/* Deep lagoon, pineapple gold and sea glass. Keep native controls dark
+   even when this person's underlying Pi appearance is light. */
+html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
+	color-scheme: dark;
+	--rf-paper: #101e21;
+	--rf-accent: #ffda74;
+	--rf-hover: #ffe9a8;
+	--rf-on-accent: #17251c;
+	--rf-heading-weight: 650;
+	--rf-glass: linear-gradient(145deg, #ffffff0f, transparent 75%), #0b1c21c9;
+	--rf-rim: inset 0 1px 0 #ffffff45, inset 0 0 0 1px #effff725, 0 6px 16px -8px #0007;
+	--rf-blur: blur(22px) saturate(135%);
+	--rf-wallpaper: linear-gradient(180deg, #081b1f26, #0416171f 48%, #04141599), url("./images/kauai.webp");
+	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
+	--semantic-font-family-prose: var(--semantic-font-family-ui);
+	--semantic-font-family-code: "UX-reframe Roboto Mono", monospace;
+	--semantic-dimension-radius-small: 9px;
+	--semantic-dimension-radius-medium: 14px;
+	--semantic-dimension-radius-large: 21px;
+	--semantic-shadow-popup: 0 12px 40px -10px #0009, inset 0 1px 0 #fff2;
+	--semantic-color-background-canvas: var(--rf-paper);
+	--semantic-color-background-surface: #18292c;
+	--semantic-color-background-skeleton: #344649;
+	--semantic-color-background-backdrop: #06101275;
+	--semantic-color-background-activity: #ffffff0d;
+	--semantic-color-background-fill-inverse: #eefaf6;
+	--semantic-color-background-fill-inverse-hover: #cfeee5;
+	--semantic-color-background-fill-inverse-active: #b3dfd1;
+	--semantic-color-background-fill-primary: #126952;
+	--semantic-color-background-fill-primary-hover: #19765d;
+	--semantic-color-background-fill-primary-active: #0e5846;
+	--semantic-color-background-fill-primary-information: #126952;
+	--semantic-color-background-fill-primary-information-hover: #19765d;
+	--semantic-color-background-fill-primary-information-active: #0e5846;
+	--semantic-color-background-fill-selected: var(--rf-accent);
+	--semantic-color-background-fill-selected-hover: var(--rf-hover);
+	--semantic-color-background-fill-selected-active: #ffbf40;
+	--semantic-color-background-fill-secondary: #304446;
+	--semantic-color-background-fill-secondary-hover: #405456;
+	--semantic-color-background-fill-secondary-active: #506264;
+	--semantic-color-background-fill-secondary-information: #244942;
+	--semantic-color-background-fill-secondary-information-hover: #2e584e;
+	--semantic-color-background-fill-secondary-information-active: #346158;
+	--semantic-color-background-fill-ghost-hover: #adffde1a;
+	--semantic-color-background-fill-ghost-active: #adffde2a;
+	--semantic-color-background-fill-ghost-information-hover: #adffde1a;
+	--semantic-color-background-fill-ghost-information-active: #adffde2a;
+	--semantic-color-background-fill-ghost-neutral-hover: #ffffff14;
+	--semantic-color-background-fill-ghost-neutral-active: #ffffff24;
+	--semantic-color-background-switch: #78918f;
+	--semantic-color-background-switch-knob: var(--rf-on-accent);
+	--semantic-color-icon-on-selected-fill: var(--rf-on-accent);
+	--semantic-color-border-edge: #ffffff1a;
+	--semantic-color-border-primary: #809991;
+	--semantic-color-border-secondary: #ffffff28;
+	--semantic-color-border-information: #8debc9;
+	--semantic-color-focus-ring: var(--rf-accent);
+	--semantic-color-focus-halo: #ffda7438;
+	--semantic-color-text-primary: #f5fbf8;
+	--semantic-color-text-secondary: #bfd1cf;
+	--semantic-color-text-information: #8debc9;
+	--semantic-color-text-link: #91f5d0;
+	--semantic-color-text-on-inverse-fill: #102522;
+	--semantic-color-text-on-secondary-fill: #def0eb;
+	--semantic-color-text-on-secondary-fill-information: #aaf6da;
+	--semantic-color-text-code: #eef9f4;
+	--semantic-color-text-code-comment: #afc7c3;
+	--semantic-color-text-code-punctuation: #bbd5cf;
+	--semantic-color-text-code-function: #ffdf89;
+	--semantic-color-text-code-number: #85edd0;
+	--semantic-color-text-code-keyword: #8dd9ff;
+	--semantic-color-text-code-variable: #c5eafb;
+	--semantic-color-text-code-type: #d6b7ff;
+	--semantic-color-text-code-string: #ffb798;
+	--semantic-color-text-message-sender-1: #92eacb;
+	--semantic-color-text-message-sender-2: #ffa995;
+	--semantic-color-text-message-sender-3: #c0ed90;
+	--semantic-color-text-message-sender-4: #d6b7ff;
+	--semantic-color-text-message-sender-5: #8dd9ff;
+	--semantic-color-text-message-sender-6: #ffdf89;
+	--semantic-color-logo-monochrome: #f4fffc;
+	--semantic-color-logo-wordmark: #c7e1d6;
+	--semantic-color-logo-earendil: #c7e1d6;
+
+	--semantic-color-text-positive: #8ef4bf;
+	--semantic-color-text-on-secondary-fill-positive: #8ef4bf;
+	--semantic-color-border-positive: #8ef4bf;
+	--semantic-color-focus-ring-positive: #8ef4bf;
+	--semantic-color-background-fill-secondary-positive: color-mix(in srgb, #8ef4bf 12%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(in srgb, #8ef4bf 18%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-positive-active: color-mix(in srgb, #8ef4bf 24%, var(--rf-paper));
+
+	--semantic-color-text-warning: #ffda74;
+	--semantic-color-text-on-secondary-fill-warning: #ffda74;
+	--semantic-color-border-warning: #ffda74;
+	--semantic-color-focus-ring-warning: #ffda74;
+	--semantic-color-background-fill-secondary-warning: color-mix(in srgb, #ffda74 12%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(in srgb, #ffda74 18%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-warning-active: color-mix(in srgb, #ffda74 24%, var(--rf-paper));
+
+	--semantic-color-text-negative: #ffaba4;
+	--semantic-color-text-on-secondary-fill-negative: #ffaba4;
+	--semantic-color-border-negative: #ffaba4;
+	--semantic-color-focus-ring-negative: #ffaba4;
+	--semantic-color-background-fill-secondary-negative: color-mix(in srgb, #ffaba4 12%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(in srgb, #ffaba4 18%, var(--rf-paper));
+	--semantic-color-background-fill-secondary-negative-active: color-mix(in srgb, #ffaba4 24%, var(--rf-paper));
+}
+
+/* Pin the landscape to the pane, not the scroller or the viewport.
+   Pi's coding and standard views both place the transcript and dock here. */
+@media (forced-colors: none) {
+	html[data-smeidu-reframe][data-rf-theme="pineapple"] {
+		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
+			background: var(--rf-wallpaper) center / cover no-repeat;
+		}
+		/* The stock fades paint opaque rectangles over a photo. Give the
+		   floating controls their own contrast instead. */
+		& [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before,
+		& [data-transcript-scroller] + [aria-hidden="true"] {
+			background-color: transparent;
+		}
+		&
+			:is(
+				[data-transcript-answer],
+				[data-transcript-user] > :first-child,
+				[data-composer],
+				[data-coding-start-composer]
+			) {
+			background: var(--rf-glass);
+			box-shadow: var(--rf-rim);
+			backdrop-filter: var(--rf-blur);
+			-webkit-backdrop-filter: var(--rf-blur);
+			border-radius: 1.35rem;
+		}
+		& [data-main-foot] :is([data-coding-here], [data-subagents-bar]) {
+			background: var(--rf-glass);
+			border-radius: 1rem;
+			box-shadow: var(--rf-rim);
+		}
+		& [data-transcript-answer-foot] {
+			margin-block-start: 0.6rem;
+			--action-gap: 0.4rem;
+		}
+		& [data-transcript-answer] {
+			padding: clamp(0.85rem, 2cqi, 1.35rem);
+			border-end-start-radius: 0.42rem;
+			margin-block: 0.22rem;
+		}
+		& [data-transcript-user] > :first-child {
+			background: linear-gradient(145deg, #ffffff12, transparent), #0a433acb;
+			border-end-end-radius: 0.42rem;
+			padding: 0.95rem 1.15rem;
+		}
+		& [data-transcript-user] time {
+			color: #cef1e4;
+		}
+		&
+			[data-transcript]
+			[data-row-key]:not(:has([data-transcript-answer], [data-transcript-user]))
+			> :not([aria-hidden="true"], :empty) {
+			background-color: #0f2124df;
+			border-radius: 1rem;
+			padding-inline: 1.15rem;
+			box-shadow: inset 0 0 0 1px #ffffff18;
+		}
+		& [data-transcript-edge] {
+			inline-size: fit-content;
+			margin-inline: auto;
+		}
+		& [data-composer] {
+			--transcript-composer-hang: 0;
+			background: linear-gradient(150deg, #ffffff14, transparent 65%), #0d2329b8;
+			padding: 0.35rem 0.6rem 0.4rem;
+			border-radius: 1.6rem;
+		}
+		& [data-composer]:has([data-composer-field]:focus-within) {
+			box-shadow:
+				var(--rf-rim),
+				inset 0 0 0 1px #ffda7499;
+		}
+		& [data-composer-field] {
+			background: transparent;
+			border-color: transparent;
+			box-shadow: none;
+		}
+		& [data-composer-send] {
+			border-radius: 50%;
+		}
+		& [data-coding-start-composer] {
+			padding: clamp(1rem, 3vw, 2rem);
+		}
+		& [data-coding-sidebar] {
+			background: linear-gradient(165deg, #19312f, #101e21 55%);
+		}
+	}
+}
+
+/* The activity ticker draws its mark directly; the rail and subagents use
+   WorkingMark. Change only the paint, keeping Pi's box, labels and idle state.
+   The 121st cell repeats the first so each step moves by exactly one cell. */
+html[data-smeidu-reframe][data-rf-theme="pineapple"] :is(
+		[data-transcript-working],
+		[data-session-mark="working"],
+		[data-subagents-summary],
+		[data-subagents-row]
+	)
+	span[data-working] {
+	background: url("./images/pineapple-strip.webp") 25% 0 / 12100% 100% no-repeat;
+	animation: none;
+	@media (prefers-reduced-motion: no-preference) {
+		animation: rf-pineapple-slice 5s steps(120, end) infinite;
+	}
+}
+
+@keyframes rf-pineapple-slice {
+	from {
+		background-position-x: 0%;
+	}
+	to {
+		background-position-x: 100%;
+	}
+}
