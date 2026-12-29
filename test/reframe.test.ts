@@ -265,6 +265,18 @@ for (const theme of ["pineapple", "smeidu"]) {
 				),
 				tropical,
 			);
+			if (tropical) {
+				assert.equal(
+					await browser.evaluate(
+						'getComputedStyle(document.querySelector("[data-transcript-user] > :first-child")).backgroundColor',
+					),
+					"rgb(255, 231, 163)",
+				);
+				assert.equal(
+					await browser.evaluate('getComputedStyle(document.querySelector("[data-transcript-user] > :first-child")).color'),
+					"rgb(23, 20, 12)",
+				);
+			}
 			assert.equal(
 				await browser.evaluate('!!document.querySelector("[data-composer-footer] [data-composer-figures]")'),
 				false,

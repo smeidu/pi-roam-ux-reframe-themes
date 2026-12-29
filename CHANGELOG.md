@@ -1,3 +1,7 @@
+## [0.1.6]
+
+- **Pineapple** gives human messages a soft yellow card and black text, so they stand apart from Pi’s dark glass answers.
+
 ## [0.1.5]
 
 - **smeidu’s choice** uses the approved Honey linen chat background: warmth from the top, light paper texture, and small Pi-coloured pixel fragments in the upper corners. The sidebar is unchanged.
