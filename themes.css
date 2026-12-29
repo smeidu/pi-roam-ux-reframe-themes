@@ -316,22 +316,29 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	& :is([data-coding-start], [data-transcript-session], [data-transcript]) {
 		background-color: var(--rf-paper);
 	}
-	/* Honey linen, as chosen in the paper study: warmth from the top at 39%,
-	   texture at 16%. Fragments stay in the pane while the transcript scrolls. */
+	/* Apricot mist, as chosen in the paper study: warmth at both edges, gradient 44%,
+	   texture 71%. Fragments stay in the pane while the transcript scrolls. */
 	@media (forced-colors: none) {
 		& :is([data-coding-session], [data-transcript-session], [data-coding-start]) {
 			--semantic-color-background-canvas: #fffcf5;
 		}
-		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
+		&
+			:is(
+				[data-coding-start],
+				[data-transcript-session],
+				[data-coding-session] div:has([data-transcript]):has([data-composer])
+			) {
 			background-color: #fffcf5;
 			background-image:
 				url("./images/ember-bits-left.webp"), url("./images/ember-bits-right.webp"),
-				radial-gradient(ellipse 85% 85% at 50% 0%, #efb8602c, transparent 82%),
-				linear-gradient(to top, transparent 0%, transparent 17%, #ffdc874e 100%), url("./images/ember-linen.webp");
-			background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+				radial-gradient(ellipse 85% 85% at 50% 0%, #ffad8b31, transparent 82%),
+				radial-gradient(ellipse 85% 85% at 50% 100%, #ffc09e3b, transparent 82%),
+				linear-gradient(to top, #ffc09e3b 0%, transparent 50%, #ffbf9e58 100%), url("./images/ember-apricot.webp");
+			background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
 			background-position:
 				left 0.6rem top 0.35rem,
 				right 0.6rem top 0.35rem,
+				center,
 				center,
 				center,
 				center;
@@ -340,11 +347,13 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 				7.5rem auto,
 				auto,
 				auto,
+				auto,
 				192px;
-			background-blend-mode: normal, normal, normal, normal, multiply;
+			background-blend-mode: normal, normal, normal, normal, normal, multiply;
 		}
-		& [data-transcript] {
+		& :is([data-transcript], [data-coding-session] div:has(> [data-transcript])) {
 			background-color: transparent;
+			background-image: none;
 		}
 		/* Pi's lower fade paints a flat veil. Leave the linen continuous. */
 		& [data-transcript-scroller] + [aria-hidden="true"] {

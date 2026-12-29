@@ -1,3 +1,7 @@
+## [0.1.7]
+
+- **smeidu’s choice** uses the approved Apricot mist chat background: warmth at both edges, a 44% gradient and 71% paper texture. The sidebar and pixel fragments stay.
+
 ## [0.1.6]
 
 - **Pineapple** gives human messages a soft yellow card and black text, so they stand apart from Pi’s dark glass answers.

@@ -255,7 +255,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.wait('document.querySelector("[data-rf-more=answer]")');
 			assert.equal(
 				await browser.evaluate(
-					`getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("${tropical ? "coast" : "ember-linen"}")`,
+					`getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("${tropical ? "coast" : "ember-apricot"}")`,
 				),
 				true,
 			);
@@ -273,7 +273,9 @@ for (const theme of ["pineapple", "smeidu"]) {
 					"rgb(255, 231, 163)",
 				);
 				assert.equal(
-					await browser.evaluate('getComputedStyle(document.querySelector("[data-transcript-user] > :first-child")).color'),
+					await browser.evaluate(
+						'getComputedStyle(document.querySelector("[data-transcript-user] > :first-child")).color',
+					),
 					"rgb(23, 20, 12)",
 				);
 			}
@@ -293,7 +295,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 				const paper = await browser.evaluate(`(() => {
 					const pane = document.querySelector("[data-transcript]").parentElement;
 					const paint = getComputedStyle(pane);
-					return [paint.backgroundColor, paint.backgroundImage.includes("ember-linen"), paint.backgroundImage.includes("ember-bits"), paint.backgroundImage.includes("linear-gradient")];
+					return [paint.backgroundColor, paint.backgroundImage.includes("ember-apricot"), paint.backgroundImage.includes("ember-bits"), paint.backgroundImage.includes("linear-gradient")];
 				})()`);
 				assert.deepEqual(paper, ["rgb(255, 252, 245)", true, true, true]);
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
