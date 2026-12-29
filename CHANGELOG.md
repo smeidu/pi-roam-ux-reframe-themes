@@ -1,3 +1,8 @@
+## [0.1.3]
+
+- **Pineapple** replaces the rainforest illustration with Sunset Save Point, an original pixel-art Hawaiian beach. Four compositions keep the cove and pineapples in view across wide screens, narrow panes and phones.
+- Updated the theme picker and previews. The dark glass cards, golden controls and working pineapple are unchanged.
+
 ## [0.1.2]
 
 - **smeidu’s choice** shortens the composer’s model label to names like Astra, Grok and Opus. The thinking level, model selection, search and full dropdown labels are unchanged.

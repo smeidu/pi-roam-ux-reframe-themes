@@ -10,7 +10,6 @@ html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
 	--rf-glass: linear-gradient(145deg, #ffffff0f, transparent 75%), #0b1c21c9;
 	--rf-rim: inset 0 1px 0 #ffffff45, inset 0 0 0 1px #effff725, 0 6px 16px -8px #0007;
 	--rf-blur: blur(22px) saturate(135%);
-	--rf-wallpaper: linear-gradient(180deg, #081b1f26, #0416171f 48%, #04141599), url("./images/kauai.webp");
 	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
 	--semantic-font-family-prose: var(--semantic-font-family-ui);
 	--semantic-font-family-code: "UX-reframe Roboto Mono", monospace;
@@ -112,9 +111,26 @@ html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
 @media (forced-colors: none) {
 	html[data-smeidu-reframe][data-rf-theme="pineapple"] {
 		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
-			background: var(--rf-wallpaper) center / cover no-repeat;
+			/* Pi's panes expose inline size, not height. Compare that width to
+			   the viewport height so even a split pane can get the portrait art. */
+			--rf-coast: url("./images/coast.webp");
+			@container (width >= 148vh) {
+				--rf-coast: url("./images/coast-wide.webp");
+			}
+			@container (width < 94vh) {
+				--rf-coast: url("./images/coast-tall.webp");
+			}
+			@container (width < 64vh) {
+				--rf-coast: url("./images/coast-phone.webp");
+			}
+			@media (max-aspect-ratio: 2 / 3) {
+				--rf-coast: url("./images/coast-phone.webp");
+			}
+			background:
+				linear-gradient(180deg, #09173626, #04142a0d 55%, #07132614 74%, #07152899),
+				var(--rf-coast) center 64% / cover no-repeat;
 		}
-		/* The stock fades paint opaque rectangles over a photo. Give the
+		/* The stock fades paint opaque rectangles over the artwork. Give the
 		   floating controls their own contrast instead. */
 		& [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before,
 		& [data-transcript-scroller] + [aria-hidden="true"] {

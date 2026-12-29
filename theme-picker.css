@@ -168,7 +168,7 @@
 [data-rf-option="pineapple"] .rf-sample {
 	background:
 		linear-gradient(90deg, #041916bf, #0419164d),
-		url("./images/kauai.webp") center 48% / cover;
+		url("./images/coast-wide.webp") center 64% / cover;
 	text-shadow: 0 1px 5px #000;
 }
 [data-rf-option="pineapple"] .rf-sample-send {

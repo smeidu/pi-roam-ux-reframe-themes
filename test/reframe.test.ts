@@ -283,7 +283,29 @@ for (const theme of ["pineapple", "smeidu"]) {
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");
 				assert.equal(await style("[data-composer-send]", "width"), await style("[data-composer-send]", "height"));
 			};
-			if (!tropical) await checkEmber();
+			const checkCoast = async (width: number, height: number) => {
+				const size = await browser.evaluate(`(async () => {
+					const pane = document.querySelector("[data-transcript]").parentElement;
+					const image = new Image();
+					image.src = getComputedStyle(pane).backgroundImage.split('"')[1];
+					await image.decode();
+					return [image.naturalWidth, image.naturalHeight];
+				})()`);
+				assert.deepEqual(size, [width * 5, height * 5]);
+			};
+			if (tropical) {
+				for (const [width, artWidth, artHeight] of [
+					[1800, 528, 288],
+					[1024, 272, 320],
+					[DESKTOP.width, 384, 320],
+				]) {
+					await browser.size({ ...DESKTOP, width });
+					await browser.settled("[data-transcript-answer]");
+					await checkCoast(artWidth, artHeight);
+					if (process.env.THEME_SHOTS && width !== DESKTOP.width)
+						await browser.screenshot(join(process.env.THEME_SHOTS, `pineapple-${width}.png`));
+				}
+			} else await checkEmber();
 			if (process.env.THEME_SHOTS) {
 				for (const id of tropical ? ["elanor", "eink", "pineapple"] : ["smeidu"]) {
 					await server.host.root(
@@ -329,8 +351,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 			if (!tropical) {
 				await checkEmber();
 				await expectShort("Astra");
-				if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "smeidu-phone.png"));
-			}
+			} else await checkCoast(216, 380);
+			if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, `${theme}-phone.png`));
 			await browser.click("[data-rf-more=answer]");
 			await browser.wait('document.querySelector("[data-rf-menu=answer] time")');
 			if (!tropical) {
