@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { it, type TestContext } from "node:test";
@@ -15,7 +15,6 @@ import {
 	PHONE,
 	person,
 	TEST_MODEL_PROVIDER,
-	testModelProvider,
 	thingsStore,
 } from "@earendil-works/pi-roam/v1/testing";
 import { ReframeEnabled, ReframeTheme } from "../contract.ts";
@@ -155,21 +154,39 @@ it("opts in, persists across reload, isolates people and responds to a second si
 for (const theme of ["pineapple", "smeidu"]) {
 	it(`${theme} keeps chat actions usable behind More and restores native controls`, async (t) => {
 		const source = await copyFixture(t);
+		// Use the real picker with two versioned labels, without signing in to a provider.
+		const catalog = join(source, "..", "catalog");
+		await cp(TEST_MODEL_PROVIDER, catalog, { recursive: true });
+		const manifest = join(catalog, "plugin.json");
+		await writeFile(
+			manifest,
+			JSON.stringify({ ...JSON.parse(await readFile(manifest, "utf8")), name: "reframe.catalog", version: "0.1.0" }),
+		);
+		const contract = join(catalog, "contract.ts");
+		await writeFile(
+			contract,
+			(await readFile(contract, "utf8"))
+				.replace("pi.test-model-provider", "reframe.catalog")
+				.replace("name: id,", 'name: id === "faux-thinking" ? "GPT-6.3 Astra" : "Claude Opus 5.6",'),
+		);
 		const page = await openPage(
-			{ plugins: [source, TEST_MODEL_PROVIDER], viewport: DESKTOP, as: owner, colorScheme: "light" },
+			{ plugins: [source, catalog], viewport: DESKTOP, as: owner, colorScheme: "light" },
 			context,
 		);
 		const { server, browser } = page;
 		try {
 			const store = await thingsStore(server.host, context);
-			const provider = await testModelProvider(
-				server,
+			const provider = await store.make(
 				{
 					workspace: store.pi,
-					by: page.as,
-					script: [
-						"For a quiet morning on **Kauaʻi**, follow the river past the tree ferns. After the rain, look for waterfalls along the ridge.\n\nPack a light rain jacket, good shoes and a picnic for the beach.",
-					],
+					name: "Faux",
+					kind: ids.kind("reframe.catalog.faux"),
+					by: { kind: "person", person: page.as.person },
+					input: {
+						script: [
+							"For a quiet morning on **Kauaʻi**, follow the river past the tree ferns. After the rain, look for waterfalls along the ridge.\n\nPack a light rain jacket, good shoes and a picnic for the beach.",
+						],
+					},
 				},
 				context,
 			);
@@ -178,7 +195,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 					workspace: store.pi,
 					kind: SessionWorkspace.name,
 					name: "A morning on Kauaʻi",
-					input: { model: { provider, model: ids.model("faux-1"), thinking: "off" } },
+					input: { model: { provider, model: ids.model("faux-thinking"), thinking: "high" } },
 					by: { kind: "plugin", plugin: ids.plugin("test.maker") },
 				},
 				context,
@@ -200,6 +217,39 @@ for (const theme of ["pineapple", "smeidu"]) {
 			);
 			await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
 			await browser.wait('document.querySelector("[data-rf-more=session]")');
+			const model = "[data-composer-footer] [data-providers-model-trigger]";
+			const compact = `${model} [data-rf-model]`;
+			const expectShort = async (label: string) => {
+				await browser.wait(`document.querySelector("${compact}")?.dataset.rfModel === "${label}"`);
+				assert.ok(
+					await browser.evaluate(
+						`getComputedStyle(document.querySelector("${compact}"),"::before").content.includes('"${label}"')`,
+					),
+				);
+				assert.equal(
+					await browser.evaluate(`document.querySelector("${model} [data-providers-name]").offsetWidth`),
+					1,
+				);
+			};
+			await browser.settled(model);
+			if (tropical) assert.equal(await browser.evaluate(`!!document.querySelector("${compact}")`), false);
+			else {
+				await expectShort("Astra");
+				assert.equal(await browser.text("[data-providers-thinking]"), "high");
+				await browser.click(model);
+				const astra = '[data-providers-model="faux-thinking"]';
+				const opus = '[data-providers-model="faux-1"]';
+				await browser.settled(astra);
+				assert.match(await browser.text(astra), /GPT-6\.3 Astra.*Faux/s);
+				assert.match(await browser.text(opus), /Claude Opus 5\.6.*Faux/s);
+				await browser.click(opus);
+				await expectShort("Opus");
+				await browser.wait('!document.querySelector("[data-providers-models]")');
+				await browser.click(model);
+				await browser.click(astra);
+				await expectShort("Astra");
+				await browser.wait('!document.querySelector("[data-providers-models]")');
+			}
 			await browser.type("[data-message]", "I have a few hours to explore the island. Where should I go?");
 			await browser.click("[data-composer-send]");
 			await browser.wait('document.querySelector("[data-rf-more=answer]")');
@@ -278,6 +328,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 			assert.equal(await browser.evaluate(`${answerFont}.fontFamily.includes("ALLO")`), !tropical);
 			if (!tropical) {
 				await checkEmber();
+				await expectShort("Astra");
 				if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "smeidu-phone.png"));
 			}
 			await browser.click("[data-rf-more=answer]");
@@ -308,6 +359,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.wait(
 				'!document.querySelector("[data-rf-more]") && document.querySelector("[data-composer-footer] [data-composer-figures]")',
 			);
+			await browser.wait(`!document.querySelector("${compact}")`);
+			assert.match(await browser.text(model), /GPT-6\.3 Astra/);
 			assert.deepEqual(browser.errors, []);
 		} finally {
 			await page.close(context);

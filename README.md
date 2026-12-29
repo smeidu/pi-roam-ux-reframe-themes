@@ -22,13 +22,13 @@ git:github.com/smeidu/pi-roam-ux-reframe-themes@main
 
 Then open **Your settings → Preferences → Appearance**, turn on **UX-reframe · UI Themes** and select a theme. Changes take effect immediately and follow your sign-in on this Pi. Switch it off to restore Pi’s appearance without forgetting your choice. It starts off for new users.
 
-Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.1`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
+Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.2`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
 
 ## Pick a theme
 
 - **opinionated Elanor** (default) follows Pi’s appearance and highlights the available Send button in teal.
 - **E-ink** pairs a charcoal sidebar with light paper, black ink, crisp rules, monospaced sender labels and reduced fades. Critical errors retain color.
-- **smeidu’s choice** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: a tan conversation background, cream surfaces and brown-red actions. The composer and messages have rounded corners, and Send is circular. It prefers ALLO if installed, with bundled Roboto as fallback. On phones, conversation text is 18px at default scale.
+- **smeidu’s choice** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: a tan conversation background, cream surfaces and brown-red actions. The composer and messages have rounded corners, and Send is circular. The model selector shows a short name such as **Astra**, **Grok** or **Opus** beside the thinking level. Open the selector to see full model names, versions and providers. It prefers ALLO if installed, with bundled Roboto as fallback. On phones, conversation text is 18px at default scale.
 - **Pineapple** adds a Kauaʻi-inspired rainforest, translucent cards and golden controls. While Pi works, a tiny pineapple grows, winks and stacks into rings. Reduce Motion keeps it still.
 
 In **smeidu’s choice** and **Pineapple**, open **…** in the composer for location and session figures. Below an answer, Copy stays visible and **…** offers Quote and the timestamp.

@@ -333,3 +333,20 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 		border-radius: 50%;
 	}
 }
+
+/* The trigger retains Pi's original model + provider text for assistive
+   technology. Only its visible label changes, never the dropdown rows. */
+html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-providers-model-trigger] [data-rf-model] {
+	&::before {
+		content: attr(data-rf-model) / "";
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	& > span {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		clip-path: inset(50%);
+	}
+}

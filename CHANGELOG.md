@@ -1,3 +1,7 @@
+## [0.1.2]
+
+- **smeidu’s choice** shortens the composer’s model label to names like Astra, Grok and Opus. The thinking level, model selection, search and full dropdown labels are unchanged.
+
 ## [0.1.1]
 
 - **smeidu’s choice** now matches Ember · Light on the UX-reframe microsite. Brown-red replaces blue, with a warm tan chat background, cream surfaces, rounded corners and a circular Send button.

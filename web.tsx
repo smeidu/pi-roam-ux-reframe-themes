@@ -6,6 +6,7 @@ import { useLayoutEffect } from "react";
 import { ReframeEnabled, ReframeTheme } from "./contract.ts";
 import { DarkRailHost } from "./dark-rail-host.ts";
 import { messages } from "./messages.ts";
+import { compactModelLabels } from "./model-label.ts";
 import { installMoreMenus } from "./more-menus.tsx";
 import { ThemePicker } from "./theme-picker.tsx";
 import "./reframe.css";
@@ -62,7 +63,9 @@ function ReframeAppearance() {
 		const root = document.documentElement;
 		root.toggleAttribute("data-smeidu-reframe", enabled);
 		if (enabled && theme !== "elanor") root.dataset.rfTheme = theme;
+		const restoreLabels = enabled && theme === "smeidu" ? compactModelLabels() : undefined;
 		return () => {
+			restoreLabels?.();
 			root.removeAttribute("data-smeidu-reframe");
 			delete root.dataset.rfTheme;
 		};
