@@ -8,7 +8,7 @@ Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3A
 | --- | --- |
 | ![Pi’s light appearance with a teal Send button](docs/elanor.webp) | ![Charcoal sidebar and monochrome conversation on pale paper](docs/eink.webp) |
 | **smeidu’s choice** | **Pineapple** |
-| ![Warm paper with blue actions](docs/smeidu.webp) | ![Rainforest landscape with dark glass message cards and gold controls](docs/pineapple.webp) |
+| ![Tan chat with cream messages and a round brown-red Send button](docs/smeidu.webp) | ![Rainforest landscape with dark glass message cards and gold controls](docs/pineapple.webp) |
 
 *The same fictional conversation in an isolated test Pi. Select an image for a closer look.*
 
@@ -22,13 +22,13 @@ git:github.com/smeidu/pi-roam-ux-reframe-themes@main
 
 Then open **Your settings → Preferences → Appearance**, turn on **UX-reframe · UI Themes** and select a theme. Changes take effect immediately and follow your sign-in on this Pi. Switch it off to restore Pi’s appearance without forgetting your choice. It starts off for new users.
 
-Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.0`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
+Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.1`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
 
 ## Pick a theme
 
 - **opinionated Elanor** (default) follows Pi’s appearance and highlights the available Send button in teal.
 - **E-ink** pairs a charcoal sidebar with light paper, black ink, crisp rules, monospaced sender labels and reduced fades. Critical errors retain color.
-- **smeidu’s choice** uses warm paper, white surfaces, graphite text and blue actions. It prefers ALLO if installed, with bundled Roboto as fallback. On phones, conversation text is 18px at default scale.
+- **smeidu’s choice** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: a tan conversation background, cream surfaces and brown-red actions. The composer and messages have rounded corners, and Send is circular. It prefers ALLO if installed, with bundled Roboto as fallback. On phones, conversation text is 18px at default scale.
 - **Pineapple** adds a Kauaʻi-inspired rainforest, translucent cards and golden controls. While Pi works, a tiny pineapple grows, winks and stacks into rings. Reduce Motion keeps it still.
 
 In **smeidu’s choice** and **Pineapple**, open **…** in the composer for location and session figures. Below an answer, Copy stays visible and **…** offers Quote and the timestamp.
@@ -49,7 +49,7 @@ npm run check
 npm test
 ```
 
-The tests use disposable Pi instances, a simulated model and an isolated browser. Set `THEME_SHOTS` to an existing directory to capture the four previews as PNGs.
+The tests use disposable Pi instances, a simulated model and an isolated browser. Set `THEME_SHOTS` to an existing directory to capture the four desktop previews and a phone view of smeidu’s choice as PNGs.
 
 Roboto and Roboto Mono are bundled as local subsets; see [font provenance](fonts/provenance.json) and the [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) licenses. The landscape is an original generated illustration. Open `art/pineapple.html` locally to preview the working mark. To rebuild the sprite, save the 2× strip and run `cwebp -lossless -m 6 pineapple-strip.png -o images/pineapple-strip.webp`.
 

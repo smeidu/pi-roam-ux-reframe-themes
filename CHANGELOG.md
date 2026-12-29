@@ -1,3 +1,8 @@
+## [0.1.1]
+
+- **smeidu’s choice** now matches Ember · Light on the UX-reframe microsite. Brown-red replaces blue, with a warm tan chat background, cream surfaces, rounded corners and a circular Send button.
+- The theme picker shows the new palette. Existing selections carry over.
+
 ## [0.1.0]
 
 First public release of UX-reframe · UI Themes. Includes opinionated Elanor, E-ink, smeidu’s choice and Pineapple, with per-person preferences and English and German controls. Existing local theme preferences carry over.

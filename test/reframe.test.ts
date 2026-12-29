@@ -99,8 +99,8 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		await browser.wait(`${skin} === "smeidu"`);
 		await browser.reload();
 		await browser.wait(`${skin} === "smeidu" && ${selected} === "smeidu"`);
-		assert.equal(await browser.evaluate(canvas), "#f7f5f2");
-		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(0, 97, 254)");
+		assert.equal(await browser.evaluate(canvas), "#f0ddce");
+		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(188, 69, 28)");
 		await browser.settled(".rf-themes");
 		assert.equal(
 			await browser.evaluate(
@@ -222,8 +222,18 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.type("[data-message]", "What about lunch?");
 			assert.equal(
 				await browser.evaluate('getComputedStyle(document.querySelector("[data-composer-send]")).backgroundColor'),
-				tropical ? "rgb(255, 218, 116)" : "rgb(0, 97, 254)",
+				tropical ? "rgb(255, 218, 116)" : "rgb(188, 69, 28)",
 			);
+			const checkEmber = async () => {
+				const style = (selector: string, property: string) =>
+					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
+				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgb(240, 221, 206)");
+				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
+				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
+				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");
+				assert.equal(await style("[data-composer-send]", "width"), await style("[data-composer-send]", "height"));
+			};
+			if (!tropical) await checkEmber();
 			if (process.env.THEME_SHOTS) {
 				for (const id of tropical ? ["elanor", "eink", "pineapple"] : ["smeidu"]) {
 					await server.host.root(
@@ -266,6 +276,10 @@ for (const theme of ["pineapple", "smeidu"]) {
 			);
 			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), tropical ? "16px" : "18px");
 			assert.equal(await browser.evaluate(`${answerFont}.fontFamily.includes("ALLO")`), !tropical);
+			if (!tropical) {
+				await checkEmber();
+				if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "smeidu-phone.png"));
+			}
 			await browser.click("[data-rf-more=answer]");
 			await browser.wait('document.querySelector("[data-rf-menu=answer] time")');
 			if (!tropical) {
@@ -274,7 +288,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 					await browser.evaluate(
 						'getComputedStyle(document.querySelector("[data-rf-menu=answer]")).backgroundColor',
 					),
-					"rgb(255, 255, 255)",
+					"rgb(255, 250, 246)",
 				);
 				assert.equal(
 					await browser.evaluate('getComputedStyle(document.querySelector("[data-message]")).fontSize'),

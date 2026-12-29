@@ -153,10 +153,11 @@
 	font-family: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
 }
 [data-rf-option="smeidu"] {
-	--sample-paper: #f7f5f2;
-	--sample-line: #d3cec9;
-	--sample-ink: #1e1919;
-	--sample-accent: #0061fe;
+	--sample-page: var(--ember-tint);
+	--sample-paper: var(--ember-surface);
+	--sample-line: #c8a993;
+	--sample-ink: var(--ember-ink);
+	--sample-accent: var(--ember-accent);
 }
 [data-rf-option="pineapple"] {
 	--sample-paper: #102525d9;

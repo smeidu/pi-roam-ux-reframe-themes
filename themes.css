@@ -12,25 +12,38 @@
 	font-display: swap;
 }
 
-/* smeidu’s choice */
-html[data-smeidu-reframe][data-rf-theme="smeidu"] {
+/* smeidu’s choice: Ember · Light from the UX-reframe microsite.
+   Share the swatch with the picker even when another theme is active. */
+html[data-smeidu-reframe][data-rf-theme="smeidu"],
+[data-rf-option="smeidu"] {
+	--ember-tint: #f0ddce;
+	--ember-surface: #fffaf6;
+	--ember-accent: #bc451c;
+	--ember-ink: #21232a;
+	--ember-stroke: #ded8d2;
+}
+html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	--semantic-font-family-ui: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
-	--rf-paper: #f7f5f2;
-	--rf-ink: #1e1919;
-	--rf-muted: #5b5650;
-	--rf-rule: #d3cec9;
-	--rf-strong-rule: #978f86;
-	--rf-control: #ebe9e6;
-	--rf-control-hover: #dfdcd8;
-	--rf-accent: #0061fe;
-	--rf-hover: #004cc7;
-	--rf-soft: #e8f0ff;
+	--rf-paper: var(--ember-tint);
+	--rf-ink: var(--ember-ink);
+	--rf-muted: #53525b;
+	--rf-rule: #d7beaa;
+	--rf-strong-rule: #977764;
+	--rf-control: #faeee4;
+	--rf-control-hover: #f6e1d3;
+	--rf-accent: var(--ember-accent);
+	--rf-hover: #923310;
+	--rf-soft: #fbe6d9;
 	--rf-ok: #0f503c;
-	--rf-warn: #9b6400;
+	--rf-warn: #835100;
 	--rf-heading-weight: 650;
-	--semantic-dimension-radius-large: 12px;
-	--semantic-shadow-popup: 0 12px 36px -12px #1e19192b;
-	--semantic-shadow-sticky: 0 1px 0 #d3cec9;
+	--semantic-color-background-surface: var(--ember-surface);
+	--semantic-color-text-on-primary-fill: #fff;
+	--semantic-dimension-radius-small: 9px;
+	--semantic-dimension-radius-medium: 14px;
+	--semantic-dimension-radius-large: 16px;
+	--semantic-shadow-popup: 0 9px 40px #1316261a;
+	--semantic-shadow-sticky: 0 1px 0 var(--rf-rule);
 }
 
 /* Enlarge phone text, not the root rem: Pi also uses rem for its
@@ -290,4 +303,33 @@ html[data-smeidu-reframe][data-rf-theme="eink"] [data-composer-field] {
 html[data-smeidu-reframe][data-rf-theme="eink"] [data-composer-field]:focus-within {
 	outline: 1px solid #111;
 	outline-offset: 3px;
+}
+
+html[data-smeidu-reframe][data-rf-theme="smeidu"] {
+	& :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+		--semantic-color-background-fill-ghost-neutral-hover: var(--rf-control);
+		--semantic-color-background-fill-ghost-neutral-active: var(--ember-tint);
+		background-color: var(--ember-surface);
+	}
+	& :is([data-coding-start], [data-transcript-session], [data-transcript]) {
+		background-color: var(--rf-paper);
+	}
+	& [data-transcript-user] > :first-child {
+		border-radius: var(--semantic-dimension-radius-large);
+		background-color: var(--ember-surface);
+	}
+	& [data-composer-field] {
+		background-color: var(--ember-surface);
+		border-radius: var(--semantic-dimension-radius-large);
+		border-color: var(--ember-stroke);
+		padding-inline-end: 0.625rem;
+		padding-block-end: 0.625rem;
+		box-shadow: 0 2px 6px #48200c0a;
+	}
+	& [data-composer-field]:focus-within {
+		border-color: var(--rf-accent);
+	}
+	& :is([data-composer-send], [data-composer-attach]) {
+		border-radius: 50%;
+	}
 }
