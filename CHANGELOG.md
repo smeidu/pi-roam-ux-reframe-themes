@@ -1,3 +1,8 @@
+## [0.1.22]
+
+- **smeidu’s choice** uses a wider, lighter contour map on the desktop New Chat screen. Elevation labels stay the same size as the window grows.
+- Vertical pane dividers fade into the paper at the top while keeping their native hover and keyboard focus feedback.
+
 ## [0.1.21]
 
 - **smeidu’s choice** now shows the same desktop palette in Light, Dark, and System. Pi’s appearance preference is unchanged, and the theme still leaves phones and forced colors alone.

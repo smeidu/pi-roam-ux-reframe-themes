@@ -21,6 +21,10 @@
 		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
 			background: none;
 		}
+		/* Soften the line through the tab row, keeping the native resize and focus feedback. */
+		& [data-pane-divider][aria-orientation="vertical"]:not(:hover, :focus-visible, :active) {
+			background: linear-gradient(transparent, var(--semantic-color-border-secondary) 32px);
+		}
 		& [data-pane-tabs],
 		& [data-pane-tab][data-active] {
 			background-color: transparent;
@@ -50,7 +54,7 @@
 				inset: 0;
 				z-index: -1;
 				pointer-events: none;
-				background: url("./images/smeidu-start-contours.svg") center bottom / 100% 100% no-repeat;
+				background: url("./images/smeidu-start-contours.svg") center bottom repeat-x;
 				mask-image: linear-gradient(
 					transparent var(--rf-contour-clear, 100%),
 					black calc(var(--rf-contour-clear, 100%) + 12px)
