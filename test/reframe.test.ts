@@ -490,6 +490,31 @@ it("E-ink style uses a charcoal rail and monochrome marks without darkening the 
 		};
 		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(204, 204, 204)");
 		await checkRail("[data-coding-sidebar]");
+		await browser.click("[data-message]");
+		const focus = await browser.evaluate<{ padding: string; inside: boolean; clipped: boolean }>(`(() => {
+			const field = document.querySelector("[data-composer-field]");
+			const box = field.getBoundingClientRect();
+			const panel = field.closest("[data-composer]").getBoundingClientRect();
+			const stroke = 2 + 1;
+			let node = field.parentElement, clipped = false;
+			while (node) {
+				const style = getComputedStyle(node);
+				if (/(hidden|clip|auto|scroll)/.test(style.overflow + style.overflowX + style.overflowY)) {
+					const edge = node.getBoundingClientRect();
+					clipped = box.top - stroke < edge.top || box.left - stroke < edge.left || box.right + stroke > edge.right;
+					break;
+				}
+				node = node.parentElement;
+			}
+			return {
+				padding: getComputedStyle(field.closest("[data-composer]")).padding,
+				inside: box.top - stroke >= panel.top && box.left - stroke >= panel.left && box.right + stroke <= panel.right,
+				clipped,
+			};
+		})()`);
+		assert.equal(focus.padding, "7px");
+		assert.equal(focus.inside, true);
+		assert.equal(focus.clipped, false);
 		assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 255, 255)");
 		assert.match(await style("[data-message]", "fontFamily"), /UX-reframe Allo/);
 		assert.match(await style("[data-coding-session-time]", "fontFamily"), /UX-reframe Allo/);

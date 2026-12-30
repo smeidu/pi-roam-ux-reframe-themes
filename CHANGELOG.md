@@ -1,3 +1,7 @@
+## [0.1.17]
+
+- **E-ink style** gives the focused composer 7px of room so its focus stroke is no longer clipped.
+
 ## [0.1.16]
 
 - **E-ink style**, **smeidu’s choice** and **Pineapple** now share the compact composer footer. The model and thinking controls sit at the field’s left edge, followed by three dots for location and session details. Usage meters stay at the right.
