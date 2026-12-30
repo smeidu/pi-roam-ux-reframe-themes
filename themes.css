@@ -74,6 +74,8 @@ html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 html:root[data-smeidu-reframe][data-rf-theme="eink"] {
 	--semantic-font-family-ui: "UX-reframe Allo", "UX-reframe Roboto", system-ui, sans-serif;
 	--rf-paper: #f5f5f3;
+	--eink-rail: #eaeae7;
+	--eink-key-line: #b4b4af;
 	--rf-ink: #111;
 	--rf-muted: #444;
 	--rf-rule: #d6d6d6;
@@ -233,9 +235,68 @@ html[data-smeidu-reframe][data-rf-theme] [data-pane-tab][data-active] {
 	box-shadow: inset 0 -3px var(--rf-accent);
 	color: var(--rf-hover);
 }
-/* The rail is its own dark surface, not an inversion of the document:
-   native scrollbars, controls and status dots need local contrast too. */
-html[data-smeidu-reframe][data-rf-theme="eink"] :is([data-coding-sidebar], [data-coding-drawer-kept]),
+html[data-smeidu-reframe][data-rf-theme="eink"] {
+	& :is([data-coding-sidebar], [data-coding-drawer-kept]) {
+		color-scheme: light;
+		--semantic-color-background-canvas: var(--eink-rail);
+		--semantic-color-background-fill-ghost-neutral-hover: #dededb;
+		--semantic-color-background-fill-ghost-neutral-active: #fff;
+		--semantic-color-border-edge: #cececb;
+		--semantic-color-text-secondary: #454544;
+		--semantic-color-icon-secondary: var(--semantic-color-text-secondary);
+		background-color: var(--eink-rail);
+		color: var(--rf-ink);
+
+		/* Pi paints selection on the link's parent, including the row actions. */
+		& :has(> :is([data-coding-row], [data-coding-thing])[data-active]) {
+			background-color: #fff;
+			border-radius: 6px;
+			box-shadow: inset 0 0 0 1px var(--eink-key-line);
+		}
+
+		/* The optional Sidebar plugin moves the keys into the sticky actions bar. */
+		& :is([data-coding-rail-actions], [data-coding-compact-top], [data-coding-rail-foot]) {
+			--ia-face: #fff;
+			--ia-line: var(--eink-key-line);
+			color: #222;
+		}
+		& [data-coding-rail-actions]:has(.ia-start) {
+			border-top-color: #c9c9c5;
+		}
+		& [data-coding-rail-foot] > button:not(:hover, :active, [aria-pressed="true"], [aria-current]) {
+			background-color: #fff;
+			box-shadow: inset 0 0 0 1px var(--eink-key-line);
+			border-radius: 9px;
+		}
+	}
+
+	/* Fine check: paint only the two exposed edges, without changing text wrapping. */
+	& [data-transcript-user="own"] > :first-child {
+		position: relative;
+		background-color: #fff;
+		border-radius: 2px;
+		box-shadow: inset 0 0 0 1px #494947;
+		@media (forced-colors: none) {
+			&::after {
+				content: "";
+				position: absolute;
+				pointer-events: none;
+				inset: 4px -4px -4px 4px;
+				background: repeating-conic-gradient(#777774 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+				clip-path: polygon(
+					0 calc(100% - 4px),
+					calc(100% - 4px) calc(100% - 4px),
+					calc(100% - 4px) 0,
+					100% 0,
+					100% 100%,
+					0 100%
+				);
+			}
+		}
+	}
+}
+
+/* The hosted machine header stays charcoal independently of the light sidebar. */
 html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-title-bar]:not([data-top-bar="row"]) {
 	color-scheme: dark;
 	--semantic-color-background-canvas: #222;
@@ -282,7 +343,7 @@ html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][
 }
 
 /* Pi's pixel marks use hard-coded fills. Follow the local foreground:
-   ink on paper in the title bar, paper on charcoal in the rail. */
+   ink on paper in the rail, paper on charcoal in the hosted title bar. */
 html[data-smeidu-reframe][data-rf-theme="eink"] :is(
 		[data-title-bar-home],
 		[data-coding-pi-mark],

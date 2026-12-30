@@ -473,7 +473,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 		}
 	});
 }
-it("E-ink style uses a charcoal rail and monochrome marks without darkening the conversation", async (t) => {
+it("E-ink style uses a soft gray rail and monochrome marks without darkening the conversation", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { server, browser } = page;
@@ -498,19 +498,24 @@ it("E-ink style uses a charcoal rail and monochrome marks without darkening the 
 		await browser.wait('document.documentElement.dataset.rfTheme==="eink"');
 		const style = (selector: string, property: string) =>
 			browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
-		assert.equal(await style("[data-rf-option=eink] .rf-sample-rail", "backgroundColor"), "rgb(34, 34, 34)");
+		assert.equal(await style("[data-rf-option=eink] .rf-sample-rail", "backgroundColor"), "rgb(234, 234, 231)");
 		assert.equal(await style("[data-title-bar-home] rect", "fill"), "rgb(17, 17, 17)");
 		await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
 		await browser.wait(
 			'document.querySelector("[data-coding-pi-mark] rect") && document.documentElement.dataset.rfTheme==="eink" && document.querySelector("[data-composer-field]")',
 		);
 		const checkRail = async (selector: string) => {
-			assert.equal(await style(selector, "backgroundColor"), "rgb(34, 34, 34)");
-			assert.equal(await style(selector, "colorScheme"), "dark");
-			assert.equal(await style(`${selector} [data-coding-pi-mark] rect`, "fill"), "rgb(245, 245, 243)");
+			assert.equal(await style(selector, "backgroundColor"), "rgb(234, 234, 231)");
+			assert.equal(await style(selector, "colorScheme"), "light");
+			assert.equal(await style(`${selector} [data-coding-pi-mark] rect`, "fill"), "rgb(17, 17, 17)");
 		};
-		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(204, 204, 204)");
+		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(69, 69, 68)");
 		await checkRail("[data-coding-sidebar]");
+		assert.equal(
+			await style("[data-coding-rail-foot] [data-coding-rail-collapse]", "backgroundColor"),
+			"rgb(255, 255, 255)",
+		);
+		assert.equal(await style("[data-coding-row][data-active]", "color"), "rgb(17, 17, 17)");
 		await browser.click("[data-message]");
 		const focus = await browser.evaluate<{ padding: string; inside: boolean; clipped: boolean }>(`(() => {
 			const field = document.querySelector("[data-composer-field]");

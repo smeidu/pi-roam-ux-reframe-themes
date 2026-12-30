@@ -169,6 +169,18 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		await browser.evaluate(`document.querySelector('[data-transcript-scroller]').scrollTop = 0`);
 		assert.equal(await paper(), backdrop);
 		const lightChat = await palette();
+		// Theme changes must replace the cream bubble without leaving the check behind on switch back.
+		const bubble = "[data-transcript-user=own] > :first-child";
+		const shadow = `getComputedStyle(document.querySelector('${bubble}'), '::after').backgroundImage`;
+		await pref(ReframeTheme.name, "eink");
+		await browser.wait(`document.documentElement.dataset.rfTheme === 'eink' && document.querySelector('${bubble}')`);
+		assert.equal(await color(bubble), "rgb(255, 255, 255)");
+		assert.match(await browser.evaluate<string>(shadow), /repeating-conic-gradient/);
+		await pref(ReframeTheme.name, "smeidu");
+		await browser.wait(
+			`document.documentElement.dataset.rfTheme === 'smeidu' && document.querySelector('${bubble}')`,
+		);
+		assert.equal(await browser.evaluate(shadow), "none");
 		await nativeTheme("dark");
 		await matchesLight(lightChat);
 		await nativeTheme("light");

@@ -1,3 +1,8 @@
+## [0.1.23]
+
+- **E-ink style** now uses a soft gray sidebar with a white selected row and white toolbar buttons. The hosted machine header stays dark.
+- Your messages have a fine ink frame and a small checkerboard shadow.
+
 ## [0.1.22]
 
 - **smeidu’s choice** uses a wider, lighter contour map on the desktop New Chat screen. Elevation labels stay the same size as the window grows.
