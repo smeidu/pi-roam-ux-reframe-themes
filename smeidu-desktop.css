@@ -1,16 +1,15 @@
-/* Alpenglow (option 3): only the desktop light treatment of smeidu’s choice.
+/* smeidu’s choice: desktop light treatment.
    Paint the viewport-sized frame, not the content of any scrolling region. */
 @media (width >= 48rem) and (forced-colors: none) {
-	html[data-smeidu-reframe][data-rf-theme="smeidu"][data-rf-alpenglow]
+	html[data-smeidu-reframe][data-rf-theme="smeidu"][data-rf-smeidu-desktop]
 		[data-frame]:has(
 			:is([data-coding-app="desktop"] :is([data-coding-start], [data-coding-session]), [data-transcript-session])
 		) {
-		--alpenglow-top: #f6eee6;
-		--alpenglow-bottom: #eee0d4;
-		background-color: var(--alpenglow-top);
+		--rf-paper-top: #f6eee6;
+		--rf-paper-bottom: #eee0d4;
+		background-color: var(--rf-paper-top);
 		background-image:
-			url("./images/ember-grain.webp"),
-			linear-gradient(180deg, var(--alpenglow-top) 0%, var(--alpenglow-bottom) 100%);
+			url("./images/ember-grain.webp"), linear-gradient(180deg, var(--rf-paper-top) 0%, var(--rf-paper-bottom) 100%);
 		background-size:
 			180px,
 			100% 100%;
@@ -54,7 +53,7 @@
 				inset: 0;
 				z-index: -1;
 				pointer-events: none;
-				background: url("./images/alpenglow-start.svg") center bottom / 100% 100% no-repeat;
+				background: url("./images/smeidu-start-contours.svg") center bottom / 100% 100% no-repeat;
 				mask-image: linear-gradient(
 					transparent var(--rf-contour-clear, 100%),
 					black calc(var(--rf-contour-clear, 100%) + 12px)

@@ -3,17 +3,17 @@ import { ErrorLine, pageHold, SwitchRow, useAction } from "@earendil-works/pi-ro
 import { messages as chrome } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceControlProps, preferenceView, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect } from "react";
-import { installAlpenglow } from "./alpenglow.ts";
 import { ReframeEnabled, ReframeTheme } from "./contract.ts";
 import { DarkRailHost } from "./dark-rail-host.ts";
 import { messages } from "./messages.ts";
 import { compactModelLabels } from "./model-label.ts";
 import { installMoreMenus } from "./more-menus.tsx";
 import { PineappleShore } from "./pineapple-shore.tsx";
+import { installSmeiduDesktop } from "./smeidu-desktop.ts";
 import { ThemePicker } from "./theme-picker.tsx";
 import "./reframe.css";
 import "./pineapple.css";
-import "./alpenglow.css";
+import "./smeidu-desktop.css";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
@@ -67,9 +67,9 @@ function ReframeAppearance() {
 		root.toggleAttribute("data-smeidu-reframe", enabled);
 		if (enabled && theme !== "elanor") root.dataset.rfTheme = theme;
 		const restoreLabels = enabled && theme !== "elanor" ? compactModelLabels() : undefined;
-		const restoreAlpenglow = enabled && theme === "smeidu" ? installAlpenglow() : undefined;
+		const restoreSmeiduDesktop = enabled && theme === "smeidu" ? installSmeiduDesktop() : undefined;
 		return () => {
-			restoreAlpenglow?.();
+			restoreSmeiduDesktop?.();
 			restoreLabels?.();
 			root.removeAttribute("data-smeidu-reframe");
 			delete root.dataset.rfTheme;

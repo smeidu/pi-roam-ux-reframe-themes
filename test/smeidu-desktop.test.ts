@@ -10,8 +10,8 @@ import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { ids, openPage, owner, PHONE, TEST_MODEL_PROVIDER, thingsStore } from "@earendil-works/pi-roam/v1/testing";
 import { ReframeEnabled, ReframeTheme } from "../contract.ts";
 
-it("Alpenglow paints the desktop frame once and follows Pi’s actual start view", async (t) => {
-	const fixture = await mkdtemp(join(tmpdir(), "alpenglow-test-"));
+it("smeidu’s choice paints the desktop frame once and follows Pi’s actual start view", async (t) => {
+	const fixture = await mkdtemp(join(tmpdir(), "smeidu-desktop-test-"));
 	t.after(() => rm(fixture, { recursive: true, force: true }));
 	const source = join(fixture, "reframe");
 	await cp(fileURLToPath(new URL("../", import.meta.url)), source, {
@@ -80,7 +80,7 @@ it("Alpenglow paints the desktop frame once and follows Pi’s actual start view
 		})()`;
 		await page.open(`/w/${store.pi}?app=pi.coding.app`);
 		await browser.settled(`${start} [data-message]`);
-		await browser.wait(`${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await browser.wait(`document.querySelector('${start}').style.getPropertyValue('--rf-contour-clear')`);
 		assert.equal(await browser.evaluate(`${art}.pointerEvents`), "none");
 		assert.ok((await inset()) > 0);
@@ -94,7 +94,7 @@ it("Alpenglow paints the desktop frame once and follows Pi’s actual start view
 		await browser.drag(splitter, grip.x + 32, grip.y + grip.height / 2);
 		assert.ok((await browser.box("[data-coding-sidebar]")).width > railWidth + 16);
 		assert.equal(await paper(), backdrop);
-		assert.match(await browser.evaluate<string>(`${art}.backgroundImage`), /alpenglow-start/);
+		assert.match(await browser.evaluate<string>(`${art}.backgroundImage`), /smeidu-start-contours/);
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait('document.querySelector("[data-coding-sidebar][data-collapsed]")');
 		await browser.click("[data-coding-rail-collapse]");
@@ -114,7 +114,7 @@ it("Alpenglow paints the desktop frame once and follows Pi’s actual start view
 		assert.equal(await browser.evaluate(sendEnabled), false);
 		await browser.type("[data-message]", "Where should we watch the sunrise?");
 		await browser.wait(sendEnabled);
-		assert.match(await browser.evaluate<string>(`${art}.backgroundImage`), /alpenglow-start/);
+		assert.match(await browser.evaluate<string>(`${art}.backgroundImage`), /smeidu-start-contours/);
 		await browser.click("[data-composer-send]");
 		await browser.wait(
 			'document.querySelector("[data-transcript-user=own]")?.innerText.includes("watch the sunrise")',
@@ -133,21 +133,23 @@ it("Alpenglow paints the desktop frame once and follows Pi’s actual start view
 		await browser.evaluate(`document.querySelector('[data-transcript-scroller]').scrollTop = 0`);
 		assert.equal(await paper(), backdrop);
 		await browser.click("[data-coding-new]");
-		await browser.wait(`document.querySelector('${start}') && ${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(
+			`document.querySelector('${start}') && ${art}.backgroundImage.includes('smeidu-start-contours')`,
+		);
 
 		await browser.colorScheme("dark");
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-alpenglow")');
+		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
 		assert.equal(await paper(), "none");
 		await pref("pi.chrome.theme", "light");
-		await browser.wait(`${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await browser.colorScheme("light");
 		await pref("pi.chrome.theme", "dark");
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-alpenglow")');
+		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
 		assert.equal(await paper(), "none");
 		await pref("pi.chrome.theme", "system");
-		await browser.wait(`${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await browser.call("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] });
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-alpenglow")');
+		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
 		assert.equal(await paper(), "none");
 		await browser.call("Emulation.setEmulatedMedia", {
 			features: [
@@ -155,18 +157,18 @@ it("Alpenglow paints the desktop frame once and follows Pi’s actual start view
 				{ name: "prefers-color-scheme", value: "light" },
 			],
 		});
-		await browser.wait(`${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await browser.size(PHONE);
 		await browser.wait(
-			'document.querySelector(\'[data-coding-app="phone"]\') && !document.documentElement.hasAttribute("data-rf-alpenglow")',
+			'document.querySelector(\'[data-coding-app="phone"]\') && !document.documentElement.hasAttribute("data-rf-smeidu-desktop")',
 		);
 		assert.equal(await paper(), "none");
 		assert.match(await color(start, "backgroundImage"), /ember-grain/);
 		await browser.size(viewport);
-		await browser.wait(`${art}.backgroundImage.includes('alpenglow-start')`);
+		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await pref(ReframeTheme.name, "eink");
 		await browser.wait(
-			'document.documentElement.dataset.rfTheme === "eink" && !document.documentElement.hasAttribute("data-rf-alpenglow")',
+			'document.documentElement.dataset.rfTheme === "eink" && !document.documentElement.hasAttribute("data-rf-smeidu-desktop")',
 		);
 		assert.equal(await paper(), "none");
 		assert.deepEqual(browser.errors, []);

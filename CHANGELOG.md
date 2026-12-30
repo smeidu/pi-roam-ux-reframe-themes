@@ -1,6 +1,10 @@
+## [0.1.20]
+
+- The desktop Light update keeps the existing **smeidu’s choice** name throughout. Appearance and behavior are unchanged from 0.1.19.
+
 ## [0.1.19]
 
-- **smeidu’s choice** adds Alpenglow to desktop Light: one paper gradient across the chat and composer, and faint elevation contours only on Pi’s New Chat screen. The native start and send flow is unchanged.
+- **smeidu’s choice** uses one paper gradient across the chat and composer on desktop Light, with faint elevation contours only on Pi’s New Chat screen. The native start and send flow is unchanged.
 
 ## [0.1.18]
 

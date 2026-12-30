@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="677" height="589" viewBox="303 51 677 589" preserveAspectRatio="none">
-<!-- Alpenglow B2, from the approved theme exploration. Coordinates are those of the 980 × 640 window. Label font: digit subset of bundled Roboto Mono (SIL OFL 1.1). -->
+<!-- Start contours from the approved smeidu’s choice theme exploration. Coordinates are those of the 980 × 640 window. Label font: digit subset of bundled Roboto Mono (SIL OFL 1.1). -->
 <defs>
 <linearGradient id="fade" x2="0" y2="1"><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff"/></linearGradient>
 <mask id="start" maskUnits="userSpaceOnUse" x="0" y="0" width="980" height="640"><rect width="980" height="640" fill="url(#fade)"/></mask>

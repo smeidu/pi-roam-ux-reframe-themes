@@ -1,6 +1,6 @@
 // Pi's native appearance marker is left alone. Its OS query still tells us
 // what System means even though smeidu’s choice paints its own light controls.
-export function installAlpenglow(): () => void {
+export function installSmeiduDesktop(): () => void {
 	const root = document.documentElement;
 	const light = matchMedia("(prefers-color-scheme: light)");
 	const supported = matchMedia("(width >= 48rem) and (forced-colors: none)");
@@ -42,7 +42,7 @@ export function installAlpenglow(): () => void {
 	function sync() {
 		const native = root.dataset.colorScheme;
 		const enabled = supported.matches && (native === "light" || (native === undefined && light.matches));
-		root.toggleAttribute("data-rf-alpenglow", enabled);
+		root.toggleAttribute("data-rf-smeidu-desktop", enabled);
 		cancelAnimationFrame(frame);
 		frame = 0;
 		if (enabled) {
@@ -66,6 +66,6 @@ export function installAlpenglow(): () => void {
 		follow(null, null);
 		light.removeEventListener("change", sync);
 		supported.removeEventListener("change", sync);
-		root.removeAttribute("data-rf-alpenglow");
+		root.removeAttribute("data-rf-smeidu-desktop");
 	};
 }
