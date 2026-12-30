@@ -6,11 +6,16 @@ Four ways to read and write in [Pi Roam](https://docs.earendil.com/pi/latest/roa
 
 Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3Asmeidu+topic%3Api-roam-ux-reframe&type=repositories)**. Works on its own or alongside [UX-reframe · Overview](https://github.com/smeidu/pi-roam-ux-reframe-overview).
 
-<a href="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><img src="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink style, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
+<a href="docs/ui-themes.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="docs/ui-themes-motion.webp"><img src="docs/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink style, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
 
-*One sample conversation, four themes. Select the comparison to enlarge it.*
+*One sample conversation, four themes. Select the comparison to enlarge it. The quota meters show fictional readings from the optional Usage plugin.*
 
-[Elanor](docs/elanor.webp) · [E-ink style](docs/eink.webp) · [smeidu’s choice](docs/smeidu.webp) · [Pineapple](docs/pineapple.webp)
+| Theme | Desktop | Phone |
+| --- | --- | --- |
+| opinionated Elanor | [Desktop](docs/elanor.webp) | [Phone](docs/elanor-phone.webp) |
+| E-ink style | [Desktop](docs/eink.webp) | [Phone](docs/eink-phone.webp) |
+| smeidu’s choice | [Desktop](docs/smeidu.webp) · [New Chat](docs/smeidu-new-chat.webp) | [Phone](docs/smeidu-phone.webp) |
+| Pineapple | [Desktop](docs/pineapple.webp) | [Phone](docs/pineapple-phone.webp) |
 
 ## Install
 
