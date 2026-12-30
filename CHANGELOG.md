@@ -1,3 +1,7 @@
+## [0.1.12]
+
+- **Pineapple** uses light labels and icons on dark file chips inside yellow user messages, including uploaded images.
+
 ## [0.1.11]
 
 - The theme is now called **E-ink style**. Existing selections are unchanged.

@@ -181,6 +181,23 @@ html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
 		& [data-transcript-user] time {
 			color: #5c4a28;
 		}
+		/* File chips stay dark inside human bubbles, with their own light type and glyphs. */
+		& [data-transcript-user] :is([data-chip-kind="mention"]:has([data-file-chip="name"]), [data-chip-kind="upload"]) {
+			--semantic-color-background-fill-secondary: #3a2f1c;
+			--semantic-color-background-fill-secondary-hover: #4a3d26;
+			--semantic-color-background-fill-secondary-active: #2a2214;
+			--semantic-color-background-fill-secondary-warning: #3e2915;
+			--semantic-color-background-fill-secondary-warning-hover: #52361c;
+			--semantic-color-background-fill-secondary-warning-active: #312010;
+			--semantic-color-text-primary: #fff8e6;
+			--semantic-color-text-secondary: #eed9b0;
+			--semantic-color-icon-secondary: #ffe7a3;
+			--semantic-color-border-edge: #8e754b;
+			--semantic-color-focus-halo: #7a3d00;
+		}
+		& [data-transcript-user] [data-mention-unavailable]:has([data-file-chip="name"]) {
+			--semantic-color-border-edge: #ffba68;
+		}
 		&
 			[data-transcript]
 			[data-row-key]:not(:has([data-transcript-answer], [data-transcript-user]))
