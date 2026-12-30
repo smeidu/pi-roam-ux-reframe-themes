@@ -1,3 +1,7 @@
+## [0.1.14]
+
+- **Pineapple** gives the tiny crab a leisurely one-minute crossing instead of a five-second dash.
+
 ## [0.1.13]
 
 - **Pineapple** adds two quiet shoreline discoveries: a message in a bottle and an occasional pixel crab making off with a pineapple ring. Reduce Motion skips the crossing.

@@ -62,7 +62,7 @@ html[data-rf-theme="pineapple"] :has(> [data-rf-shore]) {
 	width: 36px;
 	height: 34px;
 	background: url("./images/shore-crab.svg") center / contain no-repeat;
-	animation: rf-cross-shore 5s steps(88, end) both;
+	animation: rf-cross-shore 60s steps(320, end) both;
 }
 @keyframes rf-cross-shore {
 	to {

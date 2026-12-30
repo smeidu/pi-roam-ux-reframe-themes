@@ -705,6 +705,10 @@ it("Pineapple’s shoreline has a keyboard- and touch-accessible bottle and one 
 
 		await motion("no-preference");
 		await browser.wait(`document.querySelector("${crab}")?.getAnimations().length === 1`);
+		assert.equal(
+			await browser.evaluate(`document.querySelector("${crab}").getAnimations()[0].effect.getTiming().duration`),
+			60000,
+		);
 		assert.equal(await browser.evaluate(`getComputedStyle(document.querySelector("${crab}")).pointerEvents`), "none");
 		assert.equal(
 			await browser.evaluate(`(() => {
@@ -715,7 +719,7 @@ it("Pineapple’s shoreline has a keyboard- and touch-accessible bottle and one 
 		);
 		if (process.env.THEME_SHOTS) {
 			await browser.evaluate(
-				`(() => { const crossing = document.querySelector("${crab}").getAnimations()[0]; crossing.pause(); crossing.currentTime = 2700; })()`,
+				`(() => { const crossing = document.querySelector("${crab}").getAnimations()[0]; crossing.pause(); crossing.currentTime = crossing.effect.getComputedTiming().duration * .54; })()`,
 			);
 			await browser.screenshot(join(process.env.THEME_SHOTS, "crab.png"));
 		}
