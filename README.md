@@ -6,11 +6,11 @@ Four ways to read and write in [Pi Roam](https://docs.earendil.com/pi/latest/roa
 
 Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3Asmeidu+topic%3Api-roam-ux-reframe&type=repositories)**. Works on its own or alongside [UX-reframe · Overview](https://github.com/smeidu/pi-roam-ux-reframe-overview).
 
-<a href="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><img src="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
+<a href="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><img src="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink style, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
 
 *One sample conversation, four themes. Select the comparison to enlarge it.*
 
-[Elanor](docs/elanor.webp) · [E-ink](docs/eink.webp) · [smeidu’s choice](docs/smeidu.webp) · [Pineapple](docs/pineapple.webp)
+[Elanor](docs/elanor.webp) · [E-ink style](docs/eink.webp) · [smeidu’s choice](docs/smeidu.webp) · [Pineapple](docs/pineapple.webp)
 
 ## Install
 
@@ -22,12 +22,12 @@ git:github.com/smeidu/pi-roam-ux-reframe-themes@main
 
 Then open **Your settings → Preferences → Appearance**, turn on **UX-reframe · UI Themes** and select a theme. Changes take effect immediately and follow your sign-in on this Pi. Switch it off to restore Pi’s appearance without forgetting your choice. It starts off for new users.
 
-Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.14`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
+Follow `main` for updates you can review in Plugins, or pin `git:github.com/smeidu/pi-roam-ux-reframe-themes@v0.1.15`. Install only one source. If replacing a local copy of `smeidu.reframe`, remove its source first. The plugin ID and both appearance preference keys are unchanged. Distributed through GitHub, not npm.
 
 ## Pick a theme
 
 - **opinionated Elanor** (default) follows Pi’s appearance and highlights the available Send button in teal.
-- **E-ink style** pairs a charcoal sidebar with light paper, black ink, crisp rules, monospaced sender labels and reduced fades. Critical errors retain color.
+- **E-ink style** pairs a charcoal sidebar with light paper, black ink, crisp rules, monospaced sender labels and reduced fades. The main UI and chat font is [Allo](https://allo.joshpuckett.me/), bundled locally. Code and sender labels stay in Roboto Mono. Critical errors retain color.
 - **smeidu’s choice** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: a warm ivory sidebar, a flat Ember-red chat window with a light paper grain, cream surfaces and brown-red actions. The composer and messages have rounded corners, and Send is circular. The model selector shows a short name such as **Astra**, **Grok** or **Opus** beside the thinking level. Open the selector to see full model names, versions and providers. It prefers ALLO if installed, with bundled Roboto as fallback. The name in the desktop title bar uses Roboto Mono. On phones, conversation text is 18px at default scale.
 - **Pineapple** keeps your messages on soft yellow with black text, and Pi’s answers on dark glass. It pairs translucent cards and golden controls with **Sunset Save Point**, a pixel-art cove inspired by Kauaʻi. Look for jungle cliffs, a waterfall, a little sailboat and a pineapple in sunglasses. While Pi works, a tiny pineapple grows, winks and stacks into rings. Look near the shoreline for two quiet surprises. Reduce Motion keeps the working mark still and skips the crab crossing. [Desktop](docs/pineapple.webp) · [Phone](docs/pineapple-phone.webp) · [Wallpaper](images/coast-wide.webp)
 
@@ -51,7 +51,7 @@ npm test
 
 The tests use disposable Pi instances, a simulated model and an isolated browser. Set `THEME_SHOTS` to an existing directory to capture the desktop and phone previews as PNGs.
 
-Roboto and Roboto Mono are bundled as local subsets; see [font provenance](fonts/provenance.json) and the [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) licenses.
+Allo, Roboto and Roboto Mono are bundled locally. See [font provenance](fonts/provenance.json) and the [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) licenses.
 
 **Pineapple artwork.** The four pixel-art compositions ship as local lossless WebPs. To redraw them, run `python3 art/coast.py` with Pillow 11.3.0 installed. No Python or image service is needed to use the theme.
 
@@ -67,4 +67,4 @@ What works well for you, and what gets in the way? Send me feedback on [X (@smei
 
 UX work: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Plugin code: [MIT](LICENSE)
 
-CC BY 4.0 covers my UX research and design work on [Pi Roam Reframed](https://roam-reframed.smeidu.com/). The artwork shipped with this plugin is also available under MIT. [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) remain under the SIL Open Font License 1.1.
+CC BY 4.0 covers my UX research and design work on [Pi Roam Reframed](https://roam-reframed.smeidu.com/). The artwork shipped with this plugin is also available under MIT. [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) remain under the SIL Open Font License 1.1.

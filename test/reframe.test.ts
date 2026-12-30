@@ -94,7 +94,12 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		assert.equal(await browser.evaluate(canvas), "#f5f5f3");
 		assert.equal(await browser.evaluate(scheme), "light");
 		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(17, 17, 17)");
-		await browser.wait("document.fonts.check('16px \"UX-reframe Roboto\"')");
+		assert.equal(
+			await browser.evaluate(
+				`document.fonts.load('16px "UX-reframe Allo"').then(faces => faces.some(face => face.status === "loaded"))`,
+			),
+			true,
+		);
 		await browser.click('[data-rf-option="smeidu"]');
 		await browser.wait(`${skin} === "smeidu"`);
 		await browser.reload();
@@ -487,6 +492,14 @@ it("E-ink style uses a charcoal rail and monochrome marks without darkening the 
 		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(204, 204, 204)");
 		await checkRail("[data-coding-sidebar]");
 		assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 255, 255)");
+		assert.match(await style("[data-message]", "fontFamily"), /UX-reframe Allo/);
+		assert.match(await style("[data-coding-session-time]", "fontFamily"), /UX-reframe Allo/);
+		assert.match(
+			await browser.evaluate<string>(
+				'getComputedStyle(document.documentElement).getPropertyValue("--semantic-font-family-code")',
+			),
+			/UX-reframe Roboto Mono/,
+		);
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait('document.querySelector("[data-coding-sidebar][data-collapsed]")');
 		await checkRail("[data-coding-sidebar]");

@@ -141,6 +141,9 @@
 	--sample-ink: #111;
 	--sample-accent: #111;
 }
+[data-rf-option="eink"] .rf-sample-text {
+	font-family: "UX-reframe Allo", "UX-reframe Roboto", system-ui, sans-serif;
+}
 [data-rf-option="eink"] .rf-sample-rail {
 	--sample-accent: #f5f5f3;
 	--sample-line: #aaa;

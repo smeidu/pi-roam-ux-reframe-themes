@@ -13,5 +13,13 @@
 			"sha256": "3a31a7cc457249efe99f7b21d0ee96c19edf43c39c6bee7a18fb324b6a3299b2",
 			"axes": [["wght", 100.0, 700.0]]
 		}
-	]
+	],
+	"allo": {
+		"version": "1.2.5",
+		"source": "https://allo.joshpuckett.me/downloads/Allo-1.2.5.zip",
+		"processing": "Unmodified upstream Friendly webfont, with roundness fixed at 50 by its author",
+		"file": "AlloVariableFriendly.woff2",
+		"sha256": "4ca1c2d0ea559d193f638f3eefdad054b1eb838866eac115465556120a351ddb",
+		"axes": [["wght", 100.0, 900.0], ["opsz", 9.0, 32.0]]
+	}
 }
