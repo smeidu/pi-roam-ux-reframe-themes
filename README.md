@@ -2,6 +2,8 @@
 
 Four ways to read and write in [Pi Roam](https://docs.earendil.com/pi/latest/roam). Pick a theme for yourself without changing anyone else’s view or overwriting Pi’s own Light, Dark or System setting.
 
+**[Pi Roam Reframed](https://roam-reframed.smeidu.com/)** · [Compare the four themes](https://roam-reframed.smeidu.com/#themes) · [Install](#install)
+
 Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3Asmeidu+topic%3Api-roam-ux-reframe&type=repositories)**. Works on its own or alongside [UX-reframe · Overview](https://github.com/smeidu/pi-roam-ux-reframe-overview).
 
 | opinionated Elanor | E-ink style |
@@ -57,8 +59,14 @@ Roboto and Roboto Mono are bundled as local subsets; see [font provenance](fonts
 
 Open `art/pineapple.html` locally to preview the working mark. To rebuild the sprite, save the 2× strip and run `cwebp -lossless -m 6 pineapple-strip.png -o images/pineapple-strip.webp`.
 
-Independent community plugin by [smeidu](https://github.com/smeidu).
+## Feedback
+
+What works well for you, and what gets in the way? Send me feedback on [X (@smeidu)](https://x.com/smeidu) or by email at [markus@smeidu.com](mailto:markus@smeidu.com).
+
+— Markus Schmeiduch
 
 ## License
 
-Code and artwork: [MIT](LICENSE). Roboto and Roboto Mono stay under the SIL Open Font License 1.1; see [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt).
+UX work: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Plugin code: [MIT](LICENSE)
+
+CC BY 4.0 covers my UX research and design work on [Pi Roam Reframed](https://roam-reframed.smeidu.com/). The artwork shipped with this plugin is also available under MIT. [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) remain under the SIL Open Font License 1.1.
