@@ -33,7 +33,7 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"],
 	--ember-stroke: #ded8d2;
 }
 html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
-	--semantic-font-family-ui: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
+	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
 	--rf-paper: var(--ember-canvas);
 	--rf-ink: var(--ember-ink);
 	--rf-muted: #53525b;

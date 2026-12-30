@@ -107,6 +107,17 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		assert.equal(await browser.evaluate(canvas), "#f0ddce");
 		assert.equal(await browser.evaluate(`${colors}[0]`), "rgb(188, 69, 28)");
 		await browser.settled(".rf-themes");
+		const uiFont = 'getComputedStyle(document.documentElement).getPropertyValue("--semantic-font-family-ui").trim()';
+		const pickerFont = `getComputedStyle(document.querySelector('[data-rf-option="smeidu"] .rf-sample-text')).fontFamily`;
+		for (const font of [uiFont, pickerFont]) {
+			assert.equal(await browser.evaluate<string>(font), '"UX-reframe Roboto", system-ui, sans-serif');
+		}
+		assert.equal(
+			await browser.evaluate(
+				`document.fonts.load('16px "UX-reframe Roboto"').then(faces => faces.some(face => face.status === "loaded"))`,
+			),
+			true,
+		);
 		const accountFont = 'getComputedStyle(document.querySelector("[data-title-bar] [data-account] span")).fontFamily';
 		assert.match(await browser.evaluate<string>(accountFont), /UX-reframe Roboto Mono/);
 		assert.equal(
@@ -409,7 +420,10 @@ for (const theme of ["pineapple", "smeidu"]) {
 				true,
 			);
 			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), tropical ? "16px" : "18px");
-			assert.equal(await browser.evaluate(`${answerFont}.fontFamily.includes("ALLO")`), !tropical);
+			assert.equal(
+				await browser.evaluate<string>(`${answerFont}.fontFamily`),
+				'"UX-reframe Roboto", system-ui, sans-serif',
+			);
 			if (!tropical) {
 				await checkEmber();
 				await expectShort("Astra");

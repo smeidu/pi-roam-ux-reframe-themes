@@ -1,3 +1,7 @@
+## [0.1.18]
+
+- **smeidu’s choice** uses bundled Roboto for UI, chat and its picker preview, and keeps bundled Roboto Mono for code and the desktop account name. An installed copy of Allo no longer changes this theme.
+
 ## [0.1.17]
 
 - **E-ink style** gives the focused composer 7px of room so its focus stroke is no longer clipped.

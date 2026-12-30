@@ -153,7 +153,7 @@
 	border: 2px solid #111;
 }
 [data-rf-option="smeidu"] .rf-sample-text {
-	font-family: "ALLO", "UX-reframe Roboto", system-ui, sans-serif;
+	font-family: "UX-reframe Roboto", system-ui, sans-serif;
 }
 [data-rf-option="smeidu"] {
 	--sample-page: var(--ember-canvas);
