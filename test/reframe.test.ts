@@ -657,3 +657,88 @@ it("Pineapple animates the native working cell in place and respects reduced mot
 		await page.close(context);
 	}
 });
+
+it("Pineapple’s shoreline has a keyboard- and touch-accessible bottle and one quiet crab", async (t) => {
+	const source = await copyFixture(t);
+	const shore = join(source, "pineapple-shore.tsx");
+	const production = await readFile(shore, "utf8");
+	const delay = "30000 + Math.random() * 35000";
+	assert.ok(production.includes(delay));
+	// Use the real timer and CSS animation without delaying the whole browser test.
+	await writeFile(shore, production.replace(delay, "120"));
+	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner }, context);
+	const { server, browser } = page;
+	const bottle = "[data-rf-bottle]";
+	const note = "[data-rf-bottle-note]";
+	const crab = "[data-rf-crab]";
+	const motion = (value: string) =>
+		browser.call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] });
+	try {
+		const store = await thingsStore(server.host, context);
+		const session = await store.makeWorkspace(
+			{
+				workspace: store.pi,
+				kind: SessionWorkspace.name,
+				name: "A quiet cove",
+				input: {},
+				by: { kind: "plugin", plugin: ids.plugin("test.maker") },
+			},
+			context,
+		);
+		await motion("reduce");
+		await page.open("/?modal=pi.chrome.me/preferences");
+		await browser.settled(toggle);
+		await browser.click(toggle);
+		await browser.wait(active);
+		await browser.click('[data-rf-option="pineapple"]');
+		await browser.wait('document.documentElement.dataset.rfTheme === "pineapple"');
+		await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
+		await browser.settled(bottle);
+		await browser.evaluate(`document.querySelector("${bottle}").focus()`);
+		await browser.enter();
+		await browser.settled(note);
+		assert.match(await browser.text(note), /If found, return to the sea\. Do not assign to agent\./);
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "bottle.png"));
+		await browser.escape();
+		await browser.wait(`!document.querySelector("${note}") && document.activeElement.matches("${bottle}")`);
+		assert.equal(await browser.evaluate(`document.querySelector("${crab}") === null`), true);
+
+		await motion("no-preference");
+		await browser.wait(`document.querySelector("${crab}")?.getAnimations().length === 1`);
+		assert.equal(await browser.evaluate(`getComputedStyle(document.querySelector("${crab}")).pointerEvents`), "none");
+		assert.equal(
+			await browser.evaluate(`(() => {
+			const runway = document.querySelector("${crab}").parentElement;
+			return runway.clientWidth > 44 && runway.clientWidth === runway.parentElement.clientWidth;
+		})()`),
+			true,
+		);
+		if (process.env.THEME_SHOTS) {
+			await browser.evaluate(
+				`(() => { const crossing = document.querySelector("${crab}").getAnimations()[0]; crossing.pause(); crossing.currentTime = 2700; })()`,
+			);
+			await browser.screenshot(join(process.env.THEME_SHOTS, "crab.png"));
+		}
+		await browser.evaluate(`document.querySelector("${crab}").getAnimations()[0].finish()`);
+		await browser.wait(`!document.querySelector("${crab}")`);
+		await browser.size(PHONE);
+		await browser.settled(bottle);
+		await browser.click(bottle);
+		await browser.settled(note);
+		assert.match(await browser.text(note), /Do not assign to agent/);
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "bottle-phone.png"));
+		assert.equal(await browser.evaluate(`document.querySelector("${crab}") === null`), true);
+		await server.host.root(
+			async (ctx) => {
+				const pref = await ctx.get(MyPreferences, { key: ReframeTheme.name });
+				await pref.set({ version: 1, value: "elanor" }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await browser.wait(`!document.querySelector("${bottle}") && !document.querySelector("${note}")`);
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});

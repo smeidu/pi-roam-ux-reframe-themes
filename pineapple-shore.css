@@ -1,0 +1,82 @@
+/* The beach is behind the conversation. Only the bottle receives input. */
+html[data-rf-theme="pineapple"] :has(> [data-rf-shore]) {
+	position: relative;
+	isolation: isolate;
+}
+[data-rf-shore] {
+	display: flex;
+	flex: none;
+	order: 1;
+	justify-content: flex-end;
+	padding-inline-end: 0.25rem;
+	pointer-events: none;
+}
+/* Above this width there is room for the hit target in the transcript's gutter. */
+@container (width >= 59rem) {
+	[data-rf-shore] {
+		position: absolute;
+		inset-block-start: 69%;
+		inset-inline-end: 0.25rem;
+		padding-inline-end: 0;
+	}
+}
+[data-rf-bottle] {
+	inline-size: 44px;
+	block-size: 44px;
+	border: 0;
+	border-radius: 0.6rem;
+	background: url("./images/shore-bottle.svg") center / 28px no-repeat;
+	cursor: pointer;
+	pointer-events: auto;
+}
+[data-rf-bottle]:is(:hover, :focus-visible, [aria-expanded="true"]) {
+	background-color: #132c31cf;
+}
+[data-rf-bottle]:focus-visible {
+	outline: 2px solid #ffda74;
+	outline-offset: -2px;
+}
+[data-rf-bottle-note] {
+	max-inline-size: min(18rem, 85vw);
+	padding: 0.8rem 1rem;
+	background: #fff0c7;
+	color: #242015;
+	border: 1px solid #b58642;
+	border-radius: 0.8rem;
+	box-shadow: 0 8px 26px #0006;
+	font: var(--semantic-typography-ui-secondary);
+}
+[data-rf-bottle-note] p {
+	margin: 0.4em 0 0;
+}
+.rf-runway {
+	position: absolute;
+	inset: 69% 0 0;
+	z-index: -1;
+	overflow: clip;
+	pointer-events: none;
+}
+[data-rf-crab] {
+	position: absolute;
+	left: -40px;
+	width: 36px;
+	height: 34px;
+	background: url("./images/shore-crab.svg") center / contain no-repeat;
+	animation: rf-cross-shore 5s steps(88, end) both;
+}
+@keyframes rf-cross-shore {
+	to {
+		left: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.rf-runway {
+		display: none;
+	}
+}
+@media (forced-colors: active) {
+	[data-rf-shore],
+	[data-rf-bottle-note] {
+		display: none;
+	}
+}

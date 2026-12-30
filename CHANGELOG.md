@@ -1,3 +1,7 @@
+## [0.1.13]
+
+- **Pineapple** adds two quiet shoreline discoveries: a message in a bottle and an occasional pixel crab making off with a pineapple ring. Reduce Motion skips the crossing.
+
 ## [0.1.12]
 
 - **Pineapple** uses light labels and icons on dark file chips inside yellow user messages, including uploaded images.

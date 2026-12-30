@@ -8,6 +8,7 @@ import { DarkRailHost } from "./dark-rail-host.ts";
 import { messages } from "./messages.ts";
 import { compactModelLabels } from "./model-label.ts";
 import { installMoreMenus } from "./more-menus.tsx";
+import { PineappleShore } from "./pineapple-shore.tsx";
 import { ThemePicker } from "./theme-picker.tsx";
 import "./reframe.css";
 import "./pineapple.css";
@@ -70,5 +71,13 @@ function ReframeAppearance() {
 			delete root.dataset.rfTheme;
 		};
 	}, [enabled, theme]);
-	return enabled && (theme === "eink" || theme === "pineapple") ? <DarkRailHost /> : null;
+	if (!enabled) return null;
+	if (theme === "pineapple")
+		return (
+			<>
+				<DarkRailHost />
+				<PineappleShore />
+			</>
+		);
+	return theme === "eink" ? <DarkRailHost /> : null;
 }

@@ -16,6 +16,8 @@ export const messages = reframePlugin.messages({
 		location: "Location",
 		moreAnswer: "More · Answer details",
 		quote: "Quote",
+		bottle: "Message in a bottle",
+		bottleNote: "If found, return to the sea. Do not assign to agent.",
 	},
 	de: {
 		title: "UX-reframe · UI-Designs",
@@ -32,5 +34,7 @@ export const messages = reframePlugin.messages({
 		location: "Ort",
 		moreAnswer: "Mehr · Antwortdetails",
 		quote: "Zitieren",
+		bottle: "Flaschenpost",
+		bottleNote: "Bei Fund zurück ins Meer. Nicht an Pi delegieren.",
 	},
 });
