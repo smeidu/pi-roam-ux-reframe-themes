@@ -16,13 +16,14 @@ export function shortModelName(name: string) {
 
 // Pi 1.12 exposes the picker, not a trigger-label slot. Annotate only the
 // composer's model name; don't rewrite React's text, choices or search data.
-const selector = "[data-composer-footer] [data-providers-model-trigger] [data-providers-name]";
+const themes = ":is([data-rf-theme='smeidu'], [data-rf-theme='eink'], [data-rf-theme='pineapple'])";
+const selector = `html[data-smeidu-reframe]${themes} [data-composer-footer] [data-providers-model-trigger] [data-providers-name]`;
 export function compactModelLabels() {
 	function update(name: Element) {
 		const label = name.parentElement;
 		// Only an offered model has a provider sibling. Leave loading, unavailable
 		// and 'Choose model' states alone.
-		if (!label || !name.nextElementSibling) return;
+		if (!label || !name.nextElementSibling || !document.documentElement.matches(themes)) return;
 		label.setAttribute("data-rf-model", shortModelName(name.textContent.trim()));
 	}
 	function scan(root: ParentNode) {

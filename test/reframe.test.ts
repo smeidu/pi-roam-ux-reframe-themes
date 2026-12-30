@@ -248,9 +248,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 				);
 			};
 			await browser.settled(model);
-			if (tropical) assert.equal(await browser.evaluate(`!!document.querySelector("${compact}")`), false);
-			else {
-				await expectShort("Astra");
+			if (!tropical) await expectShort("Astra");
+			if (!tropical) {
 				assert.equal(await browser.text("[data-providers-thinking]"), "high");
 				await browser.click(model);
 				const astra = '[data-providers-model="faux-thinking"]';
@@ -391,7 +390,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 				})()`);
 				assert.deepEqual(control, [true, true, "rgba(0, 0, 0, 0)", "rgb(0, 0, 0)", true]);
 			};
-			if (!tropical) await inlineMore();
+			await inlineMore();
 			await browser.click("[data-rf-more=session]");
 			await browser.wait('document.querySelector("[data-rf-menu=session] [data-sessions-location]")');
 			await browser.settled("[data-rf-menu=session]");

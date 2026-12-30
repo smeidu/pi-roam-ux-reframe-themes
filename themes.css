@@ -359,7 +359,7 @@ html[data-smeidu-reframe][data-rf-theme="smeidu"] {
 
 /* The trigger retains Pi's original model + provider text for assistive
    technology. Only its visible label changes, never the dropdown rows. */
-html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-providers-model-trigger] [data-rf-model] {
+html[data-rf-theme]:not([data-rf-theme="elanor"]) [data-providers-model-trigger] [data-rf-model] {
 	&::before {
 		content: attr(data-rf-model) / "";
 		overflow: hidden;

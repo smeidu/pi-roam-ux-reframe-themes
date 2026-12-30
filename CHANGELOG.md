@@ -1,3 +1,7 @@
+## [0.1.16]
+
+- **E-ink style**, **smeidu’s choice** and **Pineapple** now share the compact composer footer. The model and thinking controls sit at the field’s left edge, followed by three dots for location and session details. Usage meters stay at the right.
+
 ## [0.1.15]
 
 - **E-ink style** uses the bundled Allo font for UI and chat text. Code and sender labels keep Roboto Mono.

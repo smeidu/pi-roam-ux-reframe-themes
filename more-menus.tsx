@@ -22,14 +22,13 @@ export function installMoreMenus(self: FacetSelf) {
 function useMoreMenuTheme() {
 	const [enabled] = usePreference(ReframeEnabled);
 	const [theme] = usePreference(ReframeTheme);
-	return enabled && (theme === "pineapple" || theme === "smeidu") ? theme : null;
+	return enabled && theme !== "elanor" ? theme : null;
 }
 
 function ComposerFooter(props: ComposerFooterViewProps) {
 	const { BuiltIn } = props;
 	const theme = useMoreMenuTheme();
 	if (!theme) return <BuiltIn {...props} />;
-	if (theme === "pineapple") return <BuiltIn {...props} location={null} figures={<SessionMore {...props} />} />;
 	return (
 		<BuiltIn
 			{...props}
