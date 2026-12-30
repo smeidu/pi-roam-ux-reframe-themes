@@ -1,0 +1,106 @@
+/* Alpenglow (option 3): only the desktop light treatment of smeidu’s choice.
+   Paint the viewport-sized frame, not the content of any scrolling region. */
+@media (width >= 48rem) and (forced-colors: none) {
+	html[data-smeidu-reframe][data-rf-theme="smeidu"][data-rf-alpenglow]
+		[data-frame]:has(
+			:is([data-coding-app="desktop"] :is([data-coding-start], [data-coding-session]), [data-transcript-session])
+		) {
+		--alpenglow-top: #f6eee6;
+		--alpenglow-bottom: #eee0d4;
+		background-color: var(--alpenglow-top);
+		background-image:
+			url("./images/ember-grain.webp"),
+			linear-gradient(180deg, var(--alpenglow-top) 0%, var(--alpenglow-bottom) 100%);
+		background-size:
+			180px,
+			100% 100%;
+		background-repeat: repeat, no-repeat;
+		background-blend-mode: multiply, normal;
+
+		/* Keep the title row's native drag regions and controls. Only remove the flat paint. */
+		& > [data-title-bar]:not([data-top-bar="phone"]) {
+			background-color: transparent;
+			border-block-end-color: transparent;
+		}
+		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
+			background: none;
+		}
+		& [data-pane-tabs][data-pane-solo="transcript"] {
+			--tab-line: 0px;
+			background-color: transparent;
+		}
+		& [data-pane-tabs][data-pane-solo="transcript"] [data-pane-tab="transcript"][data-active] {
+			background-color: transparent;
+		}
+
+		/* Keep the list's top fade without painting a rectangle of the old tan.
+		   Hidden decoration over the list and the dock do not take any events. */
+		& [data-transcript-scroller] + [aria-hidden="true"],
+		& [data-main-foot] > :has([data-coding-here], [data-subagents-bar])::before {
+			background-color: transparent;
+		}
+		& [data-transcript-scroller] {
+			mask-image: linear-gradient(transparent, #000 var(--semantic-dimension-space-padding-xxx-large));
+		}
+
+		/* The browser owns start vs. session. Art is CSS-only paint on the start pane:
+		   no replacement markup, layout, focus, hit target or accessibility node. */
+		& [data-coding-app="desktop"] [data-coding-start] {
+			position: relative;
+			isolation: isolate;
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				background: url("./images/alpenglow-start.svg") center bottom / 100% 100% no-repeat;
+				mask-image: linear-gradient(
+					transparent var(--rf-contour-clear, 100%),
+					black calc(var(--rf-contour-clear, 100%) + 12px)
+				);
+			}
+		}
+
+		& [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) {
+			--semantic-color-background-fill-ghost-neutral-active: #f4cdb5;
+			margin-inline-start: 10px;
+			margin-block-end: 10px;
+			padding-block-end: 0;
+			border-inline-end-color: transparent;
+			background: transparent;
+			position: relative;
+			isolation: isolate;
+			&::before {
+				content: "";
+				position: absolute;
+				inset: var(--title-row-block-size, 0px) 0 0;
+				z-index: -1;
+				pointer-events: none;
+				border-radius: 18px;
+				background: linear-gradient(180deg, var(--ember-surface) 70%, #faeee1);
+			}
+		}
+		/* Paint the resize handle on hover or keyboard focus only; keep its hit area. */
+		& [data-coding-splitter]:not(:hover, :focus-visible, :active) {
+			background-color: transparent;
+		}
+
+		& :is([data-coding-start], [data-coding-session], [data-transcript-session]) [data-composer-field] {
+			--composer-border: 1px;
+			box-shadow: none;
+		}
+		& button[data-composer-send]:is(:disabled, [aria-disabled="true"]) {
+			background-color: #f1dccd;
+			color: #78584a;
+			opacity: 1;
+		}
+		/* Optional usage meters inherit the theme accent without changing their data or interaction. */
+		& [data-composer-footer] {
+			--rfu-accent: var(--ember-accent);
+		}
+		& [data-transcript-user="own"] > :first-child {
+			border-end-end-radius: 5px;
+		}
+	}
+}

@@ -318,15 +318,22 @@ for (const theme of ["pineapple", "smeidu"]) {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
 				assert.equal(await style("[data-transcript]", "backgroundColor"), "rgba(0, 0, 0, 0)");
-				const paper = await browser.evaluate(`(async () => {
+				const paper = await browser.evaluate<[boolean, string, boolean, boolean, number]>(`(async () => {
 					const pane = document.querySelector("[data-transcript]").parentElement;
-					const paint = getComputedStyle(pane);
+					const desktop = pane.closest('[data-coding-app="desktop"]') !== null;
+					const paint = getComputedStyle(desktop ? pane.closest("[data-frame]") : pane);
 					const grain = new Image();
 					grain.src = paint.backgroundImage.split('"')[1];
 					await grain.decode();
-					return [paint.backgroundColor, /^url\\("[^"]*ember-grain[^"]*"\\)$/.test(paint.backgroundImage), grain.naturalWidth];
+					return [desktop, paint.backgroundColor, paint.backgroundImage.includes("ember-grain"),
+						paint.backgroundImage.includes("linear-gradient"), grain.naturalWidth];
 				})()`);
-				assert.deepEqual(paper, ["rgb(240, 221, 206)", true, 180]);
+				assert.deepEqual(
+					paper,
+					paper[0]
+						? [true, "rgb(246, 238, 230)", true, true, 180]
+						: [false, "rgb(240, 221, 206)", true, false, 180],
+				);
 				assert.equal(await style("[data-composer-field]", "backgroundColor"), "rgb(255, 250, 246)");
 				assert.equal(await style("[data-composer-field]", "borderRadius"), "16px");
 				assert.equal(await style("[data-composer-send]", "borderRadius"), "50%");
@@ -356,11 +363,11 @@ for (const theme of ["pineapple", "smeidu"]) {
 				}
 			} else {
 				await checkEmber();
-				assert.equal(
-					await browser.evaluate(
-						'getComputedStyle(document.querySelector("[data-coding-sidebar]")).backgroundColor',
+				assert.match(
+					await browser.evaluate<string>(
+						'getComputedStyle(document.querySelector("[data-coding-sidebar]"), "::before").backgroundImage',
 					),
-					"rgb(251, 243, 233)",
+					/linear-gradient\(rgb\(255, 250, 246\) 70%, rgb\(250, 238, 225\)\)/,
 				);
 			}
 			if (process.env.THEME_SHOTS) {

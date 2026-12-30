@@ -1,3 +1,7 @@
+## [0.1.19]
+
+- **smeidu’s choice** adds Alpenglow to desktop Light: one paper gradient across the chat and composer, and faint elevation contours only on Pi’s New Chat screen. The native start and send flow is unchanged.
+
 ## [0.1.18]
 
 - **smeidu’s choice** uses bundled Roboto for UI, chat and its picker preview, and keeps bundled Roboto Mono for code and the desktop account name. An installed copy of Allo no longer changes this theme.
