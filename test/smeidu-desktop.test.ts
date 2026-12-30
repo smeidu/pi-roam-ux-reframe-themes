@@ -51,7 +51,7 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		);
 		const folder = join(fixture, "alpine-guide");
 		await mkdir(folder);
-		await store.makeWorkspace(
+		const project = await store.makeWorkspace(
 			{
 				workspace: store.pi,
 				name: "Alpine guide",
@@ -70,6 +70,36 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		const color = (selector: string, prop = "backgroundColor") =>
 			browser.evaluate<string>(`getComputedStyle(document.querySelector('${selector}')).${prop}`);
 		const paper = () => color(frame, "backgroundImage");
+		const nativeTheme = async (value: "light" | "dark" | "system") => {
+			await pref("pi.chrome.theme", value);
+			await browser.wait(
+				value === "system"
+					? '!document.documentElement.hasAttribute("data-color-scheme")'
+					: `document.documentElement.dataset.colorScheme === "${value}"`,
+			);
+		};
+		const palette = () =>
+			browser.evaluate<string[][]>(`(() => {
+			const props = ["backgroundColor", "backgroundImage", "color", "borderColor", "boxShadow"];
+			const selections = [
+				["[data-frame]"], ["[data-title-bar]"], ["[data-coding-sidebar]", "::before"],
+				["[data-composer-field]"], ["[data-composer-send]"], ["[data-coding-start]", "::before"],
+				["[data-pane-tab=transcript]"], ["[data-transcript-user=own] > :first-child"],
+				["[data-transcript-answer]"],
+			];
+			return selections.map(([selector, pseudo]) => {
+				const el = document.querySelector(selector);
+				if (!el) return [];
+				const style = getComputedStyle(el, pseudo);
+				return props.map(prop => style[prop]);
+			});
+		})()`);
+		const matchesLight = async (light: string[][]) => {
+			await browser.evaluate(
+				`Promise.allSettled(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)).then(() => true)`,
+			);
+			assert.deepEqual(await palette(), light);
+		};
 		const inset = () =>
 			browser.evaluate<number>(
 				`parseFloat(document.querySelector('${start}').style.getPropertyValue('--rf-contour-clear'))`,
@@ -97,6 +127,12 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		assert.match(await browser.evaluate<string>(`${art}.backgroundImage`), /smeidu-start-contours/);
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait('document.querySelector("[data-coding-sidebar][data-collapsed]")');
+		assert.match(
+			await color("[data-coding-sidebar]", "backgroundImage"),
+			/linear-gradient\(rgba\(0, 0, 0, 0\) 0px, rgb\(251, 243, 233\) 28px/,
+		);
+		assert.equal(await color("[data-coding-sidebar]", "maskImage"), "none");
+		assert.equal(await color("[data-coding-sidebar]", "borderInlineEndColor"), "rgba(0, 0, 0, 0)");
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait('document.querySelector("[data-coding-sidebar]:not([data-collapsed])")');
 		assert.equal(await paper(), backdrop);
@@ -132,44 +168,50 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		})()`);
 		await browser.evaluate(`document.querySelector('[data-transcript-scroller]').scrollTop = 0`);
 		assert.equal(await paper(), backdrop);
+		const lightChat = await palette();
+		await nativeTheme("dark");
+		await matchesLight(lightChat);
+		await nativeTheme("light");
 		await browser.click("[data-coding-new]");
 		await browser.wait(
 			`document.querySelector('${start}') && ${art}.backgroundImage.includes('smeidu-start-contours')`,
 		);
 
+		await browser.wait(`document.querySelector('${start}').style.getPropertyValue('--rf-contour-clear')`);
+		await browser.evaluate("document.activeElement.blur()");
+		const lightStart = await palette();
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "smeidu-choice-light.png"));
+		await nativeTheme("dark");
+		await matchesLight(lightStart);
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "smeidu-choice-dark.png"));
+		await nativeTheme("system");
+		await matchesLight(lightStart);
 		await browser.colorScheme("dark");
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
-		assert.equal(await paper(), "none");
-		await pref("pi.chrome.theme", "light");
-		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
-		await browser.colorScheme("light");
-		await pref("pi.chrome.theme", "dark");
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
-		assert.equal(await paper(), "none");
-		await pref("pi.chrome.theme", "system");
-		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
+		await browser.wait('matchMedia("(prefers-color-scheme: dark)").matches');
+		await matchesLight(lightStart);
 		await browser.call("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] });
-		await browser.wait('!document.documentElement.hasAttribute("data-rf-smeidu-desktop")');
+		await browser.wait('matchMedia("(forced-colors: active)").matches');
 		assert.equal(await paper(), "none");
-		await browser.call("Emulation.setEmulatedMedia", {
-			features: [
-				{ name: "forced-colors", value: "none" },
-				{ name: "prefers-color-scheme", value: "light" },
-			],
-		});
+		assert.equal(await browser.evaluate(`${art}.backgroundImage`), "none");
+		await browser.call("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "none" }] });
 		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
 		await browser.size(PHONE);
-		await browser.wait(
-			'document.querySelector(\'[data-coding-app="phone"]\') && !document.documentElement.hasAttribute("data-rf-smeidu-desktop")',
-		);
+		await browser.wait(`document.querySelector('[data-coding-app="phone"]')`);
 		assert.equal(await paper(), "none");
+		assert.equal(await browser.evaluate(`${art}.backgroundImage`), "none");
 		assert.match(await color(start, "backgroundImage"), /ember-grain/);
 		await browser.size(viewport);
 		await browser.wait(`${art}.backgroundImage.includes('smeidu-start-contours')`);
+		await page.open(`/w/${store.pi}/${project}?app=pi.coding.app`);
+		await browser.settled("[data-coding-project]");
+		assert.equal(await paper(), backdrop);
+		assert.equal(await color("[data-title-bar]"), "rgba(0, 0, 0, 0)");
+		assert.equal(await browser.evaluate(`document.querySelector('${start}') === null`), true);
+		await page.open("/");
+		await browser.settled("[data-home-view]");
+		assert.equal(await paper(), backdrop);
 		await pref(ReframeTheme.name, "eink");
-		await browser.wait(
-			'document.documentElement.dataset.rfTheme === "eink" && !document.documentElement.hasAttribute("data-rf-smeidu-desktop")',
-		);
+		await browser.wait('document.documentElement.dataset.rfTheme === "eink"');
 		assert.equal(await paper(), "none");
 		assert.deepEqual(browser.errors, []);
 	} finally {

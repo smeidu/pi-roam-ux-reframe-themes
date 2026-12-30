@@ -1,10 +1,7 @@
-/* smeidu’s choice: desktop light treatment.
+/* smeidu’s choice: same desktop palette in Light, Dark and System.
    Paint the viewport-sized frame, not the content of any scrolling region. */
 @media (width >= 48rem) and (forced-colors: none) {
-	html[data-smeidu-reframe][data-rf-theme="smeidu"][data-rf-smeidu-desktop]
-		[data-frame]:has(
-			:is([data-coding-app="desktop"] :is([data-coding-start], [data-coding-session]), [data-transcript-session])
-		) {
+	html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-frame] {
 		--rf-paper-top: #f6eee6;
 		--rf-paper-bottom: #eee0d4;
 		background-color: var(--rf-paper-top);
@@ -24,12 +21,12 @@
 		& :is([data-coding-start], [data-transcript-session], [data-coding-session] div:has(> [data-transcript])) {
 			background: none;
 		}
-		& [data-pane-tabs][data-pane-solo="transcript"] {
-			--tab-line: 0px;
+		& [data-pane-tabs],
+		& [data-pane-tab][data-active] {
 			background-color: transparent;
 		}
-		& [data-pane-tabs][data-pane-solo="transcript"] [data-pane-tab="transcript"][data-active] {
-			background-color: transparent;
+		& [data-pane-tabs][data-pane-solo] {
+			--tab-line: 0px;
 		}
 
 		/* Keep the list's top fade without painting a rectangle of the old tan.
@@ -65,7 +62,6 @@
 			--semantic-color-background-fill-ghost-neutral-active: #f4cdb5;
 			margin-inline-start: 10px;
 			margin-block-end: 10px;
-			padding-block-end: 0;
 			border-inline-end-color: transparent;
 			background: transparent;
 			position: relative;
@@ -80,6 +76,31 @@
 				background: linear-gradient(180deg, var(--ember-surface) 70%, #faeee1);
 			}
 		}
+		/* The optional sidebar toolbar measures its own height. Give its moved
+		   controls the same 12px clearance below as above, without a second inset. */
+		& [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]):has([data-ia-inline]) {
+			padding-block-end: 0;
+			& [data-ia-list-frame] [data-coding-rail-actions] {
+				padding-block-end: 12px;
+			}
+		}
+		/* Fade just the panel’s paint at the top. Do not mask the toolbar or its focus rings. */
+		& [data-coding-app="desktop"] [data-coding-sidebar][data-collapsed] {
+			--rf-rail-fade-start: var(--title-row-block-size, 0px);
+			background: linear-gradient(
+				180deg,
+				transparent var(--rf-rail-fade-start),
+				var(--ember-rail) calc(var(--rf-rail-fade-start) + 28px),
+				#faeee1
+			);
+			border-image: none;
+			border-inline-end-color: transparent;
+			& > [data-coding-title-row] {
+				/* The sticky spacer still occludes any controls scrolled under the shared title row. */
+				background: var(--rf-paper-top);
+			}
+		}
+
 		/* Paint the resize handle on hover or keyboard focus only; keep its hit area. */
 		& [data-coding-splitter]:not(:hover, :focus-visible, :active) {
 			background-color: transparent;

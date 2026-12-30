@@ -1,3 +1,8 @@
+## [0.1.21]
+
+- **smeidu’s choice** now shows the same desktop palette in Light, Dark, and System. Pi’s appearance preference is unchanged, and the theme still leaves phones and forced colors alone.
+- The paper gradient and transparent chrome now carry through Overview and other desktop views. The expanded sidebar footer has even padding, and the collapsed rail fades into the top bar.
+
 ## [0.1.20]
 
 - The desktop Light update keeps the existing **smeidu’s choice** name throughout. Appearance and behavior are unchanged from 0.1.19.
