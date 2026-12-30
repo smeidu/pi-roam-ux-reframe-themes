@@ -270,6 +270,21 @@ html[data-smeidu-reframe][data-rf-theme="eink"] {
 		}
 	}
 
+	/* Usage owns the threshold and widths. Keep its warning distinct without hue. */
+	& [data-composer-footer] {
+		--rfu-accent: var(--rf-ink);
+		& .rfu-track {
+			background-color: #ddd;
+			color: #111;
+		}
+		& .rfu-fill {
+			background-color: #adadad;
+		}
+		& .rfu-fill[data-high="true"] {
+			background-color: #929292;
+		}
+	}
+
 	/* Fine check: paint only the two exposed edges, without changing text wrapping. */
 	& [data-transcript-user="own"] > :first-child {
 		position: relative;

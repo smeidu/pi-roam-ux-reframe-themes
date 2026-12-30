@@ -511,6 +511,20 @@ it("E-ink style uses a soft gray rail and monochrome marks without darkening the
 		};
 		assert.equal(await style("[data-coding-session-time]", "color"), "rgb(69, 69, 68)");
 		await checkRail("[data-coding-sidebar]");
+		// Simulate the optional Usage plugin without depending on an account or provider.
+		const fills = await browser.evaluate<string[]>(`(() => {
+			const track = document.createElement('span');
+			track.className = 'rfu-track';
+			const fill = track.appendChild(document.createElement('span'));
+			fill.className = 'rfu-fill';
+			document.querySelector('[data-composer-footer]').append(track);
+			const colors = [getComputedStyle(track).backgroundColor, getComputedStyle(fill).backgroundColor];
+			fill.dataset.high = 'true';
+			colors.push(getComputedStyle(fill).backgroundColor);
+			track.remove();
+			return colors;
+		})()`);
+		assert.deepEqual(fills, ["rgb(221, 221, 221)", "rgb(173, 173, 173)", "rgb(146, 146, 146)"]);
 		assert.equal(
 			await style("[data-coding-rail-foot] [data-coding-rail-collapse]", "backgroundColor"),
 			"rgb(255, 255, 255)",

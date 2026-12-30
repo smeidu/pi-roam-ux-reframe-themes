@@ -1,3 +1,7 @@
+## [0.1.24]
+
+- **E-ink style** uses grayscale quota bars in the composer footer, with a darker fill at 90% usage and above.
+
 ## [0.1.23]
 
 - **E-ink style** now uses a soft gray sidebar with a white selected row and white toolbar buttons. The hosted machine header stays dark.

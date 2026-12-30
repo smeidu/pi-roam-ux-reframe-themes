@@ -168,6 +168,7 @@ it("smeidu’s choice paints the desktop frame once and follows Pi’s actual st
 		})()`);
 		await browser.evaluate(`document.querySelector('[data-transcript-scroller]').scrollTop = 0`);
 		assert.equal(await paper(), backdrop);
+		await browser.settled("[data-composer-send]");
 		const lightChat = await palette();
 		// Theme changes must replace the cream bubble without leaving the check behind on switch back.
 		const bubble = "[data-transcript-user=own] > :first-child";
