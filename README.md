@@ -6,13 +6,11 @@ Four ways to read and write in [Pi Roam](https://docs.earendil.com/pi/latest/roa
 
 Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3Asmeidu+topic%3Api-roam-ux-reframe&type=repositories)**. Works on its own or alongside [UX-reframe · Overview](https://github.com/smeidu/pi-roam-ux-reframe-overview).
 
-| opinionated Elanor | E-ink style |
-| --- | --- |
-| ![Pi’s light appearance with a teal Send button](docs/elanor.webp) | ![Charcoal sidebar and monochrome conversation on pale paper](docs/eink.webp) |
-| **smeidu’s choice** | **Pineapple** |
-| ![Pale sand chat with cream messages and a round brown-red Send button](docs/smeidu.webp) | ![Pixel-art Hawaiian beach with pineapples, dark glass message cards and gold controls](docs/pineapple.webp) |
+<a href="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes-motion.webp"><img src="https://raw.githubusercontent.com/smeidu/pi-roam-ux-reframe-stack/c62032456bce1213c1f6ce51eeaa658cdb04d316/docs/screenshots/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
 
-*The same fictional conversation in an isolated test Pi. Select an image for a closer look.*
+*One sample conversation, four themes. Select the comparison to enlarge it.*
+
+[Elanor](docs/elanor.webp) · [E-ink](docs/eink.webp) · [smeidu’s choice](docs/smeidu.webp) · [Pineapple](docs/pineapple.webp)
 
 ## Install
 
