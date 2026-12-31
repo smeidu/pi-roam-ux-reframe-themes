@@ -1,3 +1,7 @@
+## [0.1.30]
+
+- **E-ink style** removes the active pane tab’s top line, keeping its black underline, side divider and keyboard focus outline.
+
 ## [0.1.29]
 
 - All four themes now share E-ink’s mobile typography and top-header spacing, including the wider standalone sidebar button and the Sidebar plugin’s shared Radius header adjustments. Desktop styling is unchanged.

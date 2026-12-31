@@ -810,6 +810,14 @@ it("E-ink’s shared browser header uses graphite with a white active tab", asyn
 			}
 		};
 		await browser.click(chat);
+		const edges = await browser.evaluate<string[]>(`(() => {
+			const active = document.querySelector('[data-pane-tab=transcript][data-active]');
+			const edge = getComputedStyle(active, '::before');
+			return [edge.borderBlockStartWidth, edge.borderInlineEndWidth, getComputedStyle(active).boxShadow];
+		})()`);
+		assert.equal(edges[0], "0px");
+		assert.notEqual(edges[1], "0px");
+		assert.match(edges[2], /-3px/);
 		await tab();
 		await browser.wait('document.activeElement.matches("[data-coding-add]:focus-visible")');
 		const addFocus = await browser.evaluate(`(() => {
