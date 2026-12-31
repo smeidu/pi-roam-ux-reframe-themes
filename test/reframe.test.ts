@@ -653,6 +653,102 @@ it("Pineapple and E-ink style request a light machine name without changing Pi's
 	}
 });
 
+it("E-ink’s shared browser header stays charcoal up to the expanded rail divider", async (t) => {
+	const source = await copyFixture(t);
+	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
+	const { browser, server } = page;
+	try {
+		const store = await thingsStore(server.host, context);
+		const session = await store.makeWorkspace(
+			{
+				workspace: store.pi,
+				kind: SessionWorkspace.name,
+				name: "Shared browser row",
+				input: {},
+				by: { kind: "plugin", plugin: ids.plugin("test.maker") },
+			},
+			context,
+		);
+		await server.host.root(
+			async (ctx) => {
+				const enabled = await ctx.get(MyPreferences, { key: ReframeEnabled.name });
+				await enabled.set({ version: 1, value: true }, ctx);
+				const theme = await ctx.get(MyPreferences, { key: ReframeTheme.name });
+				await theme.set({ version: 1, value: "eink" }, ctx);
+			},
+			context,
+			{ principal: page.as },
+		);
+		await page.open(`/w/${store.pi}/${session}?app=pi.coding.app`);
+		await browser.settled('[data-frame][data-bar="row"] [data-coding-sidebar]');
+		await browser.wait('document.documentElement.dataset.rfTheme === "eink"');
+		const geometry = () =>
+			browser.evaluate<{
+				paint: string;
+				rail: string;
+				reserved: number;
+				top: number;
+				height: number;
+				right: number;
+				divider: number;
+				tabStart: number;
+				tabPaint: string;
+			}>(`(() => {
+			const rail = document.querySelector('[data-coding-sidebar]');
+			const band = rail.querySelector(':scope > [data-coding-title-row]');
+			const frame = rail.closest('[data-frame]');
+			const tab = frame.querySelector('[data-pane-tab=transcript]');
+			const rect = band.getBoundingClientRect();
+			return {
+				paint: getComputedStyle(band).backgroundColor,
+				rail: getComputedStyle(rail).backgroundColor,
+				reserved: parseFloat(getComputedStyle(frame, '::before').width),
+				top: rect.top, height: rect.height, right: rect.right,
+				divider: rail.getBoundingClientRect().right,
+				tabStart: tab.getBoundingClientRect().left, tabPaint: getComputedStyle(tab).backgroundColor,
+			};
+		})()`);
+		assert.equal((await geometry()).paint, "rgba(0, 0, 0, 0)");
+		// Simulate the shared host’s dimensions and the marker set by its
+		// appearance handshake (covered by the separate native host test).
+		await browser.evaluate(`(() => {
+			const root = document.documentElement;
+			root.setAttribute('data-rf-dark-host', '');
+			for (const [key, value] of Object.entries({
+				'titlebar-area-x': '240px', 'titlebar-area-y': '8px', 'titlebar-area-height': '44px',
+				'titlebar-area-width': 'calc(100vw - 240px)',
+			})) root.style.setProperty('--' + key, value);
+		})()`);
+		const checkBand = async () => {
+			const box = await geometry();
+			assert.equal(box.paint, "rgb(34, 34, 34)");
+			assert.equal(box.rail, "rgb(234, 234, 231)");
+			assert.deepEqual([box.top, box.height, box.reserved], [8, 44, 240]);
+			assert.ok(box.right > box.reserved + 32, "paint extends past the native controls");
+			assert.ok(box.divider - box.right <= 1, "paint reaches the divider’s inner edge");
+			assert.equal(box.divider, box.tabStart);
+			assert.equal(box.tabPaint, "rgb(255, 255, 255)");
+			return box.divider;
+		};
+		const before = await checkBand();
+		const splitter = "[data-coding-splitter]";
+		const grip = await browser.box(splitter);
+		await browser.drag(splitter, grip.x + 64, grip.y + grip.height / 2);
+		assert.ok((await checkBand()) > before + 50);
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "eink-shared-row.png"));
+		await browser.click("[data-coding-rail-collapse]");
+		await browser.wait(`document.querySelector('[data-coding-sidebar][data-collapsed]')`);
+		assert.notEqual((await geometry()).paint, "rgb(34, 34, 34)");
+		await browser.evaluate('document.documentElement.removeAttribute("data-rf-dark-host")');
+		await browser.click("[data-coding-rail-collapse]");
+		await browser.wait(`document.querySelector('[data-coding-sidebar]:not([data-collapsed])')`);
+		assert.equal((await geometry()).paint, "rgba(0, 0, 0, 0)");
+		assert.deepEqual(browser.errors, []);
+	} finally {
+		await page.close(context);
+	}
+});
+
 it("Pineapple animates the native working cell in place and respects reduced motion", async (t) => {
 	const source = await copyFixture(t);
 	// Hold a real Pi mark in each state; don't race the short-lived progress

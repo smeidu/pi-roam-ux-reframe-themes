@@ -357,6 +357,14 @@ html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][
 	background: #222;
 }
 
+/* The host strip above covers only the reserved controls. The sidebar’s
+   own spacer follows the rail width without painting under the pane tabs. */
+html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][data-bar="row"]
+	[data-coding-sidebar]:not([data-collapsed])
+	> [data-coding-title-row] {
+	background-color: #222;
+}
+
 /* Pi's pixel marks use hard-coded fills. Follow the local foreground:
    ink on paper in the rail, paper on charcoal in the hosted title bar. */
 html[data-smeidu-reframe][data-rf-theme="eink"] :is(

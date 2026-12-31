@@ -1,3 +1,7 @@
+## [0.1.25]
+
+- **E-ink style** extends the shared browser title bar’s charcoal across the expanded sidebar, up to the pane divider. The sidebar below and the chat tabs stay light.
+
 ## [0.1.24]
 
 - **E-ink style** uses grayscale quota bars in the composer footer, with a darker fill at 90% usage and above.
