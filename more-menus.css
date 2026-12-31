@@ -111,6 +111,6 @@ html[data-rf-theme]:not([data-rf-theme="elanor"]) [data-composer-footer] {
 html[data-rf-theme="eink"] [data-rf-more="session"] {
 	color: #111;
 }
-html[data-rf-theme="pineapple"] [data-rf-more="session"] {
-	color: #ffda74;
+html[data-rf-theme="pineapple"] [data-composer-footer] [data-rf-more="session"] {
+	color: #fff;
 }

@@ -1,8 +1,8 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "smeidu.reframe",
-	"version": "0.1.30",
+	"version": "0.1.31",
 	"title": "UX-reframe · UI Themes",
-	"description": "Four personal themes for Pi Roam: opinionated Elanor, E-ink style, smeidu’s choice and Pineapple.",
+	"description": "Four personal themes for Pi Roam: opinionated Elanor, Straight Edge, Roundacotta and Pineapple.",
 	"requires": ["pi.preferences", "pi.chrome", "pi.transcript"]
 }

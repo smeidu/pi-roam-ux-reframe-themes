@@ -10,7 +10,7 @@ import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { ids, openPage, owner, PHONE, TEST_MODEL_PROVIDER, thingsStore } from "@earendil-works/pi-roam/v1/testing";
 import { ReframeEnabled, ReframeTheme } from "../contract.ts";
 
-it("smeidu’s choice paints the desktop frame once and follows Pi’s actual start view", async (t) => {
+it("Roundacotta paints the desktop frame once and follows Pi’s actual start view", async (t) => {
 	const fixture = await mkdtemp(join(tmpdir(), "smeidu-desktop-test-"));
 	t.after(() => rm(fixture, { recursive: true, force: true }));
 	const source = join(fixture, "reframe");

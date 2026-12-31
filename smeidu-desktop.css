@@ -1,4 +1,4 @@
-/* smeidu’s choice: same desktop palette in Light, Dark and System.
+/* Roundacotta: same desktop palette in Light, Dark and System.
    Paint the viewport-sized frame, not the content of any scrolling region. */
 @media (width >= 48rem) and (forced-colors: none) {
 	html[data-smeidu-reframe][data-rf-theme="smeidu"] [data-frame] {

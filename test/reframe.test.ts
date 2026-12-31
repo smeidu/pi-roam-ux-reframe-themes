@@ -89,7 +89,7 @@ it("opts in, persists across reload, isolates people and responds to a second si
 		);
 		await browser.wait(`${scheme} === "dark"`);
 		const nativeCanvas = await browser.evaluate(canvas);
-		assert.equal(await browser.text('[data-rf-option="eink"] > span:last-child'), "E-ink style");
+		assert.equal(await browser.text('[data-rf-option="eink"] > span:last-child'), "Straight Edge");
 		await browser.click('[data-rf-option="eink"]');
 		await browser.wait(`${skin} === "eink"`);
 		assert.equal(await browser.evaluate(canvas), "#f5f5f3");
@@ -101,6 +101,8 @@ it("opts in, persists across reload, isolates people and responds to a second si
 			),
 			true,
 		);
+		const label = await browser.evaluate(`document.querySelector('[data-rf-option="smeidu"]').textContent`);
+		assert.match(String(label), /Roundacotta/);
 		await browser.click('[data-rf-option="smeidu"]');
 		await browser.wait(`${skin} === "smeidu"`);
 		await browser.reload();
@@ -407,7 +409,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 					return [Math.abs(t.left - m.right - (b.left - t.right)) < 1, Math.abs(b.top - t.top) < 1,
 						style.backgroundColor, style.color, style.paddingInline === getComputedStyle(thinking).paddingInline];
 				})()`);
-				assert.deepEqual(control, [true, true, "rgba(0, 0, 0, 0)", "rgb(0, 0, 0)", true]);
+				const ink = tropical ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)";
+				assert.deepEqual(control, [true, true, "rgba(0, 0, 0, 0)", ink, true]);
 			};
 			await inlineMore();
 			await browser.click("[data-rf-more=session]");
@@ -478,7 +481,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 		}
 	});
 }
-it("E-ink style uses a soft gray rail and monochrome marks without darkening the conversation", async (t) => {
+it("Straight Edge uses a soft gray rail and monochrome marks without darkening the conversation", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { server, browser } = page;
@@ -617,7 +620,7 @@ it("E-ink style uses a soft gray rail and monochrome marks without darkening the
 	}
 });
 
-it("Pineapple and E-ink style request a light machine name without changing Pi's preference", async (t) => {
+it("Pineapple and Straight Edge request a light machine name without changing Pi's preference", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { browser, server } = page;
@@ -682,7 +685,7 @@ it("Pineapple and E-ink style request a light machine name without changing Pi's
 	}
 });
 
-it("E-ink’s shared browser header uses graphite with a white active tab", async (t) => {
+it("Straight Edge’s shared browser header uses graphite with a white active tab", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { browser, server } = page;

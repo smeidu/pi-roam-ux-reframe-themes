@@ -12,7 +12,7 @@
 	font-display: swap;
 }
 
-/* Allo’s upstream Friendly webfont. Only E-ink style uses the bundled face. */
+/* Allo’s upstream Friendly webfont. Only Straight Edge uses the bundled face. */
 @font-face {
 	font-family: "UX-reframe Allo";
 	src: url("./fonts/AlloVariableFriendly.woff2") format("woff2");
@@ -20,7 +20,7 @@
 	font-display: swap;
 }
 
-/* smeidu’s choice: Ember · Light from the UX-reframe microsite.
+/* Roundacotta: Ember · Light from the UX-reframe microsite.
    Share the swatch with the picker even when another theme is active. */
 html[data-smeidu-reframe][data-rf-theme="smeidu"],
 [data-rf-option="smeidu"] {
@@ -70,7 +70,7 @@ html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 	}
 }
 
-/* E-ink style: keep critical negative states distinct. */
+/* Straight Edge: keep critical negative states distinct. */
 html:root[data-smeidu-reframe][data-rf-theme="eink"] {
 	--semantic-font-family-ui: "UX-reframe Allo", "UX-reframe Roboto", system-ui, sans-serif;
 	--rf-paper: #f5f5f3;
@@ -546,7 +546,7 @@ html:root[data-smeidu-reframe] {
 	}
 }
 
-/* The E-ink underline already marks the active pane. Keep the side divider and focus outline. */
+/* The Straight Edge underline already marks the active pane. Keep the side divider and focus outline. */
 @media (forced-colors: none) {
 	html[data-smeidu-reframe][data-rf-theme="eink"] [data-pane-tab][data-active]::before {
 		border-block-start: none;

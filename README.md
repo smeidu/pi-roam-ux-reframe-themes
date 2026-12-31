@@ -6,15 +6,15 @@ Four ways to read and write in [Pi Roam](https://docs.earendil.com/pi/latest/roa
 
 Part of the **[UX-reframe plugin collection](https://github.com/search?q=user%3Asmeidu+topic%3Api-roam-ux-reframe&type=repositories)**. Works on its own or alongside [UX-reframe · Overview](https://github.com/smeidu/pi-roam-ux-reframe-overview).
 
-<a href="docs/ui-themes.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="docs/ui-themes-motion.webp"><img src="docs/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, E-ink style, smeidu’s choice and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
+<a href="docs/ui-themes.webp"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="docs/ui-themes-motion.webp"><img src="docs/ui-themes.webp" alt="The same coastal walk chat in opinionated Elanor, Straight Edge, Roundacotta and Pineapple. The miniature pineapple beside the fourth label previews Pi’s working indicator."></picture></a>
 
 *One sample conversation, four themes. Select the comparison to enlarge it. The quota meters show fictional readings from the optional Usage plugin.*
 
 | Theme | Desktop | Phone |
 | --- | --- | --- |
 | opinionated Elanor | [Desktop](docs/elanor.webp) | [Phone](docs/elanor-phone.webp) |
-| E-ink style | [Desktop](docs/eink.webp) | [Phone](docs/eink-phone.webp) |
-| smeidu’s choice | [Desktop](docs/smeidu.webp) · [New Chat](docs/smeidu-new-chat.webp) | [Phone](docs/smeidu-phone.webp) |
+| Straight Edge | [Desktop](docs/eink.webp) | [Phone](docs/eink-phone.webp) |
+| Roundacotta | [Desktop](docs/smeidu.webp) · [New Chat](docs/smeidu-new-chat.webp) | [Phone](docs/smeidu-phone.webp) |
 | Pineapple | [Desktop](docs/pineapple.webp) | [Phone](docs/pineapple-phone.webp) |
 
 ## Install
@@ -34,15 +34,15 @@ Follow `main` for updates you can review in Plugins, or pin `git:github.com/smei
 All four themes keep navigation at the top on phones. At default scale, chat and composer text are 18px, secondary controls 16px and small labels 14px. Standalone browsers have a 58px sidebar button. With the Sidebar plugin, the shared Radius header has a wider sidebar outline and more space before the connection dot. Turning UI Themes off restores Pi’s defaults.
 
 - **opinionated Elanor** (default) follows Pi’s appearance and highlights the available Send button in teal.
-- **E-ink style** pairs a soft gray sidebar and white toolbar keys with fine checkerboard shadows on your messages, black ink, crisp rules, monospaced sender labels and reduced fades. The hosted browser header pairs charcoal machine controls with a graphite tab strip and a white active tab. The main UI and chat font is [Allo](https://allo.joshpuckett.me/), bundled locally. Code and sender labels stay in Roboto Mono. Critical errors retain color.
-- **smeidu’s choice** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: an ivory sidebar, cream surfaces and ember actions. On desktop, a quiet paper gradient runs through chat, Overview, and other Pi views in both Light and Dark, with dotted elevation contours only on the New Chat screen. Phones retain the flat Ember canvas. The composer and messages have rounded corners, and Send is circular. The model selector shows a short name such as **Astra**, **Grok** or **Opus** beside the thinking level. Open the selector to see full model names, versions and providers. The UI and chat use bundled Roboto. Code and the name in the desktop title bar use bundled Roboto Mono.
+- **Straight Edge** pairs a soft gray sidebar and white toolbar keys with fine checkerboard shadows on your messages, black ink, crisp rules, monospaced sender labels and reduced fades. The hosted browser header pairs charcoal machine controls with a graphite tab strip and a white active tab. The main UI and chat font is [Allo](https://allo.joshpuckett.me/), bundled locally. Code and sender labels stay in Roboto Mono. Critical errors retain color.
+- **Roundacotta** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: an ivory sidebar, cream surfaces and ember actions. On desktop, a quiet paper gradient runs through chat, Overview, and other Pi views in both Light and Dark, with dotted elevation contours only on the New Chat screen. Phones retain the flat Ember canvas. The composer and messages have rounded corners, and Send is circular. The model selector shows a short name such as **Astra**, **Grok** or **Opus** beside the thinking level. Open the selector to see full model names, versions and providers. The UI and chat use bundled Roboto. Code and the name in the desktop title bar use bundled Roboto Mono.
 - **Pineapple** keeps your messages on soft yellow with black text, and Pi’s answers on dark glass. It pairs translucent cards and golden controls with **Sunset Save Point**, a pixel-art cove inspired by Kauaʻi. Look for jungle cliffs, a waterfall, a little sailboat and a pineapple in sunglasses. While Pi works, a tiny pineapple grows, winks and stacks into rings. Look near the shoreline for two quiet surprises. Reduce Motion keeps the working mark still and skips the crab crossing. [Desktop](docs/pineapple.webp) · [Phone](docs/pineapple-phone.webp) · [Wallpaper](images/coast-wide.webp)
 
-In **smeidu’s choice** and **Pineapple**, open **…** in the composer for location and session figures. Below an answer, Copy stays visible and **…** offers Quote and the timestamp.
+In **Roundacotta** and **Pineapple**, open **…** in the composer for location and session figures. Below an answer, Copy stays visible and **…** offers Quote and the timestamp.
 
 ## What the plugin does
 
-The server registers two personal preferences: enabled and theme. No provider sign-in, external asset requests or analytics. The plugin styles Pi’s web interface, not embedded pages. In hosted windows, E-ink style and Pineapple ask Pi’s host bridge for light icons on the dark machine header. Leaving those themes restores the current Pi preference.
+The server registers two personal preferences: enabled and theme. No provider sign-in, external asset requests or analytics. The plugin styles Pi’s web interface, not embedded pages. In hosted windows, Straight Edge and Pineapple ask Pi’s host bridge for light icons on the dark machine header. Leaving those themes restores the current Pi preference.
 
 Tested with **Pi Roam 1.12.0** and the built-in Preferences, Page frame and Transcript plugins. The menus replace Pi’s `ComposerFooterView` and `AnswerFoot` components, delegating to the built-ins for the other themes. Other plugins replacing those same components can conflict.
 

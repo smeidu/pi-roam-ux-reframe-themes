@@ -1,3 +1,9 @@
+## [0.1.31]
+
+- **Straight Edge** is the new name for E-ink style. Existing selections and styling stay the same.
+- **Roundacotta** is the new name for smeidu’s choice. Existing selections and styling stay the same.
+- **Pineapple** uses white dots for the composer’s More menu.
+
 ## [0.1.30]
 
 - **E-ink style** removes the active pane tab’s top line, keeping its black underline, side divider and keyboard focus outline.
