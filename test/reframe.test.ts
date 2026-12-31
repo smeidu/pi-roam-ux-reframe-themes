@@ -573,10 +573,10 @@ it("E-ink style uses a soft gray rail and monochrome marks without darkening the
 		await browser.settled("[data-coding-rail-open]");
 		const bar = await browser.box(phoneBar);
 		const railButton = await browser.box("[data-coding-rail-open]");
-		assert.equal(bar.height, 56);
-		assert.equal(bar.y + bar.height, PHONE.height);
+		assert.equal(bar.height, 52);
+		assert.equal(bar.y, 0);
 		assert.equal(railButton.width, 58);
-		assert.equal(railButton.x, 19);
+		assert.equal(railButton.x, 4);
 		assert.equal(await style("[data-message]", "fontSize"), "18px");
 		// Simulate a host taking over the phone row. Its controls cannot be reordered by the page.
 		await browser.evaluate(`(() => {

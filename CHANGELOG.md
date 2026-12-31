@@ -1,3 +1,8 @@
+## [0.1.28]
+
+- **E-ink style** restores the standard top header in standalone mobile browsers. Larger phone text and the wider sidebar button remain.
+- With the Sidebar plugin, the shared Radius header has a wider sidebar outline and more space before the status dot. Host tap targets stay in place.
+
 ## [0.1.27]
 
 - **E-ink style** increases phone text to 18px for conversations and the composer, 16px for secondary controls and 14px for small labels at default scale.
