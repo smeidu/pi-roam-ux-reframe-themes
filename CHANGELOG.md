@@ -1,3 +1,7 @@
+## [0.1.32]
+
+- **Pineapple** uses bundled Space Grotesk for UI, chat and the theme preview. Code stays in Roboto Mono.
+
 ## [0.1.31]
 
 - **Straight Edge** is the new name for E-ink style. Existing selections and styling stay the same.

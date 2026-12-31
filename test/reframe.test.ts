@@ -423,6 +423,15 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.escape();
 			const answerFont = 'getComputedStyle(document.querySelector("[data-transcript-answer] p"))';
 			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "16px");
+			if (tropical) {
+				assert.match(await browser.evaluate<string>(`${answerFont}.fontFamily`), /Space Grotesk/);
+				assert.equal(
+					await browser.evaluate(
+						`document.fonts.load('16px "UX-reframe Space Grotesk"').then(faces => faces.some(face => face.status === "loaded"))`,
+					),
+					true,
+				);
+			}
 			await browser.size(PHONE);
 			await browser.wait('!document.querySelector("[data-rf-menu=session]")');
 			await browser.settled("[data-transcript-answer]");
@@ -435,7 +444,9 @@ for (const theme of ["pineapple", "smeidu"]) {
 			assert.equal((await browser.box("[data-coding-rail-open]")).width, 58);
 			assert.equal(
 				await browser.evaluate<string>(`${answerFont}.fontFamily`),
-				'"UX-reframe Roboto", system-ui, sans-serif',
+				tropical
+					? '"UX-reframe Space Grotesk", system-ui, sans-serif'
+					: '"UX-reframe Roboto", system-ui, sans-serif',
 			);
 			if (!tropical) {
 				await checkEmber();

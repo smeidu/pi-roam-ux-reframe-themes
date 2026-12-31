@@ -36,7 +36,7 @@ All four themes keep navigation at the top on phones. At default scale, chat and
 - **opinionated Elanor** (default) follows Pi’s appearance and highlights the available Send button in teal.
 - **Straight Edge** pairs a soft gray sidebar and white toolbar keys with fine checkerboard shadows on your messages, black ink, crisp rules, monospaced sender labels and reduced fades. The hosted browser header pairs charcoal machine controls with a graphite tab strip and a white active tab. The main UI and chat font is [Allo](https://allo.joshpuckett.me/), bundled locally. Code and sender labels stay in Roboto Mono. Critical errors retain color.
 - **Roundacotta** uses the [UX-reframe microsite’s](https://roam-reframed.smeidu.com/) Ember palette: an ivory sidebar, cream surfaces and ember actions. On desktop, a quiet paper gradient runs through chat, Overview, and other Pi views in both Light and Dark, with dotted elevation contours only on the New Chat screen. Phones retain the flat Ember canvas. The composer and messages have rounded corners, and Send is circular. The model selector shows a short name such as **Astra**, **Grok** or **Opus** beside the thinking level. Open the selector to see full model names, versions and providers. The UI and chat use bundled Roboto. Code and the name in the desktop title bar use bundled Roboto Mono.
-- **Pineapple** keeps your messages on soft yellow with black text, and Pi’s answers on dark glass. It pairs translucent cards and golden controls with **Sunset Save Point**, a pixel-art cove inspired by Kauaʻi. Look for jungle cliffs, a waterfall, a little sailboat and a pineapple in sunglasses. While Pi works, a tiny pineapple grows, winks and stacks into rings. Look near the shoreline for two quiet surprises. Reduce Motion keeps the working mark still and skips the crab crossing. [Desktop](docs/pineapple.webp) · [Phone](docs/pineapple-phone.webp) · [Wallpaper](images/coast-wide.webp)
+- **Pineapple** uses Space Grotesk for UI and chat and Roboto Mono for code. It keeps your messages on soft yellow with black text, and Pi’s answers on dark glass. It pairs translucent cards and golden controls with **Sunset Save Point**, a pixel-art cove inspired by Kauaʻi. Look for jungle cliffs, a waterfall, a little sailboat and a pineapple in sunglasses. While Pi works, a tiny pineapple grows, winks and stacks into rings. Look near the shoreline for two quiet surprises. Reduce Motion keeps the working mark still and skips the crab crossing. [Desktop](docs/pineapple.webp) · [Phone](docs/pineapple-phone.webp) · [Wallpaper](images/coast-wide.webp)
 
 In **Roundacotta** and **Pineapple**, open **…** in the composer for location and session figures. Below an answer, Copy stays visible and **…** offers Quote and the timestamp.
 
@@ -58,7 +58,7 @@ npm test
 
 The tests use disposable Pi instances, a simulated model and an isolated browser. Set `THEME_SHOTS` to an existing directory to capture the desktop and phone previews as PNGs.
 
-Allo, Roboto and Roboto Mono are bundled locally. See [font provenance](fonts/provenance.json) and the [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) licenses.
+Space Grotesk, Allo, Roboto and Roboto Mono are bundled locally. See [font provenance](fonts/provenance.json) and the [Space Grotesk](fonts/SpaceGrotesk-OFL.txt), [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) licenses.
 
 **Pineapple artwork.** The four pixel-art compositions ship as local lossless WebPs. To redraw them, run `python3 art/coast.py` with Pillow 11.3.0 installed. No Python or image service is needed to use the theme.
 
@@ -74,4 +74,4 @@ What works well for you, and what gets in the way? Send me feedback on [X (@smei
 
 UX work: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Plugin code: [MIT](LICENSE)
 
-CC BY 4.0 covers my UX research and design work on [Pi Roam Reframed](https://roam-reframed.smeidu.com/). The artwork shipped with this plugin is also available under MIT. [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) remain under the SIL Open Font License 1.1.
+CC BY 4.0 covers my UX research and design work on [Pi Roam Reframed](https://roam-reframed.smeidu.com/). The artwork shipped with this plugin is also available under MIT. [Space Grotesk](fonts/SpaceGrotesk-OFL.txt), [Allo](fonts/Allo-OFL.txt), [Roboto](fonts/Roboto-OFL.txt) and [Roboto Mono](fonts/RobotoMono-OFL.txt) remain under the SIL Open Font License 1.1.

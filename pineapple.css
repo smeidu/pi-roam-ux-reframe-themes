@@ -1,3 +1,10 @@
+@font-face {
+	font-family: "UX-reframe Space Grotesk";
+	src: url("./fonts/SpaceGrotesk-VF.ttf") format("truetype");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
 /* Deep lagoon, pineapple gold and sea glass. Keep native controls dark
    even when this person's underlying Pi appearance is light. */
 html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
@@ -10,7 +17,7 @@ html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
 	--rf-glass: linear-gradient(145deg, #ffffff0f, transparent 75%), #0b1c21c9;
 	--rf-rim: inset 0 1px 0 #ffffff45, inset 0 0 0 1px #effff725, 0 6px 16px -8px #0007;
 	--rf-blur: blur(22px) saturate(135%);
-	--semantic-font-family-ui: "UX-reframe Roboto", system-ui, sans-serif;
+	--semantic-font-family-ui: "UX-reframe Space Grotesk", system-ui, sans-serif;
 	--semantic-font-family-prose: var(--semantic-font-family-ui);
 	--semantic-font-family-code: "UX-reframe Roboto Mono", monospace;
 	--semantic-dimension-radius-small: 9px;

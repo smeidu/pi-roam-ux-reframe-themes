@@ -166,6 +166,9 @@
 	--sample-ink: #fff;
 	--sample-accent: #ffd467;
 }
+[data-rf-option="pineapple"] .rf-sample-text {
+	font-family: "UX-reframe Space Grotesk", system-ui, sans-serif;
+}
 [data-rf-option="pineapple"] .rf-sample {
 	background:
 		linear-gradient(90deg, #041916bf, #0419164d),
