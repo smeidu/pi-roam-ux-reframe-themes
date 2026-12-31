@@ -569,6 +569,28 @@ it("E-ink style uses a soft gray rail and monochrome marks without darkening the
 		await browser.wait('document.querySelector("[data-coding-sidebar][data-collapsed]")');
 		await checkRail("[data-coding-sidebar]");
 		await browser.size(PHONE);
+		const phoneBar = "[data-standalone-phone-bar]";
+		await browser.settled("[data-coding-rail-open]");
+		const bar = await browser.box(phoneBar);
+		const railButton = await browser.box("[data-coding-rail-open]");
+		assert.equal(bar.height, 56);
+		assert.equal(bar.y + bar.height, PHONE.height);
+		assert.equal(railButton.width, 58);
+		assert.equal(railButton.x, 19);
+		assert.equal(await style("[data-message]", "fontSize"), "18px");
+		// Simulate a host taking over the phone row. Its controls cannot be reordered by the page.
+		await browser.evaluate(`(() => {
+			const header = document.querySelector('[data-standalone-phone-bar]');
+			header.removeAttribute('data-standalone-phone-bar');
+			header.setAttribute('data-shared-phone-bar', '');
+		})()`);
+		assert.equal((await browser.box("[data-shared-phone-bar]")).y, 0);
+		assert.equal(await style("[data-message]", "fontSize"), "18px");
+		await browser.evaluate(`(() => {
+			const header = document.querySelector('[data-shared-phone-bar]');
+			header.removeAttribute('data-shared-phone-bar');
+			header.setAttribute('data-standalone-phone-bar', '');
+		})()`);
 		await browser.click("[data-coding-rail-open]");
 		await browser.settled("[data-coding-drawer] [data-coding-pi-mark]");
 		await checkRail("[data-coding-drawer]");

@@ -1,3 +1,8 @@
+## [0.1.27]
+
+- **E-ink style** increases phone text to 18px for conversations and the composer, 16px for secondary controls and 14px for small labels at default scale.
+- Standalone mobile browsers now have a charcoal bottom bar with a 58px-wide sidebar button and 19px side insets. Shared Radius and native host headers remain at the top.
+
 ## [0.1.26]
 
 - **E-ink style** uses graphite in the main shared browser header, next to the charcoal machine area. The active tab stays white; the other tabs and header controls use light ink. The sidebar, phone, and forced-colors treatments are unchanged.
