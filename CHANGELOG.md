@@ -1,3 +1,7 @@
+## [0.1.29]
+
+- All four themes now share E-ink’s mobile typography and top-header spacing, including the wider standalone sidebar button and the Sidebar plugin’s shared Radius header adjustments. Desktop styling is unchanged.
+
 ## [0.1.28]
 
 - **E-ink style** restores the standard top header in standalone mobile browsers. Larger phone text and the wider sidebar button remain.

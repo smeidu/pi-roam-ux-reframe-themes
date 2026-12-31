@@ -59,8 +59,7 @@ html:root[data-smeidu-reframe][data-rf-theme="smeidu"] {
 /* Enlarge phone text, not the root rem: Pi also uses rem for its
    controls, spacing, and progress mark. Keep code monospaced. */
 @media (max-width: 48rem) {
-	html[data-smeidu-reframe][data-rf-theme="smeidu"],
-	html[data-smeidu-reframe][data-rf-theme="eink"]:has([data-top-bar="phone"]) {
+	html:root[data-smeidu-reframe]:has([data-top-bar="phone"]) {
 		--semantic-typography-prose-primary-font-size: 1.125rem;
 		--semantic-typography-prose-secondary-font-size: 1rem;
 		--semantic-typography-ui-primary-font-size: 1.125rem;
@@ -522,7 +521,7 @@ html[data-rf-theme]:not([data-rf-theme="elanor"]) [data-providers-model-trigger]
 }
 
 /* Keep Pi’s native top row, height and safe-area handling on every phone. */
-html[data-smeidu-reframe][data-rf-theme="eink"] {
+html:root[data-smeidu-reframe] {
 	& [data-standalone-phone-bar] [data-coding-rail-open] {
 		inline-size: 58px;
 		min-inline-size: 58px;

@@ -427,7 +427,9 @@ for (const theme of ["pineapple", "smeidu"]) {
 				await browser.evaluate('document.querySelector("[data-transcript-scroller]").scrollWidth <= innerWidth'),
 				true,
 			);
-			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), tropical ? "16px" : "18px");
+			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "18px");
+			assert.equal((await browser.box("[data-standalone-phone-bar]")).y, 0);
+			assert.equal((await browser.box("[data-coding-rail-open]")).width, 58);
 			assert.equal(
 				await browser.evaluate<string>(`${answerFont}.fontFamily`),
 				'"UX-reframe Roboto", system-ui, sans-serif',
@@ -466,6 +468,8 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.wait(
 				'!document.querySelector("[data-rf-more]") && document.querySelector("[data-composer-footer] [data-composer-figures]")',
 			);
+			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "16px");
+			assert.equal((await browser.box("[data-coding-rail-open]")).width, 48);
 			await browser.wait(`!document.querySelector("${compact}")`);
 			assert.match(await browser.text(model), /GPT-6\.3 Astra/);
 			assert.deepEqual(browser.errors, []);
@@ -603,6 +607,8 @@ it("E-ink style uses a soft gray rail and monochrome marks without darkening the
 			{ principal: page.as },
 		);
 		await browser.wait("!document.documentElement.dataset.rfTheme");
+		assert.equal(await style("[data-message]", "fontSize"), "18px");
+		assert.equal(await style("[data-coding-rail-open]", "width"), "58px");
 		assert.equal(await style("[data-coding-drawer-kept]", "colorScheme"), await style("html", "colorScheme"));
 		assert.equal(await style("[data-coding-pi-mark] rect", "fill"), "rgb(228, 138, 122)");
 		assert.deepEqual(browser.errors, []);
