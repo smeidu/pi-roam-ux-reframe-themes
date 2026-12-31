@@ -365,6 +365,64 @@ html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][
 	background-color: #222;
 }
 
+/* Only the hosted browser’s shared header changes. The charcoal machine
+   strip and light sidebar keep their own paint and controls. */
+@media (forced-colors: none) {
+	html[data-smeidu-reframe][data-rf-theme="eink"][data-rf-dark-host] [data-frame][data-bar="row"] {
+		--eink-graphite: #30302e;
+		background-image: linear-gradient(var(--eink-graphite), var(--eink-graphite));
+		background-size: 100% var(--title-row-block-size);
+		background-position: left var(--titlebar-area-y, 0px);
+		background-repeat: no-repeat;
+
+		& > [data-title-bar][data-top-bar="row"],
+		& [data-title-row="up"] [data-pane-tabs][data-top-band] {
+			/* These tokens stop at the header; the conversation and portaled menus stay light. */
+			--semantic-color-text-primary: #f5f5f3;
+			--semantic-color-text-secondary: #d3d3cf;
+			--semantic-color-text-information: var(--semantic-color-text-primary);
+			--semantic-color-icon-primary: var(--semantic-color-text-primary);
+			--semantic-color-icon-secondary: var(--semantic-color-text-secondary);
+			--semantic-color-icon-information: var(--semantic-color-text-information);
+			--semantic-color-focus-ring: #fff;
+			--semantic-color-focus-halo: #ffffffa6;
+			--semantic-color-background-fill-ghost-neutral-hover: #3a3a3a;
+			--semantic-color-background-fill-ghost-neutral-active: #474747;
+			--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+			--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-ghost-neutral-active);
+		}
+
+		& [data-title-row="up"] [data-pane-tabs][data-top-band] {
+			--tab-edge: #464646;
+			background-color: var(--eink-graphite);
+			@media (prefers-contrast: more) {
+				--tab-edge: #939390;
+			}
+
+			& [data-pane-tab][data-active] {
+				--semantic-color-text-primary: var(--rf-ink);
+				--semantic-color-text-secondary: var(--rf-muted);
+				--semantic-color-icon-primary: var(--rf-ink);
+				--semantic-color-icon-secondary: var(--rf-muted);
+				--semantic-color-icon-information: var(--rf-ink);
+				--semantic-color-focus-ring: var(--rf-ink);
+				--semantic-color-focus-halo: #1119;
+				--semantic-color-background-fill-ghost-neutral-hover: #ececea;
+				--semantic-color-background-fill-ghost-neutral-active: #e2e2df;
+				--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+				--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-ghost-neutral-active);
+				background-color: #fff;
+				color: var(--rf-ink);
+			}
+			@media (hover: hover) {
+				& [data-pane-tab]:not([data-active]):hover {
+					background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+				}
+			}
+		}
+	}
+}
+
 /* Pi's pixel marks use hard-coded fills. Follow the local foreground:
    ink on paper in the rail, paper on charcoal in the hosted title bar. */
 html[data-smeidu-reframe][data-rf-theme="eink"] :is(

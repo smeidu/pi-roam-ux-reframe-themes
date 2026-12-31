@@ -1,3 +1,7 @@
+## [0.1.26]
+
+- **E-ink style** uses graphite in the main shared browser header, next to the charcoal machine area. The active tab stays white; the other tabs and header controls use light ink. The sidebar, phone, and forced-colors treatments are unchanged.
+
 ## [0.1.25]
 
 - **E-ink style** extends the shared browser title bar’s charcoal across the expanded sidebar, up to the pane divider. The sidebar below and the chat tabs stay light.

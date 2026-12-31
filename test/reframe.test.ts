@@ -5,6 +5,7 @@ import { basename, join } from "node:path";
 import { it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { DocumentKind } from "@earendil-works/pi-roam/v1/markdown-documents";
 import { MyPreferences } from "@earendil-works/pi-roam/v1/preferences";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import {
@@ -653,7 +654,7 @@ it("Pineapple and E-ink style request a light machine name without changing Pi's
 	}
 });
 
-it("E-ink’s shared browser header stays charcoal up to the expanded rail divider", async (t) => {
+it("E-ink’s shared browser header uses graphite with a white active tab", async (t) => {
 	const source = await copyFixture(t);
 	const page = await openPage({ plugins: [source], viewport: DESKTOP, as: owner, colorScheme: "light" }, context);
 	const { browser, server } = page;
@@ -664,6 +665,16 @@ it("E-ink’s shared browser header stays charcoal up to the expanded rail divid
 				workspace: store.pi,
 				kind: SessionWorkspace.name,
 				name: "Shared browser row",
+				input: {},
+				by: { kind: "plugin", plugin: ids.plugin("test.maker") },
+			},
+			context,
+		);
+		const notes = await store.make(
+			{
+				workspace: session,
+				name: "Field notes",
+				kind: DocumentKind.name,
 				input: {},
 				by: { kind: "plugin", plugin: ids.plugin("test.maker") },
 			},
@@ -693,12 +704,24 @@ it("E-ink’s shared browser header stays charcoal up to the expanded rail divid
 				divider: number;
 				tabStart: number;
 				tabPaint: string;
+				tabInk: string;
+				barPaint: string;
+				stripPaint: string;
+				addInk: string;
+				accountInk: string;
+				inactiveInk?: string;
+				menuInk?: string;
 			}>(`(() => {
 			const rail = document.querySelector('[data-coding-sidebar]');
 			const band = rail.querySelector(':scope > [data-coding-title-row]');
 			const frame = rail.closest('[data-frame]');
 			const tab = frame.querySelector('[data-pane-tab=transcript]');
 			const rect = band.getBoundingClientRect();
+			const strip = tab.closest('[data-pane-tabs]');
+			const color = selector => {
+				const element = frame.querySelector(selector);
+				return element ? getComputedStyle(element).color : undefined;
+			};
 			return {
 				paint: getComputedStyle(band).backgroundColor,
 				rail: getComputedStyle(rail).backgroundColor,
@@ -706,9 +729,15 @@ it("E-ink’s shared browser header stays charcoal up to the expanded rail divid
 				top: rect.top, height: rect.height, right: rect.right,
 				divider: rail.getBoundingClientRect().right,
 				tabStart: tab.getBoundingClientRect().left, tabPaint: getComputedStyle(tab).backgroundColor,
+				tabInk: getComputedStyle(tab).color,
+				barPaint: getComputedStyle(frame).backgroundImage,
+				stripPaint: getComputedStyle(strip).backgroundColor,
+				addInk: color('[data-coding-add] svg'), accountInk: color('[data-title-bar] [data-account]'),
+				inactiveInk: color('[data-pane-tab]:not([data-active])'), menuInk: color('[data-pane-group-menu] svg'),
 			};
 		})()`);
 		assert.equal((await geometry()).paint, "rgba(0, 0, 0, 0)");
+		assert.equal((await geometry()).stripPaint, "rgb(255, 255, 255)");
 		// Simulate the shared host’s dimensions and the marker set by its
 		// appearance handshake (covered by the separate native host test).
 		await browser.evaluate(`(() => {
@@ -728,6 +757,11 @@ it("E-ink’s shared browser header stays charcoal up to the expanded rail divid
 			assert.ok(box.divider - box.right <= 1, "paint reaches the divider’s inner edge");
 			assert.equal(box.divider, box.tabStart);
 			assert.equal(box.tabPaint, "rgb(255, 255, 255)");
+			assert.equal(box.tabInk, "rgb(17, 17, 17)");
+			assert.equal(box.stripPaint, "rgb(48, 48, 46)");
+			assert.match(box.barPaint, /linear-gradient\(rgb\(48, 48, 46\), rgb\(48, 48, 46\)\)/);
+			assert.equal(box.addInk, "rgb(245, 245, 243)");
+			assert.equal(box.accountInk, "rgb(245, 245, 243)");
 			return box.divider;
 		};
 		const before = await checkBand();
@@ -735,14 +769,62 @@ it("E-ink’s shared browser header stays charcoal up to the expanded rail divid
 		const grip = await browser.box(splitter);
 		await browser.drag(splitter, grip.x + 64, grip.y + grip.height / 2);
 		assert.ok((await checkBand()) > before + 50);
+		const chat = "[data-pane-tab=transcript] button";
+		const tab = async (modifiers = 0) => {
+			for (const type of ["keyDown", "keyUp"]) {
+				await browser.call("Input.dispatchKeyEvent", {
+					type,
+					key: "Tab",
+					code: "Tab",
+					windowsVirtualKeyCode: 9,
+					modifiers,
+				});
+			}
+		};
+		await browser.click(chat);
+		await tab();
+		await browser.wait('document.activeElement.matches("[data-coding-add]:focus-visible")');
+		const addFocus = await browser.evaluate(`(() => {
+			const css = getComputedStyle(document.activeElement);
+			return [css.outlineColor, css.outlineStyle];
+		})()`);
+		assert.deepEqual(addFocus, ["rgba(255, 255, 255, 0.65)", "solid"]);
+		await tab(8);
+		await browser.wait('document.activeElement.matches("[data-pane-tab=transcript] button:focus-visible")');
+		assert.equal(
+			await browser.evaluate(`getComputedStyle(document.activeElement.closest('[data-pane-tab]')).outlineColor`),
+			"rgb(17, 17, 17)",
+		);
+
+		// Use a real document tab and native drag to check the inactive state
+		// and group menu on the same strip as Chat.
+		await browser.click("[data-coding-add]");
+		await browser.click(`[data-coding-add-thing="${notes}"]`);
+		const notesTab = `[data-pane-tab="thing:${notes}"] button`;
+		await browser.settled(notesTab);
+		const chatBox = await browser.box(chat);
+		await browser.drag(notesTab, chatBox.x + chatBox.width - 4, chatBox.y + chatBox.height / 2);
+		await browser.click(chat);
+		await browser.wait('!!document.querySelector("[data-pane-tab]:not([data-active])")');
+		assert.equal((await geometry()).inactiveInk, "rgb(211, 211, 207)");
+		assert.equal((await geometry()).menuInk, "rgb(245, 245, 243)");
+		await checkBand();
 		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "eink-shared-row.png"));
+
+		await browser.call("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "active" }] });
+		assert.equal((await geometry()).barPaint, "none");
+		await browser.call("Emulation.setEmulatedMedia", { features: [{ name: "forced-colors", value: "none" }] });
+		await checkBand();
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait(`document.querySelector('[data-coding-sidebar][data-collapsed]')`);
 		assert.notEqual((await geometry()).paint, "rgb(34, 34, 34)");
 		await browser.evaluate('document.documentElement.removeAttribute("data-rf-dark-host")');
 		await browser.click("[data-coding-rail-collapse]");
 		await browser.wait(`document.querySelector('[data-coding-sidebar]:not([data-collapsed])')`);
-		assert.equal((await geometry()).paint, "rgba(0, 0, 0, 0)");
+		const plain = await geometry();
+		assert.equal(plain.paint, "rgba(0, 0, 0, 0)");
+		assert.equal(plain.stripPaint, "rgb(255, 255, 255)");
+		assert.equal(plain.barPaint, "none");
 		assert.deepEqual(browser.errors, []);
 	} finally {
 		await page.close(context);
