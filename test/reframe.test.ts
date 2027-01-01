@@ -282,9 +282,24 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 				await expectShort("Astra");
 				await browser.wait('!document.querySelector("[data-providers-models]")');
 			}
+			const eye = "[data-rf-chat-toggle]";
+			const hideChat = async () => {
+				await browser.settled(eye);
+				await browser.click(eye);
+				await browser.wait(`document.querySelector("${eye}")?.getAttribute("aria-expanded")==="false"`);
+				assert.equal(
+					await browser.evaluate('getComputedStyle(document.querySelector("[data-message]")).visibility'),
+					"visible",
+				);
+			};
+			const chatVisible = `document.querySelector("${eye}")?.getAttribute("aria-expanded")==="true" && !document.querySelector("[data-rf-chat-hidden]")`;
+			if (tropical) await hideChat();
+			else assert.equal(await browser.evaluate(`!!document.querySelector("${eye}")`), false);
 			await browser.type("[data-message]", "I have a few hours to explore the island. Where should I go?");
+			if (tropical) assert.equal(await browser.evaluate('!!document.querySelector("[data-rf-chat-hidden]")'), true);
 			await browser.click("[data-composer-send]");
 			await browser.wait('document.querySelector("[data-rf-more=answer]")');
+			if (tropical) await browser.wait(chatVisible);
 			assert.equal(
 				await browser.evaluate(
 					'getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage.includes("coast")',
@@ -320,6 +335,20 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 				await browser.evaluate('getComputedStyle(document.querySelector("[data-composer-send]")).backgroundColor'),
 				tropical ? "rgb(255, 218, 116)" : elanor ? "rgb(0, 108, 100)" : "rgb(188, 69, 28)",
 			);
+			if (tropical) {
+				await hideChat();
+				assert.equal(
+					await browser.evaluate(
+						'document.querySelector("[data-transcript-answer]").checkVisibility({visibilityProperty:true})',
+					),
+					false,
+				);
+				if (process.env.THEME_SHOTS)
+					await browser.screenshot(join(process.env.THEME_SHOTS, "pineapple-hidden.png"));
+				await browser.click(eye);
+				await browser.wait(chatVisible);
+				assert.match(await browser.text("[data-message]"), /What about lunch/);
+			}
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
 					browser.evaluate<string>(`getComputedStyle(document.querySelector("${selector}")).${property}`);
@@ -349,7 +378,9 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 				const size = await browser.evaluate(`(async () => {
 					const pane = document.querySelector("[data-transcript]").parentElement;
 					const image = new Image();
-					image.src = getComputedStyle(pane).backgroundImage.split('"')[1];
+					const layers = getComputedStyle(pane).backgroundImage.split('"');
+					if (!layers[1]?.includes('waterfall')) throw new Error('Missing waterfall overlay');
+					image.src = layers[3];
 					await image.decode();
 					return [image.naturalWidth, image.naturalHeight];
 				})()`);
@@ -484,6 +515,11 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 				await browser.evaluate('getComputedStyle(document.querySelector("[data-rf-more=session]")).fontSize'),
 				"16px",
 			);
+			if (tropical) {
+				await hideChat();
+				await browser.click(eye);
+				await browser.wait(chatVisible);
+			}
 			if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, `${theme}-phone.png`));
 			await browser.click("[data-rf-more=answer]");
 			await browser.wait('document.querySelector("[data-rf-menu=answer] time")');
@@ -1035,6 +1071,8 @@ it("Pineapple’s shoreline has a keyboard- and touch-accessible bottle and one 
 		await browser.wait(`!document.querySelector("${note}") && document.activeElement.matches("${bottle}")`);
 		assert.equal(await browser.evaluate(`document.querySelector("${crab}") === null`), true);
 
+		const landscape = 'getComputedStyle(document.querySelector("[data-transcript]").parentElement).backgroundImage';
+		assert.doesNotMatch(await browser.evaluate<string>(landscape), /waterfall/);
 		await motion("no-preference");
 		await browser.wait(`document.querySelector("${crab}")?.getAnimations().length === 1`);
 		assert.equal(
@@ -1051,7 +1089,7 @@ it("Pineapple’s shoreline has a keyboard- and touch-accessible bottle and one 
 		);
 		if (process.env.THEME_SHOTS) {
 			await browser.evaluate(
-				`(() => { const crossing = document.querySelector("${crab}").getAnimations()[0]; crossing.pause(); crossing.currentTime = crossing.effect.getComputedTiming().duration * .54; })()`,
+				`document.querySelector('.rf-runway').getAnimations({subtree:true}).forEach(a => { a.pause(); a.currentTime = 32400; })`,
 			);
 			await browser.screenshot(join(process.env.THEME_SHOTS, "crab.png"));
 		}

@@ -51,25 +51,132 @@ html[data-rf-theme="pineapple"] :has(> [data-rf-shore]) {
 }
 .rf-runway {
 	position: absolute;
-	inset: 69% 0 0;
+	inset: 0;
+	container-type: size;
 	z-index: -1;
 	overflow: clip;
 	pointer-events: none;
+	--rf-trip: 60s;
 }
+/* Match the wallpaper's cover crop. Coordinates in the route refer to the
+   artwork, not the pane, even when the sides or top are cropped away. */
+.rf-runway::after,
 [data-rf-crab] {
 	position: absolute;
-	left: -40px;
-	width: 36px;
-	height: 34px;
-	background: url("./images/shore-crab.svg") center / contain no-repeat;
-	animation: rf-cross-shore 60s steps(320, end) both;
+	width: max(100cqw, 100cqh * var(--rf-aspect));
+	height: max(100cqh, 100cqw / var(--rf-aspect));
+	left: 50%;
+	top: 64%;
+	translate: -50% -64%;
+}
+/* Repaint only the sunglasses pineapple in front of the runner. */
+.rf-runway::after {
+	content: "";
+	background:
+		var(--rf-shade) center 64% / 100cqw 100cqh no-repeat,
+		var(--rf-coast) center / 100% 100% no-repeat;
+	clip-path: inset(64% calc(84.5% - var(--rf-fruit-radius)) 19% calc(15.5% - var(--rf-fruit-radius)) round 2%);
+}
+[data-rf-crab] {
+	animation: rf-cross-shore var(--rf-trip) linear both;
 }
 @keyframes rf-cross-shore {
+	from {
+		transform: translate(-5%, 71%);
+	}
+	17% {
+		transform: translate(15.5%, 72%);
+	}
+	33% {
+		transform: translate(34%, calc(var(--rf-surf) + 2%));
+	}
+	43% {
+		transform: translate(43%, var(--rf-surf));
+	}
+	54% {
+		transform: translate(51%, calc(var(--rf-sea) + 2%));
+	}
+	72% {
+		transform: translate(62%, var(--rf-sea));
+	}
+	90%,
 	to {
-		left: 100%;
+		transform: translate(69%, calc(var(--rf-sea) + 1%));
 	}
 }
-@media (prefers-reduced-motion: reduce) {
+.rf-paddler {
+	position: absolute;
+	width: clamp(24px, 4.5%, 40px);
+	aspect-ratio: 20 / 18;
+	translate: -50% -50%;
+}
+.rf-paddler::before,
+.rf-paddler::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.rf-paddler::before {
+	background: url("./images/shore-crab.svg") center / contain no-repeat;
+	animation:
+		rf-scuttle 0.42s steps(2) infinite alternate,
+		rf-dive var(--rf-trip) linear both;
+}
+.rf-paddler::after {
+	background: url("./images/shore-wake.svg") center / contain no-repeat;
+	animation: rf-wake var(--rf-trip) linear both;
+}
+@keyframes rf-scuttle {
+	from {
+		transform: rotate(-4deg);
+	}
+	to {
+		transform: translateY(-2px) rotate(4deg);
+	}
+}
+/* The waterline stays put as the crab sinks below it. */
+@keyframes rf-dive {
+	0%,
+	42% {
+		translate: 0;
+		clip-path: inset(0);
+	}
+	46%,
+	60%,
+	78%,
+	90% {
+		translate: 0 12%;
+		clip-path: inset(0 0 18%);
+	}
+	53%,
+	69%,
+	85% {
+		translate: 0 22%;
+		clip-path: inset(0 0 28%);
+	}
+	96%,
+	100% {
+		translate: 0 94%;
+		clip-path: inset(0 0 100%);
+	}
+}
+@keyframes rf-wake {
+	0%,
+	42% {
+		opacity: 0;
+		scale: 0.35;
+	}
+	46%,
+	95% {
+		opacity: 1;
+		scale: 1;
+	}
+	100% {
+		opacity: 0;
+		scale: 1.6 1;
+	}
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
 	.rf-runway {
 		display: none;
 	}

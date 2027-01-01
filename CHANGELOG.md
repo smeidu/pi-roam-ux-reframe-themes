@@ -1,3 +1,8 @@
+## [0.1.34]
+
+- **Pineapple** adds a show/hide button beside Chat. The composer stays visible and sending a prompt brings the conversation back.
+- The waterfall flows and the crab passes behind the sunglasses pineapple before swimming and diving. Both respect Reduce Motion.
+
 ## [0.1.33]
 
 - **opinionated Elanor** now shares the compact composer, short model labels and answer menus with the other themes while following Pi’s appearance.

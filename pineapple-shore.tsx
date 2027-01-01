@@ -86,7 +86,14 @@ export function PineappleShore() {
 				</div>
 				{pane === runner && (
 					<div className="rf-runway" aria-hidden="true">
-						<span data-rf-crab="" onAnimationEnd={() => setRunner(null)} />
+						<span
+							data-rf-crab=""
+							onAnimationEnd={(event) => {
+								if (event.animationName === "rf-cross-shore") setRunner(null);
+							}}
+						>
+							<span className="rf-paddler" />
+						</span>
 					</div>
 				)}
 			</>,

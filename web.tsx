@@ -3,6 +3,7 @@ import { ErrorLine, pageHold, SwitchRow, useAction } from "@earendil-works/pi-ro
 import { messages as chrome } from "@earendil-works/pi-roam/v1/web/chrome";
 import { type PreferenceControlProps, preferenceView, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect } from "react";
+import { ChatVisibility } from "./chat-visibility.tsx";
 import { ReframeEnabled, ReframeTheme } from "./contract.ts";
 import { DarkRailHost } from "./dark-rail-host.ts";
 import { messages } from "./messages.ts";
@@ -81,6 +82,7 @@ function ReframeAppearance() {
 			<>
 				<DarkRailHost />
 				<PineappleShore />
+				<ChatVisibility />
 			</>
 		);
 	return theme === "eink" ? <DarkRailHost /> : null;

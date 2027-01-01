@@ -1,0 +1,41 @@
+html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
+	/* Preserve scroll position, the pane's scenery and the live composer below the transcript. */
+	& [data-rf-chat-hidden] > [data-transcript] {
+		visibility: hidden;
+	}
+
+	& .rf-chat-slot {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+	}
+
+	& [data-rf-chat-toggle] {
+		--app-region: no-drag;
+		appearance: none;
+		display: inline-grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		border: none;
+		border-radius: 9px;
+		background: transparent;
+		color: var(--semantic-color-text-primary);
+		cursor: pointer;
+		padding: 0;
+
+		& svg {
+			width: 18px;
+			height: 18px;
+		}
+		&:hover,
+		&[aria-expanded="false"] {
+			color: var(--rf-accent);
+			background: #ffffff14;
+		}
+		&:focus-visible {
+			outline: 2px solid var(--rf-accent);
+			outline-offset: -2px;
+		}
+	}
+}
