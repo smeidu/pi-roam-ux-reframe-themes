@@ -66,7 +66,7 @@ function ReframeAppearance() {
 		const root = document.documentElement;
 		root.toggleAttribute("data-smeidu-reframe", enabled);
 		if (enabled && theme !== "elanor") root.dataset.rfTheme = theme;
-		const restoreLabels = enabled && theme !== "elanor" ? compactModelLabels() : undefined;
+		const restoreLabels = enabled ? compactModelLabels() : undefined;
 		const restoreSmeiduDesktop = enabled && theme === "smeidu" ? installSmeiduDesktop() : undefined;
 		return () => {
 			restoreSmeiduDesktop?.();

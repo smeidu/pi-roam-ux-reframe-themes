@@ -1,3 +1,7 @@
+## [0.1.33]
+
+- **opinionated Elanor** now shares the compact composer, short model labels and answer menus with the other themes while following Pi’s appearance.
+
 ## [0.1.32]
 
 - **Pineapple** uses bundled Space Grotesk for UI, chat and the theme preview. Code stays in Roboto Mono.

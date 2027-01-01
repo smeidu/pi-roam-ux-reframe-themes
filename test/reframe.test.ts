@@ -181,7 +181,7 @@ it("opts in, persists across reload, isolates people and responds to a second si
 	}
 });
 
-for (const theme of ["pineapple", "smeidu"]) {
+for (const theme of ["pineapple", "smeidu", "elanor"]) {
 	it(`${theme} keeps chat actions usable behind More and restores native controls`, async (t) => {
 		const source = await copyFixture(t);
 		// Use the real picker with two versioned labels, without signing in to a provider.
@@ -235,11 +235,14 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.click(toggle);
 			await browser.wait(active);
 			const tropical = theme === "pineapple";
-			await browser.click(`[data-rf-option="${theme}"]`);
-			await browser.wait(`document.documentElement.dataset.rfTheme==="${theme}"`);
+			const elanor = theme === "elanor";
+			if (!elanor) {
+				await browser.click(`[data-rf-option="${theme}"]`);
+				await browser.wait(`document.documentElement.dataset.rfTheme==="${theme}"`);
+			}
 			assert.equal(
 				await browser.evaluate("getComputedStyle(document.documentElement).colorScheme"),
-				tropical ? "dark" : "light",
+				tropical ? "dark" : elanor ? "light dark" : "light",
 			);
 			assert.equal(
 				await browser.text('[data-rf-option="elanor"] > span:last-child'),
@@ -315,7 +318,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 			await browser.type("[data-message]", "What about lunch?");
 			assert.equal(
 				await browser.evaluate('getComputedStyle(document.querySelector("[data-composer-send]")).backgroundColor'),
-				tropical ? "rgb(255, 218, 116)" : "rgb(188, 69, 28)",
+				tropical ? "rgb(255, 218, 116)" : elanor ? "rgb(0, 108, 100)" : "rgb(188, 69, 28)",
 			);
 			const checkEmber = async () => {
 				const style = (selector: string, property: string) =>
@@ -364,7 +367,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 					if (process.env.THEME_SHOTS && width !== DESKTOP.width)
 						await browser.screenshot(join(process.env.THEME_SHOTS, `pineapple-${width}.png`));
 				}
-			} else {
+			} else if (!elanor) {
 				await checkEmber();
 				assert.match(
 					await browser.evaluate<string>(
@@ -374,7 +377,7 @@ for (const theme of ["pineapple", "smeidu"]) {
 				);
 			}
 			if (process.env.THEME_SHOTS) {
-				for (const id of tropical ? ["elanor", "eink", "pineapple"] : ["smeidu"]) {
+				for (const id of tropical ? ["eink", "pineapple"] : [theme]) {
 					await server.host.root(
 						async (ctx) => {
 							const pref = await ctx.get(MyPreferences, { key: ReframeTheme.name });
@@ -409,7 +412,11 @@ for (const theme of ["pineapple", "smeidu"]) {
 					return [Math.abs(t.left - m.right - (b.left - t.right)) < 1, Math.abs(b.top - t.top) < 1,
 						style.backgroundColor, style.color, style.paddingInline === getComputedStyle(thinking).paddingInline];
 				})()`);
-				const ink = tropical ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)";
+				const ink = elanor
+					? await browser.evaluate(`getComputedStyle(document.querySelector('[data-providers-thinking]')).color`)
+					: tropical
+						? "rgb(255, 255, 255)"
+						: "rgb(0, 0, 0)";
 				assert.deepEqual(control, [true, true, "rgba(0, 0, 0, 0)", ink, true]);
 			};
 			await inlineMore();
@@ -432,6 +439,21 @@ for (const theme of ["pineapple", "smeidu"]) {
 					true,
 				);
 			}
+			if (elanor) {
+				// Elanor must stay readable when the person switches Pi's native appearance.
+				for (const value of ["dark", "light"]) {
+					await server.host.root(
+						async (ctx) => {
+							const pref = await ctx.get(MyPreferences, { key: "pi.chrome.theme" });
+							await pref.set({ version: 1, value }, ctx);
+						},
+						context,
+						{ principal: page.as },
+					);
+					await browser.wait(`getComputedStyle(document.documentElement).colorScheme === "${value}"`);
+					await inlineMore();
+				}
+			}
 			await browser.size(PHONE);
 			await browser.wait('!document.querySelector("[data-rf-menu=session]")');
 			await browser.settled("[data-transcript-answer]");
@@ -442,31 +464,36 @@ for (const theme of ["pineapple", "smeidu"]) {
 			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "18px");
 			assert.equal((await browser.box("[data-standalone-phone-bar]")).y, 0);
 			assert.equal((await browser.box("[data-coding-rail-open]")).width, 58);
+			if (!elanor) {
+				assert.equal(
+					await browser.evaluate<string>(`${answerFont}.fontFamily`),
+					tropical
+						? '"UX-reframe Space Grotesk", system-ui, sans-serif'
+						: '"UX-reframe Roboto", system-ui, sans-serif',
+				);
+			}
+			if (tropical) await checkCoast(216, 380);
+			else if (!elanor) await checkEmber();
+			await expectShort("Astra");
+			await inlineMore();
 			assert.equal(
-				await browser.evaluate<string>(`${answerFont}.fontFamily`),
-				tropical
-					? '"UX-reframe Space Grotesk", system-ui, sans-serif'
-					: '"UX-reframe Roboto", system-ui, sans-serif',
+				await browser.evaluate('getComputedStyle(document.querySelector("[data-message]")).fontSize'),
+				"18px",
 			);
-			if (!tropical) {
-				await checkEmber();
-				await expectShort("Astra");
-				await inlineMore();
-			} else await checkCoast(216, 380);
+			assert.equal(
+				await browser.evaluate('getComputedStyle(document.querySelector("[data-rf-more=session]")).fontSize'),
+				"16px",
+			);
 			if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, `${theme}-phone.png`));
 			await browser.click("[data-rf-more=answer]");
 			await browser.wait('document.querySelector("[data-rf-menu=answer] time")');
-			if (!tropical) {
+			if (theme === "smeidu") {
 				await browser.settled("[data-rf-menu=answer]");
 				assert.equal(
 					await browser.evaluate(
 						'getComputedStyle(document.querySelector("[data-rf-menu=answer]")).backgroundColor',
 					),
 					"rgb(255, 250, 246)",
-				);
-				assert.equal(
-					await browser.evaluate('getComputedStyle(document.querySelector("[data-message]")).fontSize'),
-					"18px",
 				);
 			}
 			await browser.click("[data-rf-menu=answer] [data-transcript-quote]");

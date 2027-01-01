@@ -8,7 +8,7 @@ import {
 	type ComposerFooterViewProps,
 } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useRef } from "react";
-import { ReframeEnabled, ReframeTheme } from "./contract.ts";
+import { ReframeEnabled } from "./contract.ts";
 import { messages } from "./messages.ts";
 import "./more-menus.css";
 
@@ -19,16 +19,10 @@ export function installMoreMenus(self: FacetSelf) {
 	]);
 }
 
-function useMoreMenuTheme() {
-	const [enabled] = usePreference(ReframeEnabled);
-	const [theme] = usePreference(ReframeTheme);
-	return enabled && theme !== "elanor" ? theme : null;
-}
-
 function ComposerFooter(props: ComposerFooterViewProps) {
 	const { BuiltIn } = props;
-	const theme = useMoreMenuTheme();
-	if (!theme) return <BuiltIn {...props} />;
+	const [enabled] = usePreference(ReframeEnabled);
+	if (!enabled) return <BuiltIn {...props} />;
 	return (
 		<BuiltIn
 			{...props}
@@ -71,7 +65,8 @@ function SessionMore({ location, figures, inline }: ComposerFooterViewProps & { 
 
 function AnswerFooter(props: AnswerFootProps) {
 	const { BuiltIn, quote, timeNode } = props;
-	if (!useMoreMenuTheme() || (!quote && !timeNode)) return <BuiltIn {...props} />;
+	const [enabled] = usePreference(ReframeEnabled);
+	if (!enabled || (!quote && !timeNode)) return <BuiltIn {...props} />;
 	return <BuiltIn {...props} timeNode={null} quoteButton={<AnswerMore {...props} />} />;
 }
 
