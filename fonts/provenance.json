@@ -14,12 +14,13 @@
 			"axes": [["wght", 100.0, 700.0]]
 		}
 	],
-	"spaceGrotesk": {
-		"source": "https://github.com/google/fonts/blob/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
-		"processing": "Unmodified upstream variable TrueType font",
-		"file": "SpaceGrotesk-VF.ttf",
-		"sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
-		"axes": [["wght", 300.0, 700.0]]
+	"mapleMono": {
+		"version": "8.0",
+		"source": "https://github.com/subframe7536/maple-font/releases/download/v8.0/MapleMono-VF.zip",
+		"processing": "Unmodified MapleMono[wght].ttf, renamed for local bundling",
+		"file": "MapleMono-VF.ttf",
+		"sha256": "6546bb5f9dd4b5ef674ac4a9d83dc633ad329b4614df2ee68966bce729c2fd5d",
+		"axes": [["wght", 100.0, 800.0]]
 	},
 	"allo": {
 		"version": "1.2.5",

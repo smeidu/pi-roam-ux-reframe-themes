@@ -167,7 +167,7 @@
 	--sample-accent: #ffd467;
 }
 [data-rf-option="pineapple"] .rf-sample-text {
-	font-family: "UX-reframe Space Grotesk", system-ui, sans-serif;
+	font-family: "UX-reframe Maple Mono", monospace;
 }
 [data-rf-option="pineapple"] .rf-sample {
 	background:

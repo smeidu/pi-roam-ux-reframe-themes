@@ -1,7 +1,7 @@
 @font-face {
-	font-family: "UX-reframe Space Grotesk";
-	src: url("./fonts/SpaceGrotesk-VF.ttf") format("truetype");
-	font-weight: 300 700;
+	font-family: "UX-reframe Maple Mono";
+	src: url("./fonts/MapleMono-VF.ttf") format("truetype");
+	font-weight: 100 800;
 	font-display: swap;
 }
 
@@ -17,7 +17,7 @@ html:root[data-smeidu-reframe][data-rf-theme="pineapple"] {
 	--rf-glass: linear-gradient(145deg, #ffffff0f, transparent 75%), #0b1c21c9;
 	--rf-rim: inset 0 1px 0 #ffffff45, inset 0 0 0 1px #effff725, 0 6px 16px -8px #0007;
 	--rf-blur: blur(22px) saturate(135%);
-	--semantic-font-family-ui: "UX-reframe Space Grotesk", system-ui, sans-serif;
+	--semantic-font-family-ui: "UX-reframe Maple Mono", monospace;
 	--semantic-font-family-prose: var(--semantic-font-family-ui);
 	--semantic-font-family-code: "UX-reframe Roboto Mono", monospace;
 	--semantic-dimension-radius-small: 9px;

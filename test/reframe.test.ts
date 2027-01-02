@@ -237,6 +237,14 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 			const tropical = theme === "pineapple";
 			const elanor = theme === "elanor";
 			if (!elanor) {
+				if (tropical) {
+					assert.match(
+						await browser.evaluate<string>(
+							`getComputedStyle(document.querySelector('[data-rf-option="pineapple"] .rf-sample-text')).fontFamily`,
+						),
+						/Maple Mono/,
+					);
+				}
 				await browser.click(`[data-rf-option="${theme}"]`);
 				await browser.wait(`document.documentElement.dataset.rfTheme==="${theme}"`);
 			}
@@ -462,10 +470,10 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 			const answerFont = 'getComputedStyle(document.querySelector("[data-transcript-answer] p"))';
 			assert.equal(await browser.evaluate(`${answerFont}.fontSize`), "16px");
 			if (tropical) {
-				assert.match(await browser.evaluate<string>(`${answerFont}.fontFamily`), /Space Grotesk/);
+				assert.match(await browser.evaluate<string>(`${answerFont}.fontFamily`), /Maple Mono/);
 				assert.equal(
 					await browser.evaluate(
-						`document.fonts.load('16px "UX-reframe Space Grotesk"').then(faces => faces.some(face => face.status === "loaded"))`,
+						`document.fonts.load('16px "UX-reframe Maple Mono"').then(faces => faces.some(face => face.status === "loaded"))`,
 					),
 					true,
 				);
@@ -498,9 +506,7 @@ for (const theme of ["pineapple", "smeidu", "elanor"]) {
 			if (!elanor) {
 				assert.equal(
 					await browser.evaluate<string>(`${answerFont}.fontFamily`),
-					tropical
-						? '"UX-reframe Space Grotesk", system-ui, sans-serif'
-						: '"UX-reframe Roboto", system-ui, sans-serif',
+					tropical ? '"UX-reframe Maple Mono", monospace' : '"UX-reframe Roboto", system-ui, sans-serif',
 				);
 			}
 			if (tropical) await checkCoast(216, 380);

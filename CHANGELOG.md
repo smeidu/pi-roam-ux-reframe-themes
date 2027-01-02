@@ -1,3 +1,7 @@
+## [0.1.36]
+
+- **Pineapple** uses locally bundled Maple Mono v8 for chat, controls and the picker preview. Code stays in Roboto Mono.
+
 ## [0.1.35]
 
 - **Straight Edge** removes the active phone tab’s top stroke while keeping the side divider and focus outline.
