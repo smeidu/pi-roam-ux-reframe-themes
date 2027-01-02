@@ -1,3 +1,7 @@
+## [0.1.35]
+
+- **Straight Edge** removes the active phone tab’s top stroke while keeping the side divider and focus outline.
+
 ## [0.1.34]
 
 - **Pineapple** adds a show/hide button beside Chat. The composer stays visible and sending a prompt brings the conversation back.

@@ -546,9 +546,9 @@ html:root[data-smeidu-reframe] {
 	}
 }
 
-/* The Straight Edge underline already marks the active pane. Keep the side divider and focus outline. */
+/* Keep the desktop underline and mobile canvas fill, side dividers and keyboard focus. */
 @media (forced-colors: none) {
-	html[data-smeidu-reframe][data-rf-theme="eink"] [data-pane-tab][data-active]::before {
+	html[data-smeidu-reframe][data-rf-theme="eink"] :is([data-pane-tab], [data-coding-chip])[data-active]::before {
 		border-block-start: none;
 	}
 }

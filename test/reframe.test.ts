@@ -652,6 +652,15 @@ it("Straight Edge uses a soft gray rail and monochrome marks without darkening t
 		await browser.size(PHONE);
 		const phoneBar = "[data-standalone-phone-bar]";
 		await browser.settled("[data-coding-rail-open]");
+		await browser.settled("[data-coding-chip][data-active]");
+		assert.deepEqual(
+			await browser.evaluate(`(() => {
+				const edge = getComputedStyle(document.querySelector('[data-coding-chip][data-active]'), '::before');
+				return [edge.borderBlockStartWidth, parseFloat(edge.borderInlineEndWidth) > 0];
+			})()`),
+			["0px", true],
+		);
+		if (process.env.THEME_SHOTS) await browser.screenshot(join(process.env.THEME_SHOTS, "straight-edge-tabs.png"));
 		const bar = await browser.box(phoneBar);
 		const railButton = await browser.box("[data-coding-rail-open]");
 		assert.equal(bar.height, 52);
